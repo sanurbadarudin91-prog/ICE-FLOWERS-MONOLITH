@@ -10,19 +10,38 @@ export default function ChatPage() {
   const handleSend = useCallback(async () => {
     if (!input.trim() || !currentRoomId) return;
     
+    // UI Feedback: Loading state
     const now = Date.now();
     addMessage({ id: now.toString(), role: 'user', content: input, timestamp: now });
-    
-    // Call Proxy API
-    const res = await fetch('/api/chat', {
-        method: 'POST',
-        body: JSON.stringify({ roomId: currentRoomId, messages: [...(currentRoom?.messages || []), { role: 'user', content: input }], target: 'default' })
-    });
-    const data = await res.json();
-    const assistantNow = Date.now();
-    addMessage({ id: (assistantNow + 1).toString(), role: 'assistant', content: data.response || 'No response', timestamp: assistantNow });
-    
-    setInput('');
+    const tempInput = input;
+    setInput(''); // Clear input cepat
+
+    try {
+        const res = await fetch('/api/chat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ 
+                roomId: currentRoomId, 
+                messages: [...(currentRoom?.messages || []), { role: 'user', content: tempInput }], 
+                target: 'default' 
+            })
+        });
+
+        if (!res.ok) throw new Error(`Backend Error: ${res.status}`);
+
+        const data = await res.json();
+        
+        // Handle HITL Approval
+        if (data.status === 'AWAITING_AUTHORIZATION') {
+            addMessage({ id: (now + 2).toString(), role: 'assistant', content: '⚠️ [SECURITY] Action requires Human-in-the-Loop Approval. Awaiting operator input.', timestamp: Date.now() });
+            return;
+        }
+
+        const assistantNow = Date.now();
+        addMessage({ id: assistantNow.toString(), role: 'assistant', content: data.response || 'No response', timestamp: assistantNow });
+    } catch (err) {
+        addMessage({ id: (now + 3).toString(), role: 'assistant', content: `❌ Error: ${err instanceof Error ? err.message : 'Backend unreachable'}`, timestamp: Date.now() });
+    }
   }, [input, currentRoomId, currentRoom?.messages, addMessage]);
 
   return (
