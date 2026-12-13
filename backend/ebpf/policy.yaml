@@ -8,4 +8,3 @@ spec:
     syscall: true
   - call: "sys_execve"
     syscall: true
-EOF
