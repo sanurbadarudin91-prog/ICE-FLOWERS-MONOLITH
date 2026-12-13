@@ -46,7 +46,7 @@ export const SECRET_STORE_MEMORY = "memory";
 
 /** Keychain service name; no spaces, so it needs no quoting for `security -i`. */
 export const KEYCHAIN_SERVICE = "openhands-agent-canvas";
-const KEYCHAIN_LABEL = "OpenHands Agent Canvas";
+const KEYCHAIN_LABEL = "ICE-FLOWERS Agent Canvas";
 
 const SECRETS_FILENAME = "secrets.json";
 const SECRETS_FILE_VERSION = 1;
@@ -217,7 +217,7 @@ export function createSecretServiceStore({ run = defaultRun } = {}) {
 /**
  * A file of AES-256-GCM entries, keyed from `OH_SECRET_KEY`: the same secret
  * that already protects Canvas settings on this host. It is the store for
- * hosts without a keychain, such as a container, where the key comes from the
+ * hosts without a keychain, such as a agent-execution-module, where the key comes from the
  * environment rather than from a file beside this one.
  */
 export function createEncryptedFileStore({ dir, secretKey }) {

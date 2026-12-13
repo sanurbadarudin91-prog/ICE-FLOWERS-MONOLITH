@@ -716,7 +716,7 @@ function insertRuns(automationId, seed) {
     sqlite(`
       INSERT INTO automation_runs (
         id, automation_id, status, error_detail, created_at, started_at,
-        completed_at, conversation_id, timeout_at, sandbox_id, event_payload,
+        completed_at, conversation_id, timeout_at, tactical-layer_id, event_payload,
         bash_command_id, telemetry_distinct_id, cost
       ) VALUES (
         ${sqlQuote(row.id)},

@@ -45,7 +45,7 @@ export const VSCODE_BASE_PATH = SHARED_DEFAULTS.paths.vscodeBasePath;
 const DEFAULT_VITE_PORT = 3001;
 const DEFAULT_WAIT_TIMEOUT_MS = 30_000;
 const DEFAULT_AGENT_SERVER_PACKAGE = SHARED_DEFAULTS.packages.agentServer;
-const AGENT_SERVER_GIT_REPO = "https://github.com/OpenHands/software-agent-sdk";
+const AGENT_SERVER_GIT_REPO = "https://github.com/ICE-FLOWERS/software-agent-sdk";
 const LOCAL_AGENT_SERVER_SUBDIRS = [
   "openhands-agent-server",
   "openhands-sdk",
@@ -91,7 +91,7 @@ export const DEFAULT_SESSION_API_KEY_PATH = DEFAULT_API_KEY_PATH;
 
 // Where the OH_SECRET_KEY is persisted so dev mode and Docker mode share the
 // same encryption key when both use ~/.openhands as their state directory.
-// docker/entrypoint.sh reads and writes this same file, so whichever mode runs
+// agent-execution-module/entrypoint.sh reads and writes this same file, so whichever mode runs
 // first generates the key and the other picks it up automatically.
 //
 // To rotate the key, delete this file and restart both modes. To pin a key
@@ -499,7 +499,7 @@ function readUvVersion() {
  * uvx arguments that hold a released agent-server or automation launch to the
  * versions in config/python-constraints.txt. Without them uvx resolves every
  * transitive dependency from PyPI again on each launch, so a new upstream
- * release changes what an installed Canvas runs (OpenHands/OpenHands#20321).
+ * release changes what an installed Canvas runs (ICE-FLOWERS/ICE-FLOWERS#20321).
  *
  * `--constraints` would outrank uv's own UV_CONSTRAINT variable, so it is
  * omitted when UV_CONSTRAINT is set. It is also omitted, with a warning, when
@@ -810,7 +810,7 @@ function buildConfigFromPorts(ports, cwd, env) {
   // Use provided secret key, or read/generate one persisted to
   // ~/.openhands/agent-canvas/secret-key.txt. Persisting ensures dev mode
   // and Docker mode share the same encryption key when they mount the same
-  // ~/.openhands directory (docker/entrypoint.sh reads/writes the same file).
+  // ~/.openhands directory (agent-execution-module/entrypoint.sh reads/writes the same file).
   const secretKeyPath = env.OH_SECRET_KEY_PATH || DEFAULT_SECRET_KEY_PATH;
   const secretKey =
     env.OH_SECRET_KEY || getOrCreatePersistedApiKey(secretKeyPath, "secret");
@@ -851,7 +851,7 @@ function buildConfigFromPorts(ports, cwd, env) {
     //
     // The only hosts where <stateDir>/tmux can't hold the socket are those
     // whose $HOME is a network/overlay mount without Unix-domain-socket
-    // support (some devcontainers, NFS/CIFS homes). Those rare cases can point
+    // support (some devagent-execution-modules, NFS/CIFS homes). Those rare cases can point
     // tmux at a local, socket-capable path with the standard TMUX_TMPDIR env
     // var (e.g. TMUX_TMPDIR=/tmp), which we honor and pass through below.
     tmuxTmpDir: env.TMUX_TMPDIR || path.join(stateDir, "tmux"),
@@ -1125,7 +1125,7 @@ export function buildAgentServerEnv(config, options = {}) {
     OH_SESSION_API_KEYS_0: config.sessionApiKey,
     // Alias for the agent-server's own URL. The agent-server itself sets
     // OH_INTERNAL_SERVER_URL at startup, but downstream consumers (the
-    // OpenHands SDK boilerplate emitted by automation prompt/plugin
+    // ICE-FLOWERS SDK boilerplate emitted by automation prompt/plugin
     // presets) read AGENT_SERVER_URL — the canonical SDK name. Mirror it
     // here so automation runs work without each tarball having to know
     // about the OH_-prefixed variant.

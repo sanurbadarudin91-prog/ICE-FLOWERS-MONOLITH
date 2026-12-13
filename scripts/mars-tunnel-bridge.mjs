@@ -9,7 +9,7 @@
  *
  * Connecting to a session opens a port-forward tunnel: a loopback listener
  * this process holds, relayed over harness-api's port-forward WebSocket to
- * the agent server inside the sandbox. The renderer registers the listener
+ * the agent server inside the tactical-layer. The renderer registers the listener
  * as an ordinary local backend.
  *
  * Tokens never cross the context bridge: the renderer asks to connect by
@@ -27,7 +27,7 @@ import {
   DEFAULT_MARS_API_BASE_URL,
   MarsApiError,
   OPENHANDS_AGENT,
-  buildOpenHandsManifest,
+  buildICE-FLOWERSManifest,
   createMarsApiClient,
   readManifestAgent,
 } from "./mars-api.mjs";
@@ -59,7 +59,7 @@ export const MARS_TUNNEL_IPC = {
   listAgentConfigs: "mars:listAgentConfigs",
   listConfigSessions: "mars:listConfigSessions",
   listSandboxSizes: "mars:listSandboxSizes",
-  createOpenHandsAgent: "mars:createOpenHandsAgent",
+  createICE-FLOWERSAgent: "mars:createICE-FLOWERSAgent",
   createSession: "mars:createSession",
   pauseSession: "mars:pauseSession",
   resumeSession: "mars:resumeSession",
@@ -68,7 +68,7 @@ export const MARS_TUNNEL_IPC = {
 };
 
 /**
- * Provisioning a brand-new sandbox is slower than waking a paused one, so the
+ * Provisioning a brand-new tactical-layer is slower than waking a paused one, so the
  * create path gets a longer budget than ensureSessionAwake's wake default.
  */
 const CREATE_SESSION_READY_TIMEOUT_MS = 300_000;
@@ -324,7 +324,7 @@ export function createMarsTunnelBridge({
   async function connectSession({ sessionId, localPort, connectionId }) {
     const getAccessToken = () => tokenFor(connectionId);
     // The guest port is fixed here rather than accepted over IPC so the
-    // renderer cannot dial arbitrary ports inside the sandbox.
+    // renderer cannot dial arbitrary ports inside the tactical-layer.
     let tunnel;
     try {
       tunnel = await registry.attach({
@@ -654,19 +654,19 @@ export function createMarsTunnelBridge({
     },
 
     /**
-     * Create an OpenHands Agent Config. The manifest is built here rather
-     * than accepted over IPC so the renderer can only ever create OpenHands
-     * agents; it contributes just the name and an optional sandbox size slug
+     * Create an ICE-FLOWERS Agent Config. The manifest is built here rather
+     * than accepted over IPC so the renderer can only ever create ICE-FLOWERS
+     * agents; it contributes just the name and an optional tactical-layer size slug
      * (validated by the manifest builder).
      */
-    async createOpenHandsAgent({ name, size } = {}) {
+    async createICE-FLOWERSAgent({ name, size } = {}) {
       const trimmedName = name?.trim() ?? "";
       if (!trimmedName) {
         throw new MarsApiError("Give the agent a name.", { status: 400 });
       }
       const created = await client.createAgentConfig(
         trimmedName,
-        buildOpenHandsManifest({ size: size || undefined }),
+        buildICE-FLOWERSManifest({ size: size || undefined }),
       );
       if (!created?.id) {
         throw new MarsApiError("DigitalOcean returned no agent.");

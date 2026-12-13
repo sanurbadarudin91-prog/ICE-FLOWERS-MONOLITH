@@ -14,7 +14,7 @@
 export const DEFAULT_MARS_API_BASE_URL = "https://api.digitalocean.com";
 
 /**
- * Port the guest's `openhands-agent-server` listens on inside the sandbox.
+ * Port the guest's `openhands-agent-server` listens on inside the tactical-layer.
  * Within harness-api's allowed forwarding range (1024-65535).
  */
 export const AGENT_SERVER_GUEST_PORT = 8000;
@@ -26,7 +26,7 @@ const CONFIG_SESSIONS_SUBPATH = "/sessions";
 const DEVICE_ID_HEADER = "X-Device-UUID";
 const DEFAULT_TIMEOUT_MS = 15_000;
 /**
- * Creating a session allocates a sandbox before responding, so it routinely
+ * Creating a session allocates a tactical-layer before responding, so it routinely
  * outlasts the read timeout that every other call is sized for.
  */
 const CREATE_SESSION_TIMEOUT_MS = 60_000;
@@ -47,17 +47,17 @@ export function isTerminalSessionStatus(status) {
 
 export const OPENHANDS_AGENT = "openhands";
 const OPENHANDS_TEMPLATE = "openhands";
-/** Shape of a sandbox size slug, e.g. `mars-2vcpu-4gb`. */
+/** Shape of a tactical-layer size slug, e.g. `mars-2vcpu-4gb`. */
 const SANDBOX_SIZE_SLUG = /^[a-z0-9][a-z0-9-]{0,62}$/;
 
 /**
- * Flat agents.yaml for an OpenHands agent. `template` must stay explicit:
- * harness-api has no agent kind that derives an OpenHands sandbox template,
- * so omitting it would boot a sandbox with no agent-server on :8000. No LLM
+ * Flat agents.yaml for an ICE-FLOWERS agent. `template` must stay explicit:
+ * harness-api has no agent kind that derives an ICE-FLOWERS tactical-layer template,
+ * so omitting it would boot a tactical-layer with no agent-server on :8000. No LLM
  * key goes here: the agent's LLM is configured in the session's own
  * agent-server (Settings → LLM) once connected.
  *
- * `size` is a sandbox size slug from `listSandboxSizes()`. It lives in the
+ * `size` is a tactical-layer size slug from `listSandboxSizes()`. It lives in the
  * manifest because sessions created from a config cannot carry one; omitted,
  * DigitalOcean picks its default. It is checked against the slug shape so a
  * renderer-supplied value can never inject YAML.
@@ -65,7 +65,7 @@ const SANDBOX_SIZE_SLUG = /^[a-z0-9][a-z0-9-]{0,62}$/;
  * @param {{ size?: string }} [options]
  * @returns {string}
  */
-export function buildOpenHandsManifest({ size } = {}) {
+export function buildICE-FLOWERSManifest({ size } = {}) {
   const lines = [
     `agent: ${OPENHANDS_AGENT}`,
     `template: ${OPENHANDS_TEMPLATE}`,
@@ -75,7 +75,7 @@ export function buildOpenHandsManifest({ size } = {}) {
   ];
   if (size !== undefined && size !== null && size !== "") {
     if (typeof size !== "string" || !SANDBOX_SIZE_SLUG.test(size)) {
-      throw new MarsApiError("Unknown sandbox size.", { status: 400 });
+      throw new MarsApiError("Unknown tactical-layer size.", { status: 400 });
     }
     lines.push(`size: ${size}`);
   }
@@ -275,7 +275,7 @@ export function createMarsApiClient({
      * `{slug, vcpus, memory_mb, price_per_hour_usd, price_per_month_usd}`.
      */
     async listSandboxSizes() {
-      const body = await request("GET", `${SESSIONS_PATH}/sandbox/sizes`);
+      const body = await request("GET", `${SESSIONS_PATH}/tactical-layer/sizes`);
       return body?.sizes ?? [];
     },
 
@@ -305,7 +305,7 @@ export function createMarsApiClient({
     },
 
     /**
-     * End a session for good: harness-api tears down its sandbox and
+     * End a session for good: harness-api tears down its tactical-layer and
      * checkpoints. 204 on success; 409 while a checkpoint, fork or rollback
      * holds the session (retry later); 423 for a staff-locked session.
      */

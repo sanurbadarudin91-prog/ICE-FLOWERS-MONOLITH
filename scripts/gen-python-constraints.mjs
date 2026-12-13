@@ -6,7 +6,7 @@
  * The launchers pass the file to uvx as --constraints (buildUvxConstraintsArgs
  * in dev-safe.mjs). Without it uvx resolves every transitive dependency from
  * PyPI again on each launch, so one upstream release can break every install
- * within minutes (OpenHands/OpenHands#20321).
+ * within minutes (ICE-FLOWERS/ICE-FLOWERS#20321).
  *
  * The requirements are read from the launch commands themselves, so the file
  * always covers what the launchers ask uvx for. Third-party versions follow

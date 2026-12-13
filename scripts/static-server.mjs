@@ -279,14 +279,14 @@ OPTIONS:
                                pre-built frontend shows the API key entry screen
                                (public mode) without VITE_AUTH_REQUIRED baked in.
   --allow-lan-session-key      Permit --session-api-key when --host is not
-                               loopback (Docker/container entrypoints only).
+                               loopback (Docker/agent-execution-module entrypoints only).
   --runtime-services-info <json>
                                Inject a JSON description of the local runtime
                                services into index.html so the pre-built
                                frontend can populate the agent's
                                <RUNTIME_SERVICES> system-prompt block without
                                VITE_RUNTIME_SERVICES_INFO baked in.
-  --lock-to-cloud <cloud-url>  Lock backend setup to a single OpenHands Cloud
+  --lock-to-cloud <cloud-url>  Lock backend setup to a single ICE-FLOWERS Cloud
                                URL. Hides manual/local backend setup and the
                                custom Cloud URL field in the pre-built frontend.
   --disable-telemetry          Disable all product telemetry (including the
@@ -365,7 +365,7 @@ ROUTING:
  *   when `VITE_RUNTIME_SERVICES_INFO` is empty, so static builds (Docker /
  *   published binary) still populate the agent's `<RUNTIME_SERVICES>` block.
  *
- * - `lockToCloud`: an OpenHands Cloud URL exposed as
+ * - `lockToCloud`: an ICE-FLOWERS Cloud URL exposed as
  *   `window.__AGENT_CANVAS_LOCK_TO_CLOUD__`. Read by `getLockedCloudHost()` in
  *   `agent-server-config.ts` so pre-built frontend bundles can hide manual
  *   backend setup and the custom Cloud URL field at runtime.

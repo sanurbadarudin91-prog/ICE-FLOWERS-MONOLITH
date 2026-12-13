@@ -3,7 +3,7 @@
  *
  * Runs directly inside Canvas's Electron main process and plays the same
  * role `doctl agents port-forward` plays at the terminal today: given a
- * session id and a remote port inside that session's sandbox, it dials
+ * session id and a remote port inside that session's tactical-layer, it dials
  * MARS's port-forward WebSocket tunnel and exposes the result as an
  * ordinary local TCP listener that pipes bytes bidirectionally. Anything
  * that connects to that local port gets a plain, single-hop connection to
@@ -52,7 +52,7 @@ export const TUNNEL_PING_INTERVAL_MS = 30_000;
 /**
  * Application close codes harness-api uses on the port-forward socket.
  * 4001 is terminal (the session is gone or the caller may not reach it);
- * 4002 means the sandbox woke but nothing accepted the connection on the
+ * 4002 means the tactical-layer woke but nothing accepted the connection on the
  * guest port; 4011 is a transient upstream failure.
  */
 export const TUNNEL_CLOSE_SESSION_UNAVAILABLE = 4001;
@@ -85,7 +85,7 @@ function buildTunnelWsUrl(apiUrl, sessionId, remotePort) {
  *
  * @param {object} options
  * @param {string} options.sessionId MARS session id
- * @param {number} options.remotePort Port inside the guest sandbox
+ * @param {number} options.remotePort Port inside the guest tactical-layer
  * @param {string} [options.accessToken] Bearer token for the tunnel
  * @param {() => string | null | Promise<string | null>} [options.getAccessToken] Read on every local
  *   connection instead of `accessToken`, so a rotated or revoked credential

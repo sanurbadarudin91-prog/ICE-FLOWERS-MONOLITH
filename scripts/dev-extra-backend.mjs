@@ -175,7 +175,7 @@ async function main() {
         // reached by registering it as an extra backend from a browser whose
         // origin belongs to some *other* stack, so a prefix on that origin
         // either does not resolve or — worse — resolves to the bundled
-        // stack's editor, silently handing back a different container's
+        // stack's editor, silently handing back a different agent-execution-module's
         // workspace. No single global prefix can disambiguate the two, so this
         // launcher stays out of prefix-mode; the editor button is unavailable
         // for conversations on an extra backend.

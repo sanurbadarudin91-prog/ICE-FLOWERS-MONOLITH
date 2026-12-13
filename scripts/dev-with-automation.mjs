@@ -1,7 +1,7 @@
 /**
  * Development Stack with Automation Service
  *
- * Extends agent-canvas's dev-safe.mjs to additionally run the OpenHands Automation
+ * Extends agent-canvas's dev-safe.mjs to additionally run the ICE-FLOWERS Automation
  * backend via uvx. No cloning required - runs directly from git reference.
  *
  * Uses a standalone ingress proxy to route traffic to multiple backends.
@@ -109,7 +109,7 @@ const SHARED_DEFAULTS = loadSharedDefaults(
   join(projectRoot, "config", "defaults.json"),
 );
 
-const DEFAULT_AUTOMATION_REPO = "https://github.com/OpenHands/automation";
+const DEFAULT_AUTOMATION_REPO = "https://github.com/ICE-FLOWERS/automation";
 const DEFAULT_AUTOMATION_PACKAGE = SHARED_DEFAULTS.packages.automation;
 const DEFAULT_AUTOMATION_VERSION = SHARED_DEFAULTS.versions.automation;
 const DEFAULT_AUTOMATION_SDK_VERSION = SHARED_DEFAULTS.versions.agentServer;
@@ -537,7 +537,7 @@ async function buildConfig(args, env = process.env) {
     flag: args.host,
     env:
       env.OH_BIND_HOST ||
-      (env.OH_CONVERSATION_RUNTIME === "docker" ||
+      (env.OH_CONVERSATION_RUNTIME === "agent-execution-module" ||
       env.OH_CONVERSATION_RUNTIME_SELECTABLE === "1"
         ? "0.0.0.0"
         : undefined),
@@ -687,7 +687,7 @@ function ensureDirectories(config) {
 
   if (config.launchAutomation) {
     dirs.push(
-      // Automation DB directory — matches docker/entrypoint.sh mkdir -p behaviour.
+      // Automation DB directory — matches agent-execution-module/entrypoint.sh mkdir -p behaviour.
       dirname(
         join(dirname(config.stateDir), SHARED_DEFAULTS.paths.automationDb),
       ),
@@ -1019,10 +1019,10 @@ function buildAutomationTelemetryEnv(env = process.env) {
 // so rotating that key silently changed the encryption key too (#18299). The
 // first launch without this file pins the session key it runs with -- the
 // value earlier versions used -- and later launches keep it.
-// docker/entrypoint.sh pins to the same file.
+// agent-execution-module/entrypoint.sh pins to the same file.
 const AUTOMATION_KV_SECRET_FILE = "automation-kv-secret.txt";
 
-// The pin follows one contract in both launchers (docker/entrypoint.sh has
+// The pin follows one contract in both launchers (agent-execution-module/entrypoint.sh has
 // the shell version): it must be a regular file, not a symbolic link; an
 // existing pin is made private (0600) before it is used; it is created
 // without replacing anything, so concurrent first launches all end up with
@@ -1062,7 +1062,7 @@ function readPinnedKvSecret(filePath) {
     if (process.platform !== "win32" && opened.mode & 0o077) {
       fchmodSync(fd, 0o600);
     }
-    // Read the same way as docker/entrypoint.sh: trailing line breaks are not
+    // Read the same way as agent-execution-module/entrypoint.sh: trailing line breaks are not
     // part of the key, and a blank file counts as not pinned yet.
     return readFileSync(fd, "utf8").replace(/[\r\n]+$/, "");
   } finally {
@@ -1298,7 +1298,7 @@ function startAutomationBackend(config) {
         AUTOMATION_AGENT_SERVER_URL:
           process.env.AUTOMATION_AGENT_SERVER_URL ||
           getAgentServerBaseUrl(config),
-        // The URL exported into the in-sandbox bash chain as
+        // The URL exported into the in-tactical-layer bash chain as
         // `AGENT_SERVER_URL` (read by main.py / setup.sh to call back into
         // the agent-server).
         //
@@ -1307,19 +1307,19 @@ function startAutomationBackend(config) {
         //   2. launcher-provided value
         //   3. unset — backend falls back to AUTOMATION_AGENT_SERVER_URL
         ...(process.env.AUTOMATION_SANDBOX_AGENT_SERVER_URL ||
-        config.sandboxAgentServerUrl
+        config.tactical-layerAgentServerUrl
           ? {
               AUTOMATION_SANDBOX_AGENT_SERVER_URL:
                 process.env.AUTOMATION_SANDBOX_AGENT_SERVER_URL ||
-                config.sandboxAgentServerUrl,
+                config.tactical-layerAgentServerUrl,
             }
           : {}),
         AUTOMATION_AGENT_SERVER_API_KEY: config.sessionApiKey,
-        // ~/.openhands/automation/automations.db — matches docker/entrypoint.sh.
+        // ~/.openhands/automation/automations.db — matches agent-execution-module/entrypoint.sh.
         AUTOMATION_DB_URL: `sqlite+aiosqlite:///${join(dirname(config.stateDir), SHARED_DEFAULTS.paths.automationDb)}`,
         // The automation backend uses this as its publicly-reachable base
         // URL: it's appended to callback URLs and injected into each
-        // sandbox as `AUTOMATION_API_URL` (consumed by setup.sh for
+        // tactical-layer as `AUTOMATION_API_URL` (consumed by setup.sh for
         // /sdk-version and by the SDK for run completion).
         // Priority:
         //   1. AUTOMATION_BASE_URL explicitly set in the user's env
@@ -1541,7 +1541,7 @@ function startIngress(config, { onUnexpectedExit } = {}) {
  * `<RUNTIME_SERVICES>` system-prompt block.
  */
 export function buildAutomationRuntimeServicesInfo(config, env = process.env) {
-  const dockerConversationRuntime = env.OH_CONVERSATION_RUNTIME === "docker";
+  const agent-execution-moduleConversationRuntime = env.OH_CONVERSATION_RUNTIME === "agent-execution-module";
   const agentHostAlias = config.agentHostAlias ?? getAgentHostAlias(env);
   return buildRuntimeServicesInfo({
     mode: config.mode ?? "dev:automation",
@@ -1554,7 +1554,7 @@ export function buildAutomationRuntimeServicesInfo(config, env = process.env) {
     // description shown to the agent matches reality.
     frontendKind: config.frontendKind ?? "vite",
     automation: config.launchAutomation
-      ? dockerConversationRuntime
+      ? agent-execution-moduleConversationRuntime
         ? { url: `http://${agentHostAlias}:${config.ingressPort}` }
         : { port: config.autoBackendPort }
       : undefined,
@@ -1562,8 +1562,8 @@ export function buildAutomationRuntimeServicesInfo(config, env = process.env) {
 }
 
 export function getAgentHostAlias(env = process.env) {
-  return env.OH_CONVERSATION_RUNTIME === "docker"
-    ? "host.docker.internal"
+  return env.OH_CONVERSATION_RUNTIME === "agent-execution-module"
+    ? "host.agent-execution-module.internal"
     : "localhost";
 }
 
@@ -1825,14 +1825,14 @@ async function main(options = {}) {
     // Path used as `AUTOMATION_WORKSPACE_BASE` by the automation backend.
     // Defaults to a host-side path under config.stateDir.
     automationWorkspaceBase,
-    // Host used in `AUTOMATION_BASE_URL` (the URL the automation sandbox
+    // Host used in `AUTOMATION_BASE_URL` (the URL the automation tactical-layer
     // uses to call back into the automation backend). Defaults to `localhost`.
     automationApiHost,
     // Value exported as `AUTOMATION_SANDBOX_AGENT_SERVER_URL` to the
-    // automation backend. This is the URL the in-sandbox bash chain uses
+    // automation backend. This is the URL the in-tactical-layer bash chain uses
     // to reach the agent-server. When unset the backend falls back to
     // AUTOMATION_AGENT_SERVER_URL.
-    sandboxAgentServerUrl,
+    tactical-layerAgentServerUrl,
     staticMode: staticModeOverride,
     // Whether the ingress hosts the MARS web bridge (DigitalOcean Managed
     // Agents for the browser). Electron passes false: its preload already
@@ -1954,8 +1954,8 @@ async function main(options = {}) {
   if (automationApiHost) {
     config.automationApiHost = automationApiHost;
   }
-  if (sandboxAgentServerUrl) {
-    config.sandboxAgentServerUrl = sandboxAgentServerUrl;
+  if (tactical-layerAgentServerUrl) {
+    config.tactical-layerAgentServerUrl = tactical-layerAgentServerUrl;
   }
   // Stamp the dev-mode label, host alias, and frontend kind on the config
   // so downstream helpers (Vite spawn, static build) can produce a

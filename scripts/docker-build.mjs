@@ -2,14 +2,14 @@
 /**
  * Local Docker build helper.
  *
- * Reads version pins from config/defaults.json and invokes `docker build`
+ * Reads version pins from config/defaults.json and invokes `agent-execution-module build`
  * with the correct --build-arg values so developers never need to remember
  * (or hardcode) version strings.
  *
  * Usage:
- *   node scripts/docker-build.mjs                      # defaults
- *   node scripts/docker-build.mjs --tag my-tag          # custom tag
- *   node scripts/docker-build.mjs -- --no-cache         # extra docker args
+ *   node scripts/agent-execution-module-build.mjs                      # defaults
+ *   node scripts/agent-execution-module-build.mjs --tag my-tag          # custom tag
+ *   node scripts/agent-execution-module-build.mjs -- --no-cache         # extra agent-execution-module args
  */
 import { readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
@@ -28,7 +28,7 @@ const agentServerVersion = config.versions.agentServer;
 const automationVersion = config.versions.automation;
 const canvasBasePath = config.paths.canvasBasePath;
 
-// Parse CLI: --tag <name> and everything after -- is passed to docker build
+// Parse CLI: --tag <name> and everything after -- is passed to agent-execution-module build
 let tag = "agent-canvas:local";
 const extraArgs = [];
 const args = process.argv.slice(2);
@@ -44,10 +44,10 @@ for (let i = 0; i < args.length; i++) {
 }
 
 const cmd = [
-  "docker",
+  "agent-execution-module",
   "build",
   "-f",
-  "docker/Dockerfile",
+  "agent-execution-module/Dockerfile",
   "--build-arg",
   `AGENT_SERVER_IMAGE=${agentServerImage}`,
   "--build-arg",

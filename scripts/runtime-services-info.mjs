@@ -2,7 +2,7 @@
  * Single source of truth for the `<RUNTIME_SERVICES>` block.
  *
  * Builds a structured description of the services that are reachable from
- * inside the agent's sandbox. Agent Canvas backend-serving processes attach it
+ * inside the agent's tactical-layer. Agent Canvas backend-serving processes attach it
  * to `/server_info.runtime_services`; the frontend renders that backend value
  * into `AgentContext.system_message_suffix`, so the agent sees a
  * `<RUNTIME_SERVICES>` block listing what's available without having to probe.
@@ -10,14 +10,14 @@
  * Two callers share this one definition:
  *   - the dev launchers (scripts/dev-*.mjs), which know the stack as a set of
  *     ports and pass the result to ingress/static-server for `/server_info`;
- *   - docker/entrypoint.sh, which runs this file as a CLI (see the bottom of
- *     this module) because in a container the URLs are *runtime* config — the
- *     ports and base URLs are overridable at `docker run` and therefore cannot
+ *   - agent-execution-module/entrypoint.sh, which runs this file as a CLI (see the bottom of
+ *     this module) because in a agent-execution-module the URLs are *runtime* config — the
+ *     ports and base URLs are overridable at `agent-execution-module run` and therefore cannot
  *     be baked into the image at build time. The JSON it prints is passed to
  *     scripts/static-server.mjs and exposed through `/server_info`.
  *
  * URLs are written from the *agent's* point of view (i.e. as the agent should
- * curl/fetch them from inside its sandbox), which is deliberately not the
+ * curl/fetch them from inside its tactical-layer), which is deliberately not the
  * browser's point of view.
  */
 
@@ -71,7 +71,7 @@ export function buildRuntimeServicesInfo(options) {
     automation,
   } = options;
 
-  // Prefer an explicit URL (containers reach the agent-server over a specific
+  // Prefer an explicit URL (agent-execution-modules reach the agent-server over a specific
   // host/scheme), else derive it from the port. From the agent's POV the
   // agent-server it's *inside* is on the loopback host, regardless of where
   // the host machine is.
@@ -90,7 +90,7 @@ export function buildRuntimeServicesInfo(options) {
   const services = {
     agent_server: {
       description:
-        "The OpenHands Agent Server this agent is running inside. " +
+        "The ICE-FLOWERS Agent Server this agent is running inside. " +
         "Tool calls (terminal, file_editor, browser, etc.) execute here.",
       url_from_agent: agentServerUrlResolved,
     },
@@ -130,7 +130,7 @@ export function buildRuntimeServicesInfo(options) {
     const authEnvVar = automation.authEnvVar ?? "OPENHANDS_AUTOMATION_API_KEY";
     services.automation = {
       description:
-        "OpenHands Automations service. All routes are mounted under " +
+        "ICE-FLOWERS Automations service. All routes are mounted under " +
         `'${apiPrefix}'. Authenticate with header ` +
         `'X-Session-API-Key: $${authEnvVar}'.`,
       url_from_agent: automationBaseUrl,
@@ -149,7 +149,7 @@ export function buildRuntimeServicesInfo(options) {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// CLI — used by docker/entrypoint.sh to emit the JSON at container startup.
+// CLI — used by agent-execution-module/entrypoint.sh to emit the JSON at agent-execution-module startup.
 // ─────────────────────────────────────────────────────────────────────────────
 
 export function parseArgs(argv) {

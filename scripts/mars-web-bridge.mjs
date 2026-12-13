@@ -106,7 +106,7 @@ export const RPC_METHODS = new Set([
   "listAgentConfigs",
   "listConfigSessions",
   "listSandboxSizes",
-  "createOpenHandsAgent",
+  "createICE-FLOWERSAgent",
   "createSession",
   "pauseSession",
   "resumeSession",
@@ -152,7 +152,7 @@ export function resolveMarsStateDir(env = process.env) {
   try {
     return path.join(homedir(), ".openhands", "agent-canvas");
   } catch {
-    // No home folder (HOME unset and no passwd entry, as with `docker run
+    // No home folder (HOME unset and no passwd entry, as with `agent-execution-module run
     // --user <uid>`): sign-ins stay in memory rather than Canvas not starting.
     return null;
   }
@@ -215,7 +215,7 @@ export function mountMarsWebBridge({
  * null otherwise, so a server nobody pointed at DigitalOcean starts quietly.
  * Any value but `1` or `0` (launchers set `0` on purpose) gets a line, since
  * it may be a mistyped opt-in (`true`, `"1 "`, a quoted `"1"` from
- * `docker run --env-file`), and so does `MARS_TOKEN` with no `MARS_WEB`.
+ * `agent-execution-module run --env-file`), and so does `MARS_TOKEN` with no `MARS_WEB`.
  */
 function marsWebOffWarning(env) {
   const value = env.MARS_WEB ?? "";

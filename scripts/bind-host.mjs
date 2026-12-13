@@ -185,7 +185,7 @@ export function bindHostArgs(host) {
 /**
  * Session keys must not be written into unauthenticated HTML when the
  * listener is reachable off-loopback. Convert to public-mode (`authRequired`)
- * unless the caller explicitly opts back in (container entrypoints).
+ * unless the caller explicitly opts back in (agent-execution-module entrypoints).
  *
  * @param {object} [opts]
  * @param {string} [opts.host]

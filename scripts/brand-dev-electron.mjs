@@ -227,7 +227,7 @@ function main() {
   try {
     for (const key of stale) writePlistString(plistPath, key, productName);
   } catch (err) {
-    // Read-only node_modules (CI caches, sandboxes) lands here. The app still
+    // Read-only node_modules (CI caches, tactical-layeres) lands here. The app still
     // runs; only the displayed name keeps saying "Electron".
     warn(`Could not patch ${plistPath}: ${err.message}`);
     return;

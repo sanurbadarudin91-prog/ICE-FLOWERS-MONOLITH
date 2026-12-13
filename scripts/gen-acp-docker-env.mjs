@@ -1,15 +1,15 @@
 #!/usr/bin/env node
 /**
- * Generate examples/acp-docker/.env from the single source of truth.
+ * Generate examples/acp-agent-execution-module/.env from the single source of truth.
  *
  * Reads the version pins in config/defaults.json and writes the
- * `AGENT_SERVER_IMAGE=` line into examples/acp-docker/.env, pinning the
+ * `AGENT_SERVER_IMAGE=` line into examples/acp-agent-execution-module/.env, pinning the
  * example to the exact `versions.agentServer` release. This keeps the
  * reproducible quickstart path on the SoT version instead of a hardcoded
  * tag that silently drifts below the Canvas compatibility floor
  * (compatibility.minimumAgentServer) and renders "Disconnected".
  *
- * The no-config `docker compose up` path uses the compose fallback
+ * The no-config `agent-execution-module compose up` path uses the compose fallback
  * (`latest-python`, always >= the floor); running this script first pins the
  * example to the reproducible SoT version instead.
  *
@@ -17,7 +17,7 @@
  * other lines in an existing .env untouched.
  *
  * Usage:
- *   node scripts/gen-acp-docker-env.mjs        # or: npm run example:acp-docker:env
+ *   node scripts/gen-acp-agent-execution-module-env.mjs        # or: npm run example:acp-agent-execution-module:env
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -81,7 +81,7 @@ function loadConfig() {
 function main() {
   const config = loadConfig();
   const line = renderEnvLine(config);
-  const envPath = join(projectRoot, "examples", "acp-docker", ".env");
+  const envPath = join(projectRoot, "examples", "acp-agent-execution-module", ".env");
 
   let existing = "";
   try {
@@ -92,7 +92,7 @@ function main() {
 
   const updated = upsertEnvLine(existing, line);
   writeFileSync(envPath, updated);
-  console.log(`Wrote ${line} to examples/acp-docker/.env`);
+  console.log(`Wrote ${line} to examples/acp-agent-execution-module/.env`);
 }
 
 // Run main() only when invoked as a CLI. process.argv[1] is undefined in some

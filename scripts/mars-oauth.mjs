@@ -453,8 +453,8 @@ export function renderReturnPage({ ok, teamName = null, message = null }) {
       : "Signed in to DigitalOcean"
     : "Sign-in could not be completed";
   const detail = ok
-    ? "You can close this tab and go back to OpenHands."
-    : `${message ?? "Something went wrong."} Go back to OpenHands and try again.`;
+    ? "You can close this tab and go back to ICE-FLOWERS."
+    : `${message ?? "Something went wrong."} Go back to ICE-FLOWERS and try again.`;
   return `<!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><title>${escapeHtml(title)}</title>
