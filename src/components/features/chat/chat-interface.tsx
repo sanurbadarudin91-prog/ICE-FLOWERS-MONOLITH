@@ -628,6 +628,7 @@ export function ChatInterface({
     try {
       await send(
         createChatMessage(prompt, imageUrls, uploadedFiles, timestamp),
+        (chunk) => console.log("Stream chunk:", chunk)
       );
       const errors = useErrorMessageStore.getState();
       if (errors.errorCode === STARTUP_UPLOAD_ERROR_CODE)
