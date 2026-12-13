@@ -36,7 +36,7 @@ import { useAutoRefreshFilesOnEdit } from "#/hooks/use-auto-refresh-files-on-edi
 import { WorkspaceFilesForChatProvider } from "./chat-markdown-path-code";
 import { ChatSuggestions } from "./chat-suggestions";
 import { ScrollProvider } from "#/context/scroll-context";
-import { useSendMessage } from "#/hooks/use-send-message";
+import { useSendChatCompletion } from "#/hooks/use-send-chat-completion";
 import { useAgentState } from "#/hooks/use-agent-state";
 import { useIsArchivedConversation } from "#/hooks/use-is-archived-conversation";
 import { useHandleBuildPlanClick } from "#/hooks/use-handle-build-plan-click";
@@ -133,7 +133,7 @@ export function ChatInterface({
   // including the brief READY window before redirect completes.
   const isProvisioningTask = isTask;
   const conversationWebSocket = useConversationWebSocket();
-  const { send } = useSendMessage();
+  const { send } = useSendChatCompletion();
   const {
     renderableEvents,
     allConversationEvents,
