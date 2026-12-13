@@ -1,0 +1,10 @@
+apiVersion: cilium.io/v1alpha1
+kind: TracingPolicy
+metadata:
+  name: "vanguard-ops-audit"
+spec:
+  kprobes:
+  - call: "sys_connect"
+    syscall: true
+  - call: "sys_execve"
+    syscall: true
