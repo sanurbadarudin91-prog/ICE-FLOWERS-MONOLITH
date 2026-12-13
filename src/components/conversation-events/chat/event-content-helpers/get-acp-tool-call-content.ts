@@ -168,7 +168,7 @@ const formatDiffBlock = (
 /**
  * Build the markdown-flavored body for an ACP tool call card. Mirrors the
  * shape of ``getTerminalObservationContent`` (``Command:`` + ``Output:``
- * fenced blocks) so the rendered card lines up with regular OpenHands
+ * fenced blocks) so the rendered card lines up with regular ICE-FLOWERS
  * observations.
  *
  * The body prefers ``content``, the ACP field meant for display: ``diff``

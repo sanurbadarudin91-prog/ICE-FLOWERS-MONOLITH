@@ -284,16 +284,16 @@ export function ConversationPanel({
   // archived when the user archived it, or when its runtime is missing and
   // non-resumable. List visibility, the "Archived" chip, the dimmed title, and
   // the status dot all derive from this so they cannot disagree.
-  // (`sandbox_status: "ERROR"` is intentionally not archived.) Menu availability
+  // (`tactical-layer_status: "ERROR"` is intentionally not archived.) Menu availability
   // is a separate concern and does not read this predicate alone.
   const isRowArchived = React.useCallback(
     (conversation: {
       id: string;
-      sandbox_status?: SandboxStatus | null;
+      tactical-layer_status?: SandboxStatus | null;
       tags?: Record<string, string> | null;
     }) =>
       isEffectivelyArchivedConversation(
-        conversation.sandbox_status,
+        conversation.tactical-layer_status,
         hasConversationTagFlag(
           conversation.tags,
           ARCHIVED_CONVERSATION_TAG_KEY,
@@ -1093,23 +1093,23 @@ export function ConversationPanel({
     [createConversation, isCreatingConversationFlow, navigate],
   );
 
-  // Starts a conversation from the row's conversation, in its sandbox: in a
+  // Starts a conversation from the row's conversation, in its tactical-layer: in a
   // workspace of its own or in the same workspace. No parent id, so it shows
   // up in this list; no repository, because the backend takes the
   // repositories from the source conversation.
   const handleNewConversationInSandbox = React.useCallback(
     (
-      sandboxId: string,
+      tactical-layerId: string,
       sourceConversationId: string,
-      sandboxWorkspace: SandboxWorkspace,
+      tactical-layerWorkspace: SandboxWorkspace,
     ) => {
       if (isCreatingConversationRef.current) return;
       createConversation(
         {
-          sandboxId,
+          tactical-layerId,
           sourceConversationId,
-          sandboxWorkspace,
-          entryPoint: "sidebar_new_conversation_in_sandbox",
+          tactical-layerWorkspace,
+          entryPoint: "sidebar_new_conversation_in_tactical-layer",
         },
         {
           onSuccess: (data) => {
@@ -1402,10 +1402,10 @@ export function ConversationPanel({
       // runtime cannot be restored from this menu, so such a row offers neither
       // "Archive" nor "Unarchive", even when a stored archive flag is set.
       const explicitlyArchived = archivedIdSet.has(conversation.id);
-      // "New Conversation" needs a sandbox the backend can start a
-      // conversation in: Cloud rows only (the local adapter carries no sandbox
+      // "New Conversation" needs a tactical-layer the backend can start a
+      // conversation in: Cloud rows only (the local adapter carries no tactical-layer
       // id), and not one whose runtime is MISSING or ERROR, which the start
-      // task rejects. A PAUSED sandbox is resumed by the backend.
+      // task rejects. A PAUSED tactical-layer is resumed by the backend.
       if (compact) {
         return (
           <CompactConversationRow
@@ -1419,7 +1419,7 @@ export function ConversationPanel({
               git_provider: conversation.git_provider as Provider,
             }}
             executionStatus={conversation.execution_status}
-            sandboxStatus={conversation.sandbox_status}
+            tactical-layerStatus={conversation.tactical-layer_status}
             lastUpdatedAt={conversation.updated_at}
             createdAt={conversation.created_at}
             workspaceWorkingDir={
@@ -1660,7 +1660,7 @@ export function ConversationPanel({
         </div>
       )}
 
-      {/* Sits above the list, not inside the scroll container: a filter that
+      {/* Sits above the list, not inside the scroll agent-execution-module: a filter that
           scrolls out of view is a filter the user can't see. */}
       {!compact && (
         <ConversationActiveTagFilters
@@ -1795,7 +1795,7 @@ export function ConversationPanel({
               </NavigationLink>
             ))}
 
-        {/* Keep pending conversations available while their sandboxes start. */}
+        {/* Keep pending conversations available while their tactical-layeres start. */}
         {!compact &&
           startTasks
             ?.filter(

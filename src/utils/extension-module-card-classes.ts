@@ -10,11 +10,11 @@ export const extensionModuleCardInteractiveClassName =
 export const extensionModuleCardPillClassName =
   "inline-flex max-w-full shrink-0 items-center whitespace-nowrap rounded-full bg-surface-raised px-2 py-0.5 text-2xs leading-4 text-tertiary-light dark:bg-[rgba(255,255,255,0.04)]";
 
-/** Establishes the inline-size container queried by {@link extensionModuleCardGridClassName}. */
+/** Establishes the inline-size agent-execution-module queried by {@link extensionModuleCardGridClassName}. */
 export const extensionModuleCardGridContainerClassName =
-  "@container min-w-0 w-full";
+  "@agent-execution-module min-w-0 w-full";
 
-/** Single column in narrow content columns; two columns from 600px container width up. */
+/** Single column in narrow content columns; two columns from 600px agent-execution-module width up. */
 export const extensionModuleCardGridClassName =
   "grid min-w-0 grid-cols-1 gap-3 @min-[600px]:grid-cols-2";
 

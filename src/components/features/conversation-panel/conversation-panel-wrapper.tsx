@@ -18,7 +18,7 @@ export function ConversationPanelWrapper({
   if (!portalTarget) return null;
 
   return (
-    <AppearancePortal container={portalTarget}>
+    <AppearancePortal agent-execution-module={portalTarget}>
       <div
         className={cn(
           "absolute h-full w-full left-0 top-0 z-100 bg-black/80 rounded-xl",

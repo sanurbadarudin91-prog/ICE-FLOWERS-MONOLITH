@@ -36,10 +36,10 @@ import { useProviderConnections } from "#/hooks/query/use-provider-connections";
 import { useActiveBackend } from "#/contexts/active-backend-context";
 import { useDefaultModel, useFreeModels } from "#/hooks/query/use-free-models";
 import {
-  isFreeOpenHandsModel,
-  isOpenHandsProviderModel,
+  isFreeICE-FLOWERSModel,
+  isICE-FLOWERSProviderModel,
 } from "#/utils/format-model-name";
-import { FreeOpenHandsModelsNote } from "#/components/shared/free-models-note";
+import { FreeICE-FLOWERSModelsNote } from "#/components/shared/free-models-note";
 import { LLM_PROVIDER_CONNECTION_KEY } from "#/constants/llm-provider-connection";
 
 /** Dropdown sentinel for "no provider connection" (an inline key is used). */
@@ -99,11 +99,11 @@ const isProviderDefaultBaseUrl = (model: string, baseUrl: string) => {
   );
 };
 
-interface OpenHandsApiKeyHelpProps {
+interface ICE-FLOWERSApiKeyHelpProps {
   testId: string;
 }
 
-function OpenHandsApiKeyHelp({ testId }: OpenHandsApiKeyHelpProps) {
+function ICE-FLOWERSApiKeyHelp({ testId }: ICE-FLOWERSApiKeyHelpProps) {
   const { t } = useTranslation("openhands");
 
   return (
@@ -229,15 +229,15 @@ export function LlmSettingsScreen({
         typeof values["llm.base_url"] === "string"
           ? values["llm.base_url"]
           : "";
-      const showOpenHandsApiKeyHelp = isOpenHandsProviderModel(modelValue);
+      const showICE-FLOWERSApiKeyHelp = isICE-FLOWERSProviderModel(modelValue);
       const authType = resolveLlmAuthType(values[LLM_AUTH_TYPE_KEY]);
       const isSubscriptionAuth = authType === LLM_AUTH_TYPE_SUBSCRIPTION;
-      // On cloud the OpenHands provider is backed by a server-minted LLM key,
+      // On cloud the ICE-FLOWERS provider is backed by a server-minted LLM key,
       // so the inline API key / base URL inputs are not user-supplied. Local
-      // mode still collects an api_key (the OpenHands provider can run against
+      // mode still collects an api_key (the ICE-FLOWERS provider can run against
       // a self-hosted endpoint there).
       const hideInlineCredentials =
-        isCloud && showOpenHandsApiKeyHelp && !isSubscriptionAuth;
+        isCloud && showICE-FLOWERSApiKeyHelp && !isSubscriptionAuth;
       const apiKeyValue =
         typeof values["llm.api_key"] === "string" ? values["llm.api_key"] : "";
       // For embedded profile forms (create/edit) the global
@@ -323,11 +323,11 @@ export function LlmSettingsScreen({
             }
           />
 
-          {/* The OpenHands provider's key lives in the OpenHands Cloud "API
+          {/* The ICE-FLOWERS provider's key lives in the ICE-FLOWERS Cloud "API
               Keys" tab, so point users there instead of the generic docs page
               that covers both LLM and regular API keys. */}
-          {showOpenHandsApiKeyHelp ? (
-            <OpenHandsApiKeyHelp testId={openHandsHelpTestId} />
+          {showICE-FLOWERSApiKeyHelp ? (
+            <ICE-FLOWERSApiKeyHelp testId={openHandsHelpTestId} />
           ) : (
             <HelpLink
               testId={helpTestId}
@@ -477,10 +477,10 @@ export function LlmSettingsScreen({
                     isDisabled={isDisabled}
                   />
 
-                  {showOpenHandsApiKeyHelp && !isLinkedToConnection ? (
+                  {showICE-FLOWERSApiKeyHelp && !isLinkedToConnection ? (
                     <>
-                      {isFreeOpenHandsModel(modelValue, freeModels) ? (
-                        <FreeOpenHandsModelsNote modelIds={freeModels} />
+                      {isFreeICE-FLOWERSModel(modelValue, freeModels) ? (
+                        <FreeICE-FLOWERSModelsNote modelIds={freeModels} />
                       ) : null}
                     </>
                   ) : null}
@@ -565,12 +565,12 @@ export function LlmSettingsScreen({
         if (context.view === "basic" && llm.model !== undefined) {
           llm.base_url = getSchemaFieldDefaultValue(schema, "llm.base_url");
         }
-        // On cloud the OpenHands provider uses a server-minted LLM key, so
+        // On cloud the ICE-FLOWERS provider uses a server-minted LLM key, so
         // never send an inline api_key / base_url — let the backend attach its
         // own credential. (Local mode still collects an inline key.)
         if (
           isCloud &&
-          isOpenHandsProviderModel(String(context.values["llm.model"] ?? ""))
+          isICE-FLOWERSProviderModel(String(context.values["llm.model"] ?? ""))
         ) {
           delete llm.api_key;
           delete llm.base_url;

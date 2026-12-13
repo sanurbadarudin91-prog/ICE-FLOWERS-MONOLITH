@@ -654,7 +654,7 @@ export function AutomationSetupPromptStack({
           className="relative w-full"
         >
           <div
-            data-testid="automation-setup-prompt-container"
+            data-testid="automation-setup-prompt-agent-execution-module"
             className="automation-setup-joined-card relative z-10 flex flex-col border border-border bg-surface p-4"
           >
             <textarea
@@ -710,7 +710,7 @@ export function AutomationSetupPromptStack({
           >
             <div
               data-testid="automation-setup-repository"
-              className="@container flex w-full min-w-0 items-start gap-1"
+              className="@agent-execution-module flex w-full min-w-0 items-start gap-1"
             >
               <div className="relative flex shrink-0 items-center gap-2">
                 <span className="text-sm">

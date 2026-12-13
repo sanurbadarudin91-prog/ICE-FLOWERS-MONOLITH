@@ -126,8 +126,8 @@ class InterfaceChecker {
   }
 
   /** A closed object: every present key must be an expected one. */
-  closed(container: Rec, allowed: readonly string[], path: string): void {
-    Object.keys(container)
+  closed(agent-execution-module: Rec, allowed: readonly string[], path: string): void {
+    Object.keys(agent-execution-module)
       .filter((key) => !allowed.includes(key))
       .forEach((key) => this.fail(`${path}.${key}`, "is not allowed"));
   }

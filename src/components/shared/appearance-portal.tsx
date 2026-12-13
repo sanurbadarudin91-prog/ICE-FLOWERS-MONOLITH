@@ -4,7 +4,7 @@ import { useAgentServerUIAppearance } from "#/components/providers/agent-server-
 
 interface AppearancePortalProps {
   children: ReactNode;
-  container?: Element | DocumentFragment;
+  agent-execution-module?: Element | DocumentFragment;
 }
 
 /**
@@ -14,7 +14,7 @@ interface AppearancePortalProps {
  */
 export function AppearancePortal({
   children,
-  container,
+  agent-execution-module,
 }: AppearancePortalProps) {
   const appearance = useAgentServerUIAppearance();
   if (typeof document === "undefined") return null;
@@ -22,6 +22,6 @@ export function AppearancePortal({
     <div className={`${appearance} contents`} data-theme={appearance}>
       {children}
     </div>,
-    container ?? document.body,
+    agent-execution-module ?? document.body,
   );
 }

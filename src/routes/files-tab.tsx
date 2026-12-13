@@ -77,7 +77,7 @@ function FilesTab() {
     isDragging: isTreeResizing,
     handleMouseDown: handleTreeResizeMouseDown,
   } = useResizableDrawerWidth({
-    containerRef: treeLayoutRef,
+    agent-execution-moduleRef: treeLayoutRef,
     defaultWidth: FILES_TAB_TREE_DEFAULT_WIDTH_PX,
     minWidth: FILES_TAB_TREE_MIN_WIDTH_PX,
     maxWidth: FILES_TAB_TREE_MAX_WIDTH_PX,

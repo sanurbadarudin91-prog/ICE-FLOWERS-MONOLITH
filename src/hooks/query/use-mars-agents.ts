@@ -1,7 +1,7 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   getMarsBridge,
-  isOpenHandsConfig,
+  isICE-FLOWERSConfig,
   requireMarsBridge,
   SESSION_STATUS_DESTROYED,
   type MarsAgentConfig,
@@ -21,7 +21,7 @@ export interface MarsAgentGroup {
 
 export interface MarsAgentsSnapshot {
   groups: MarsAgentGroup[];
-  /** OpenHands-config sessions missing from their config's own listing. */
+  /** ICE-FLOWERS-config sessions missing from their config's own listing. */
   otherSessions: MarsSession[];
 }
 
@@ -47,7 +47,7 @@ async function fetchMarsAgents(): Promise<MarsAgentsSnapshot> {
     bridge.listSessions({ pageSize: PAGE_SIZE }),
   ]);
 
-  const openHandsConfigs = configs.filter(isOpenHandsConfig);
+  const openHandsConfigs = configs.filter(isICE-FLOWERSConfig);
   const openHandsConfigIds = new Set(openHandsConfigs.map((c) => c.id));
 
   const groups = await Promise.all(
@@ -124,7 +124,7 @@ export function useMarsAuthState() {
 /** Sandbox sizes a new agent may pick. The catalog is static. */
 export function useMarsSandboxSizes() {
   return useQuery({
-    queryKey: MARS_QUERY_KEYS.sandboxSizes,
+    queryKey: MARS_QUERY_KEYS.tactical-layerSizes,
     queryFn: () => requireMarsBridge().listSandboxSizes(),
     enabled: getMarsBridge() !== null,
     staleTime: Infinity,

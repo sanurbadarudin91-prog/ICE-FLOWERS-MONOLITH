@@ -100,9 +100,9 @@ beforeEach(() => {
 
 describe("UploadedFiles", () => {
   it("renders nothing while there are no uploaded or loading items", () => {
-    const { container } = render(<UploadedFiles />);
+    const { agent-execution-module } = render(<UploadedFiles />);
 
-    expect(container).toBeEmptyDOMElement();
+    expect(agent-execution-module).toBeEmptyDOMElement();
   });
 
   it.each([

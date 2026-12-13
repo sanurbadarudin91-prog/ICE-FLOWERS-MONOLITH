@@ -52,7 +52,7 @@ export interface InstallCanvasExtensionRequest {
 export type CanvasExtensionDispose = () => void;
 
 export interface CanvasExtensionPageMountContext {
-  container: HTMLElement;
+  agent-execution-module: HTMLElement;
   /** Remainder of the route below the page contribution's declared path. */
   path: string;
   navigate: (path: string) => void;
@@ -70,7 +70,7 @@ export interface CanvasExtensionAgentServerRequest {
 }
 
 export interface CanvasExtensionAppBackendViewMountOptions {
-  container: HTMLElement;
+  agent-execution-module: HTMLElement;
 }
 
 export interface CanvasExtensionAppBackendViewHost {

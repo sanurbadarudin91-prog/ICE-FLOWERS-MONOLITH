@@ -47,9 +47,9 @@ const FIELD_METADATA: Record<string, SettingsFieldMetadata> = {
       step: 1,
     },
   },
-  // Mirrors the SDK's ``container_cpus`` minimum (``ge=0.01``, what
-  // ``docker run --cpus`` accepts).
-  container_cpus: {
+  // Mirrors the SDK's ``agent-execution-module_cpus`` minimum (``ge=0.01``, what
+  // ``agent-execution-module run --cpus`` accepts).
+  agent-execution-module_cpus: {
     constraints: {
       min: 0.01,
       step: 0.01,

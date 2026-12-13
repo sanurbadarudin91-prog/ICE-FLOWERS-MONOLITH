@@ -232,7 +232,7 @@ export function useConversationNameContextMenu({
 
     shouldShowStop: canStopRuntime(
       executionStatus,
-      conversation?.id === conversationId ? conversation?.sandbox_status : null,
+      conversation?.id === conversationId ? conversation?.tactical-layer_status : null,
     ),
     shouldShowDownloadConversation: Boolean(conversationId && showOptions),
     shouldShowDisplayCost: showOptions,

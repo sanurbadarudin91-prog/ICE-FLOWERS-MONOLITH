@@ -36,9 +36,9 @@ export interface SkillCardPill {
 
 function computeVisiblePillCount(
   widths: number[],
-  containerWidth: number,
+  agent-execution-moduleWidth: number,
 ): number {
-  if (widths.length === 0 || containerWidth <= 0) return 0;
+  if (widths.length === 0 || agent-execution-moduleWidth <= 0) return 0;
 
   let used = 0;
   for (let i = 0; i < widths.length; i += 1) {
@@ -46,7 +46,7 @@ function computeVisiblePillCount(
     const gap = i > 0 ? PILL_GAP_PX : 0;
     const remaining = widths.length - i - 1;
     const reserve = remaining > 0 ? OVERFLOW_PILL_WIDTH_PX + PILL_GAP_PX : 0;
-    if (used + gap + width + reserve > containerWidth) {
+    if (used + gap + width + reserve > agent-execution-moduleWidth) {
       return Math.max(1, i);
     }
     used += gap + width;
@@ -61,7 +61,7 @@ interface SkillCardPillRowProps {
 
 export function SkillCardPillRow({ pills, testId }: SkillCardPillRowProps) {
   const { t } = useTranslation("openhands");
-  const containerRef = React.useRef<HTMLDivElement>(null);
+  const agent-execution-moduleRef = React.useRef<HTMLDivElement>(null);
   const measureRef = React.useRef<HTMLDivElement>(null);
   const triggerRef = React.useRef<HTMLButtonElement>(null);
   const popoverRef = React.useRef<HTMLDivElement>(null);
@@ -73,14 +73,14 @@ export function SkillCardPillRow({ pills, testId }: SkillCardPillRowProps) {
   } | null>(null);
 
   const recomputeVisibleCount = React.useCallback(() => {
-    const container = containerRef.current;
+    const agent-execution-module = agent-execution-moduleRef.current;
     const measure = measureRef.current;
-    if (!container || !measure) return;
+    if (!agent-execution-module || !measure) return;
 
     const widths = Array.from(measure.children).map(
       (child) => (child as HTMLElement).offsetWidth,
     );
-    setVisibleCount(computeVisiblePillCount(widths, container.clientWidth));
+    setVisibleCount(computeVisiblePillCount(widths, agent-execution-module.clientWidth));
   }, []);
 
   // Recommended cards rebuild the pills array every render; compare ids so an
@@ -98,11 +98,11 @@ export function SkillCardPillRow({ pills, testId }: SkillCardPillRowProps) {
   }, [pillsKey, recomputeVisibleCount]);
 
   React.useEffect(() => {
-    const container = containerRef.current;
-    if (!container || typeof ResizeObserver === "undefined") return undefined;
+    const agent-execution-module = agent-execution-moduleRef.current;
+    if (!agent-execution-module || typeof ResizeObserver === "undefined") return undefined;
 
     const observer = new ResizeObserver(() => recomputeVisibleCount());
-    observer.observe(container);
+    observer.observe(agent-execution-module);
     return () => observer.disconnect();
   }, [recomputeVisibleCount]);
 
@@ -209,7 +209,7 @@ export function SkillCardPillRow({ pills, testId }: SkillCardPillRowProps) {
         ))}
       </div>
       <div
-        ref={containerRef}
+        ref={agent-execution-moduleRef}
         data-testid={testId}
         className="flex w-full min-w-0 max-w-full flex-nowrap items-center gap-1.5 overflow-hidden"
       >

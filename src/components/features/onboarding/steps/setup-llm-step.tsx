@@ -39,7 +39,7 @@ interface SetupLlmStepProps {
 }
 
 /**
- * Fallback when the backend has not exposed a DB-selected OpenHands default.
+ * Fallback when the backend has not exposed a DB-selected ICE-FLOWERS default.
  * A fresh profile starts with this model, and Next saves it even when the user
  * leaves it as is. An existing profile keeps its own model.
  */
@@ -181,7 +181,7 @@ function useOnboardingProfileSeed(isLocalBackend: boolean): {
  * Note: returning Cloud users who already have an LLM configured are
  * intercepted upstream by `OnboardingHost`, so they never reach this
  * step. Users who do reach it are first-time installs (Cloud or Local)
- * who want the OpenHands default pre-filled.
+ * who want the ICE-FLOWERS default pre-filled.
  */
 export function SetupLlmStep({ onBack, onNext }: SetupLlmStepProps) {
   const { t } = useTranslation("openhands");

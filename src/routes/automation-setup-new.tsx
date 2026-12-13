@@ -161,7 +161,7 @@ export default function AutomationSetupNew() {
           </div>
         </div>
         {composerTarget ? (
-          <AppearancePortal container={composerTarget}>
+          <AppearancePortal agent-execution-module={composerTarget}>
             <ComposerDockedProvider enabled minimal>
               <InteractiveChatBox
                 onSubmit={(content) => startConversationFromPrompt(content)}

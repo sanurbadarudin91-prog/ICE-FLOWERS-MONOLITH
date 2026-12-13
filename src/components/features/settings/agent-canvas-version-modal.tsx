@@ -14,7 +14,7 @@ import {
 } from "#/api/agent-canvas-updates";
 import { ModalBackdrop } from "#/components/shared/modals/modal-backdrop";
 import { ModalCloseButton } from "#/components/shared/modals/modal-close-button";
-import DockerIcon from "#/icons/docker.svg?react";
+import DockerIcon from "#/icons/agent-execution-module.svg?react";
 import NpmIcon from "#/icons/npm.svg?react";
 import { I18nKey } from "#/i18n/declaration";
 import { cn } from "#/utils/utils";
@@ -24,9 +24,9 @@ import { displayErrorToast } from "#/utils/custom-toast-handlers";
 
 const COPY_FEEDBACK_MS = 2000;
 
-type UpdateCommandTab = "npm" | "docker";
+type UpdateCommandTab = "npm" | "agent-execution-module";
 
-const UPDATE_COMMAND_TABS: UpdateCommandTab[] = ["npm", "docker"];
+const UPDATE_COMMAND_TABS: UpdateCommandTab[] = ["npm", "agent-execution-module"];
 
 interface AgentCanvasVersionModalProps {
   installedVersion: string;
@@ -65,7 +65,7 @@ export function AgentCanvasVersionModal({
   const command =
     selectedTab === "npm"
       ? AGENT_CANVAS_UPDATE_COMMANDS.npm
-      : AGENT_CANVAS_UPDATE_COMMANDS.docker;
+      : AGENT_CANVAS_UPDATE_COMMANDS.agent-execution-module;
 
   React.useEffect(
     () => () => {

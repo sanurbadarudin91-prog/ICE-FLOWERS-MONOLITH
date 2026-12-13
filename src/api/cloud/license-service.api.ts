@@ -39,7 +39,7 @@ function getActiveCloudBackend(): Backend {
 }
 
 /**
- * Fetch `GET /api/license/status`: the license state an OpenHands Enterprise
+ * Fetch `GET /api/license/status`: the license state an ICE-FLOWERS Enterprise
  * instance shows in its license banner. An instance that predates the route
  * answers with its web app's HTML instead of JSON; that is `null` here.
  */

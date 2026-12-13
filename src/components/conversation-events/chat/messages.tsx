@@ -10,7 +10,7 @@ import React from "react";
 import { useVirtualizer, type VirtualItem } from "@tanstack/react-virtual";
 import { useTranslation } from "react-i18next";
 import { LoaderCircle } from "lucide-react";
-import { OpenHandsEvent } from "#/types/agent-server/core";
+import { ICE-FLOWERSEvent } from "#/types/agent-server/core";
 import type { OHEvent } from "#/stores/use-event-store";
 import { I18nKey } from "#/i18n/declaration";
 import { useAgentState, usePlanningAgentState } from "#/hooks/use-agent-state";
@@ -63,15 +63,15 @@ import {
 } from "#/components/features/conversation/secret-request-card";
 
 interface MessagesProps {
-  messages: OpenHandsEvent[]; // UI events (actions replaced by observations)
-  allEvents: OpenHandsEvent[]; // Full event history (for action lookup)
+  messages: ICE-FLOWERSEvent[]; // UI events (actions replaced by observations)
+  allEvents: ICE-FLOWERSEvent[]; // Full event history (for action lookup)
   hasOlderEvents?: boolean;
   pendingMessages?: React.ReactNode;
   pendingSessionId?: string;
   /** A shared, read-only view: nothing in it can act on the conversation. */
   readOnly?: boolean;
   /**
-   * The chat scroll container element. When provided and the conversation is
+   * The chat scroll agent-execution-module element. When provided and the conversation is
    * long enough, rows are virtualized against it so only a viewport's worth of
    * message DOM is mounted. Omit it (shared/read-only views, isolated mounts)
    * to always render the plain list.
@@ -150,12 +150,12 @@ const ESTIMATED_ROW_HEIGHT = 120;
 /**
  * Vertical gap between rows, matching the plain list's `gap-2`. Absolutely
  * positioned virtual rows drop out of flex flow, so the gap has to be part of
- * each measured row instead of the container.
+ * each measured row instead of the agent-execution-module.
  */
 const ROW_GAP_PX = 8;
 
-const getLastEventId = (events: OpenHandsEvent[]) => events.at(-1)?.id;
-const getLastEvent = (events: OpenHandsEvent[]) => events.at(-1);
+const getLastEventId = (events: ICE-FLOWERSEvent[]) => events.at(-1)?.id;
+const getLastEvent = (events: ICE-FLOWERSEvent[]) => events.at(-1);
 
 /**
  * Supplies one row's disclosure state without rebuilding the context value on
@@ -326,7 +326,7 @@ export const Messages: React.FC<MessagesProps> = React.memo(
       [messages, allEvents, visibleSessions, actionById],
     );
 
-    // `null` (not `undefined`) means the caller has a scroll container but the
+    // `null` (not `undefined`) means the caller has a scroll agent-execution-module but the
     // element is not mounted yet: virtualize the shell rather than rendering
     // every row for a frame.
     //
@@ -654,7 +654,7 @@ export const Messages: React.FC<MessagesProps> = React.memo(
 
     // The virtualizer's scroll element is the chat column, which also holds
     // content *before* this list (top-anchored /model cards, the older-history
-    // spinner). TanStack compares the container's `scrollTop` against item
+    // spinner). TanStack compares the agent-execution-module's `scrollTop` against item
     // starts, so without the list's own offset it believes the list starts at
     // 0 and mounts the wrong rows — leaving blank space near the top once the
     // preceding content is taller than the overscan. Measure the shell's
@@ -790,7 +790,7 @@ export const Messages: React.FC<MessagesProps> = React.memo(
     // shorter than the plain list it replaced, and the browser would clamp the
     // reader's scroll offset.
     React.useLayoutEffect(() => {
-      // A list with no scroll container (shared/read-only views) can never
+      // A list with no scroll agent-execution-module (shared/read-only views) can never
       // virtualize, so its cache is never read: measuring every row on every
       // append there is pure waste. And once the virtual shell has replaced the
       // plain list, its rows are detached: release the observer and its row set
@@ -924,10 +924,10 @@ export const Messages: React.FC<MessagesProps> = React.memo(
         if (!node || !scrollParent) return undefined;
         const parent = node.parentElement;
         const measure = () => {
-          const containerTop = scrollParent.getBoundingClientRect().top;
+          const agent-execution-moduleTop = scrollParent.getBoundingClientRect().top;
           const nodeTop = node.getBoundingClientRect().top;
           setScrollMargin(
-            Math.round(nodeTop - containerTop + scrollParent.scrollTop),
+            Math.round(nodeTop - agent-execution-moduleTop + scrollParent.scrollTop),
           );
         };
         measure();
@@ -992,7 +992,7 @@ export const Messages: React.FC<MessagesProps> = React.memo(
       // When `enabled` first flips on, TanStack seeds its internal offset from
       // `initialOffset` (default 0) and immediately scrolls the element there.
       // The virtualizer tracked nothing while it was disabled, so without this
-      // the container snaps to the top on the threshold-crossing render — and
+      // the agent-execution-module snaps to the top on the threshold-crossing render — and
       // flashes there even when pinned to the bottom — before the chat's
       // stick-to-bottom pulls it back.
       initialOffset: () => scrollParent?.scrollTop ?? 0,
@@ -1007,7 +1007,7 @@ export const Messages: React.FC<MessagesProps> = React.memo(
       // Row heights are unknown until they mount (code blocks, images,
       // expanded output), so measure the live DOM and let the virtualizer
       // correct the offsets. The gap is added here because absolutely
-      // positioned rows are outside the container's flex `gap`. A row that
+      // positioned rows are outside the agent-execution-module's flex `gap`. A row that
       // renders nothing takes no gap, as in the plain list, where its empty
       // `display: contents` wrapper is not a flex item.
       measureElement: (element) => {
@@ -1113,9 +1113,9 @@ export const Messages: React.FC<MessagesProps> = React.memo(
     }, [scrollParent, totalSize]);
 
     // Cancel a correction frame still scheduled when the list unmounts. The
-    // scroll container outlives `Messages` (it is owned by the chat interface),
+    // scroll agent-execution-module outlives `Messages` (it is owned by the chat interface),
     // so a callback that fires after unmount would write `scrollTop` on the live
-    // container for rows that no longer exist. `clearPendingScrollCorrection`
+    // agent-execution-module for rows that no longer exist. `clearPendingScrollCorrection`
     // cancels the frame for the "load older" restore; this covers every other
     // unmount (a conversation switch, the empty-state skeleton).
     React.useEffect(
@@ -1145,10 +1145,10 @@ export const Messages: React.FC<MessagesProps> = React.memo(
       return () => element.removeEventListener("scroll", onScroll);
     }, [scrollParent]);
 
-    // With a scroll container, rows can cross the virtualization threshold
+    // With a scroll agent-execution-module, rows can cross the virtualization threshold
     // and remount into the shell. Persist their expansion by row key in the
     // plain list too, so a control the user opened before the switch restores
-    // once the shared shell mounts. Without a container (shared/read-only
+    // once the shared shell mounts. Without a agent-execution-module (shared/read-only
     // views) component state is stable, so the Provider is omitted.
     const persistExpansion = scrollParent !== undefined;
 
@@ -1235,7 +1235,7 @@ export const Messages: React.FC<MessagesProps> = React.memo(
             height: rowVirtualizer.getTotalSize(),
             width: "100%",
             position: "relative",
-            // The rows are absolutely positioned, so this container has no
+            // The rows are absolutely positioned, so this agent-execution-module has no
             // in-flow content and `min-height: auto` collapses to 0 — as a
             // flex child of the scrolling column it would then be shrunk back
             // to the viewport and the list could never scroll.
@@ -1278,7 +1278,7 @@ export const Messages: React.FC<MessagesProps> = React.memo(
                   width: "100%",
                   // `virtualRow.start` is measured from the scroll element
                   // and so includes the scroll margin; subtract it to place
-                  // rows relative to this container.
+                  // rows relative to this agent-execution-module.
                   transform: `translateY(${virtualRow.start - scrollMargin}px)`,
                 }}
               >

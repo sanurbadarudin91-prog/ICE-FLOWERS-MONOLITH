@@ -2,20 +2,20 @@ import { act, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import useMetricsStore from "#/stores/metrics-store";
 import { useEventStore } from "#/stores/use-event-store";
-import type { OpenHandsEvent } from "#/types/agent-server/core";
+import type { ICE-FLOWERSEvent } from "#/types/agent-server/core";
 import {
   buildContextCompactionResult,
   useAwaitContextCompaction,
 } from "./use-await-context-compaction";
 
-function condensationEvent(id: string): OpenHandsEvent {
+function condensationEvent(id: string): ICE-FLOWERSEvent {
   return {
     id,
     timestamp: new Date().toISOString(),
     source: "environment",
     kind: "Condensation",
     forgotten_event_ids: ["a", "b"],
-  } as OpenHandsEvent;
+  } as ICE-FLOWERSEvent;
 }
 
 describe("buildContextCompactionResult", () => {

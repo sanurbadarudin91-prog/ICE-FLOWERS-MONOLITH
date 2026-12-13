@@ -1,7 +1,7 @@
 export const getLanguageFromPath = (path: string): string => {
   const filename = path.split(/[\\/]/).pop();
-  if (filename?.toLowerCase() === "dockerfile") {
-    return "dockerfile";
+  if (filename?.toLowerCase() === "agent-execution-modulefile") {
+    return "agent-execution-modulefile";
   }
   const extension = filename?.split(".").pop()?.toLowerCase();
   switch (extension) {
@@ -27,8 +27,8 @@ export const getLanguageFromPath = (path: string): string => {
     case "sh":
     case "bash":
       return "bash";
-    case "dockerfile":
-      return "dockerfile";
+    case "agent-execution-modulefile":
+      return "agent-execution-modulefile";
     case "rs":
       return "rust";
     case "go":

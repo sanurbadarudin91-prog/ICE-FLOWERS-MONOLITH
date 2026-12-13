@@ -159,7 +159,7 @@ export function Sidebar() {
     isDragging: isResizingSidebar,
     handleMouseDown: handleSidebarResizeStart,
   } = useResizableDrawerWidth({
-    containerRef: desktopSidebarRef,
+    agent-execution-moduleRef: desktopSidebarRef,
     defaultWidth: SIDEBAR_DEFAULT_WIDTH_PX,
     minWidth: SIDEBAR_MIN_WIDTH_PX,
     maxWidth: SIDEBAR_MAX_WIDTH_PX,

@@ -4,7 +4,7 @@ import { MarkdownTableScroll } from "./markdown-table-scroll";
 
 // Cells wrap once they reach this width so one long sentence cannot stretch the
 // table far past the viewport. A fixed cap (rather than a share of the chat
-// width) avoids container-query/measurement feedback loops inside shrink-to-fit
+// width) avoids agent-execution-module-query/measurement feedback loops inside shrink-to-fit
 // parents such as the user message bubble.
 const CELL_WIDTH_CLASS = "max-w-md break-words";
 

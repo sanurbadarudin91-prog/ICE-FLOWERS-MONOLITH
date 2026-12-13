@@ -1,4 +1,4 @@
-import { OpenHandsEvent } from "#/types/agent-server/core";
+import { ICE-FLOWERSEvent } from "#/types/agent-server/core";
 import {
   isACPToolCallEvent,
   isActionEvent,
@@ -17,7 +17,7 @@ import type {
  * carried; slots and transient events have none, which is what makes "has a
  * seq" mean "is resumable".
  */
-export type UIEvent = OpenHandsEvent & {
+export type UIEvent = ICE-FLOWERSEvent & {
   isFromPlanningAgent?: boolean;
   seq?: number;
 };

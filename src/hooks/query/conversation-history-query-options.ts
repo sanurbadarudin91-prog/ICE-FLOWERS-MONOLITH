@@ -5,7 +5,7 @@ import type { ResolvedActiveBackend } from "#/api/backend-registry/types";
 import type { AppConversation } from "#/api/conversation-service/agent-server-conversation-service.types";
 import { isRuntimeUnavailableSandboxStatus } from "#/utils/conversation-archive-status";
 import { getUnreadableEventFileReason } from "#/utils/unreadable-event-file-error";
-import type { OpenHandsEvent } from "#/types/agent-server/core";
+import type { ICE-FLOWERSEvent } from "#/types/agent-server/core";
 
 export const HISTORY_NAVIGATION_FRESHNESS_MS = 1000;
 
@@ -29,7 +29,7 @@ export function getConversationHistoryScope(
 
 export interface ConversationHistoryPage {
   /** Events in chronological (oldest → newest) order. */
-  events: OpenHandsEvent[];
+  events: ICE-FLOWERSEvent[];
   /** True when the server has more events older than this page. */
   hasMore: boolean;
   /** Optional `next_page_id` from the server for keyset pagination. */
@@ -82,15 +82,15 @@ export function conversationHistoryQueryOptions(
   const isCloud = active.backend.kind === "cloud";
   const runtimeUnavailable =
     isCloud &&
-    (conversation?.sandbox_status === "PAUSED" ||
-      isRuntimeUnavailableSandboxStatus(conversation?.sandbox_status));
+    (conversation?.tactical-layer_status === "PAUSED" ||
+      isRuntimeUnavailableSandboxStatus(conversation?.tactical-layer_status));
 
   return queryOptions<ConversationHistoryPage>({
     queryKey: [
       "conversation-history",
       conversationId,
       // Include the conversation's host + key so a backend swap (or a
-      // re-provisioned cloud sandbox with a new URL) re-fetches.
+      // re-provisioned cloud tactical-layer with a new URL) re-fetches.
       conversation?.conversation_url ?? null,
       conversation?.session_api_key ?? null,
       scope,

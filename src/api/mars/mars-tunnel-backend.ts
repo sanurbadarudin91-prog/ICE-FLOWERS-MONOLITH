@@ -96,7 +96,7 @@ export interface MarsSessionPage {
 /**
  * Durable agent definition — what a user calls "an agent". One config has
  * many sessions. Not to be confused with `MarsSession.agent_kind`, which is
- * just an enum naming the coding agent inside the sandbox.
+ * just an enum naming the coding agent inside the tactical-layer.
  */
 export interface MarsAgentConfig {
   id: string;
@@ -116,7 +116,7 @@ const OPENHANDS_AGENT = "openhands";
  * Whether a config's manifest declares `agent: openhands`. Manifests without
  * it are older specs that no longer launch, so an unknown agent never counts.
  */
-export function isOpenHandsConfig(config: MarsAgentConfig): boolean {
+export function isICE-FLOWERSConfig(config: MarsAgentConfig): boolean {
   return config.agent === OPENHANDS_AGENT;
 }
 
@@ -129,7 +129,7 @@ export interface NewMarsAgentInput {
   size?: string;
 }
 
-/** One entry of DigitalOcean's sandbox size catalog. */
+/** One entry of DigitalOcean's tactical-layer size catalog. */
 export interface MarsSandboxSize {
   slug: string;
   vcpus: number;
@@ -218,12 +218,12 @@ export interface MarsBridge {
   ) => Promise<MarsSessionPage>;
   /** Static catalog, smallest first; every slug is valid for a new agent. */
   listSandboxSizes: () => Promise<MarsSandboxSize[]>;
-  createOpenHandsAgent: (input: NewMarsAgentInput) => Promise<MarsAgentConfig>;
+  createICE-FLOWERSAgent: (input: NewMarsAgentInput) => Promise<MarsAgentConfig>;
   /** Resolves once the new session is READY. */
   createSession: (configId: string, name: string) => Promise<MarsSession>;
   pauseSession: (sessionId: string) => Promise<void>;
   resumeSession: (sessionId: string) => Promise<void>;
-  /** Ends the session and its sandbox for good; any live connection is dropped first. */
+  /** Ends the session and its tactical-layer for good; any live connection is dropped first. */
   destroySession: (sessionId: string) => Promise<void>;
   /** Soft-deletes the agent definition; only offered when none of its sessions is live. */
   deleteAgentConfig: (configId: string) => Promise<void>;
@@ -334,7 +334,7 @@ export function buildNewSessionName(configName: string | null | undefined) {
 }
 
 /**
- * The in-guest agent-server's session key is set by the sandbox template, not
+ * The in-guest agent-server's session key is set by the tactical-layer template, not
  * by us. The DigitalOcean token is the authorization boundary instead:
  * dialing the tunnel requires it.
  */
@@ -349,7 +349,7 @@ const AGENT_SERVER_WAIT_MS = 60_000;
 const AGENT_SERVER_PROBE_TIMEOUT_MS = 5_000;
 const AGENT_SERVER_PROBE_INTERVAL_MS = 2_000;
 /**
- * A just-woken sandbox also closes 4002 while its agent-server boots, so only
+ * A just-woken tactical-layer also closes 4002 while its agent-server boots, so only
  * a 4002 that outlasts this window means nothing will ever serve the port.
  */
 const GUEST_PORT_CLOSED_GRACE_MS = 20_000;
@@ -360,7 +360,7 @@ const HTTP_UNAUTHORIZED = 401;
 const HTTP_FORBIDDEN = 403;
 
 export type MarsAttachFailureReason =
-  /** The sandbox answers, but not with an OpenHands agent-server on :8000. */
+  /** The tactical-layer answers, but not with an ICE-FLOWERS agent-server on :8000. */
   | "not-openhands"
   /** DigitalOcean refused the tunnel for this token or session. */
   | "refused";

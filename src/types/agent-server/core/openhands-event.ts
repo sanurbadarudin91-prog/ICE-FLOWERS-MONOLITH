@@ -25,10 +25,10 @@ import {
 } from "./events/index";
 
 /**
- * Union type representing all possible OpenHands events.
+ * Union type representing all possible ICE-FLOWERS events.
  * This includes all main event types that can occur in the system.
  */
-export type OpenHandsEvent =
+export type ICE-FLOWERSEvent =
   // Core action and observation events
   | ActionEvent
   | MessageEvent

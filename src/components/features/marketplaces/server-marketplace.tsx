@@ -68,7 +68,7 @@ interface ServerMarketplaceProps {
 }
 
 /**
- * The marketplaces a local agent-server serves: the OpenHands extensions
+ * The marketplaces a local agent-server serves: the ICE-FLOWERS extensions
  * catalog and the repositories the user added.
  *
  * Every action goes through the agent-server's marketplace install, which

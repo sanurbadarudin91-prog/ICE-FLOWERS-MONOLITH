@@ -12,21 +12,21 @@ const HOST_WORKSPACE_MODES: WorkspaceMode[] = ["local_repo", "new_worktree"];
  * choice left is where the conversation runs.
  */
 export function getWorkspaceModeOptions(
-  dockerSelectable: boolean,
+  agent-execution-moduleSelectable: boolean,
   hasWorkspace: boolean,
 ): WorkspaceMode[] {
   if (!hasWorkspace) {
-    return dockerSelectable ? ["local_repo", "docker_container"] : [];
+    return agent-execution-moduleSelectable ? ["local_repo", "agent-execution-module_agent-execution-module"] : [];
   }
-  return dockerSelectable
-    ? [...HOST_WORKSPACE_MODES, "docker_container"]
+  return agent-execution-moduleSelectable
+    ? [...HOST_WORKSPACE_MODES, "agent-execution-module_agent-execution-module"]
     : HOST_WORKSPACE_MODES;
 }
 
 const MODE_BY_DEFAULT_RUNTIME: Record<string, WorkspaceMode> = {
   local: "local_repo",
   worktree: "new_worktree",
-  docker: "docker_container",
+  agent-execution-module: "agent-execution-module_agent-execution-module",
 };
 
 /**
@@ -51,7 +51,7 @@ function isWorkspaceMode(value: string | null): value is WorkspaceMode {
   return (
     value === "local_repo" ||
     value === "new_worktree" ||
-    value === "docker_container"
+    value === "agent-execution-module_agent-execution-module"
   );
 }
 
@@ -85,7 +85,7 @@ export function getWorkspaceModeI18nKey(
   if (mode === "new_worktree") {
     return I18nKey.COMMON$WORKSPACE_MODE_NEW_WORKTREE;
   }
-  if (mode === "docker_container") {
+  if (mode === "agent-execution-module_agent-execution-module") {
     return I18nKey.COMMON$WORKSPACE_MODE_DOCKER_CONTAINER;
   }
   return backendKind === "cloud"

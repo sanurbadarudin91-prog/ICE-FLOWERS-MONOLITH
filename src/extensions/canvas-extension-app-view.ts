@@ -16,7 +16,7 @@ export interface CanvasExtensionAppViewSessionContext {
 }
 
 export interface MountCanvasExtensionAppViewOptions {
-  container: HTMLElement;
+  agent-execution-module: HTMLElement;
   labels: CanvasExtensionAppViewLabels;
   createSession: (
     context: CanvasExtensionAppViewSessionContext,
@@ -58,15 +58,15 @@ function validatedSession(
     throw new InvalidCanvasExtensionAppViewSessionError();
   }
 
-  const sandboxTokens = session.iframeSandbox.split(/\s+/).filter(Boolean);
+  const tactical-layerTokens = session.iframeSandbox.split(/\s+/).filter(Boolean);
   if (
-    sandboxTokens.length === 0 ||
-    sandboxTokens.some((token) => !SAFE_SANDBOX_TOKENS.has(token))
+    tactical-layerTokens.length === 0 ||
+    tactical-layerTokens.some((token) => !SAFE_SANDBOX_TOKENS.has(token))
   ) {
     throw new InvalidCanvasExtensionAppViewSessionError();
   }
 
-  return { ...session, url: url.href, iframeSandbox: sandboxTokens.join(" ") };
+  return { ...session, url: url.href, iframeSandbox: tactical-layerTokens.join(" ") };
 }
 
 function createStatus(message: string): HTMLDivElement {
@@ -89,12 +89,12 @@ function createAction(label: string, onClick: () => void): HTMLButtonElement {
 }
 
 export function mountCanvasExtensionAppView({
-  container,
+  agent-execution-module,
   labels,
   createSession,
   revokeSession,
 }: MountCanvasExtensionAppViewOptions): MountedCanvasExtensionAppView {
-  container.classList.add("h-full", "min-h-0", "w-full");
+  agent-execution-module.classList.add("h-full", "min-h-0", "w-full");
   let disposed = false;
   let generation = 0;
   let controller: AbortController | null = null;
@@ -151,7 +151,7 @@ export function mountCanvasExtensionAppView({
     }
     panel.append(description, actions);
     wrapper.append(panel);
-    container.replaceChildren(wrapper);
+    agent-execution-module.replaceChildren(wrapper);
   };
 
   const mount = async () => {
@@ -159,7 +159,7 @@ export function mountCanvasExtensionAppView({
     controller?.abort();
     clearLoadTimeout();
     controller = new AbortController();
-    container.replaceChildren(createStatus(labels.loading));
+    agent-execution-module.replaceChildren(createStatus(labels.loading));
 
     try {
       const response = await createSession({
@@ -175,14 +175,14 @@ export function mountCanvasExtensionAppView({
       const frame = document.createElement("iframe");
       frame.src = created.url;
       frame.title = labels.loading;
-      frame.setAttribute("sandbox", created.iframeSandbox);
+      frame.setAttribute("tactical-layer", created.iframeSandbox);
       frame.className = "h-full w-full border-0 bg-white";
       frame.addEventListener(
         "load",
         () => {
           if (!disposed && currentGeneration === generation) {
             clearLoadTimeout();
-            container.replaceChildren(frame);
+            agent-execution-module.replaceChildren(frame);
           }
         },
         { once: true },
@@ -203,7 +203,7 @@ export function mountCanvasExtensionAppView({
           renderError(labels.unavailable, created.url);
         }
       }, IFRAME_LOAD_TIMEOUT_MS);
-      container.replaceChildren(createStatus(labels.loading), frame);
+      agent-execution-module.replaceChildren(createStatus(labels.loading), frame);
     } catch {
       if (hasSession) await revoke();
       if (disposed || currentGeneration !== generation) return;
@@ -234,7 +234,7 @@ export function mountCanvasExtensionAppView({
       generation += 1;
       controller?.abort();
       clearLoadTimeout();
-      container.replaceChildren();
+      agent-execution-module.replaceChildren();
       void revoke();
     },
   };

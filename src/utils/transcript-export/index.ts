@@ -2,7 +2,7 @@ import { isAskUserAnswerEvent } from "@openhands/typescript-client";
 import { deliveredAnswerIds } from "#/utils/decision-closures";
 import type {
   ActionEvent,
-  OpenHandsEvent,
+  ICE-FLOWERSEvent,
   ObservationEvent,
 } from "#/types/agent-server/core";
 import type { TaskAction } from "#/types/agent-server/core/base/action";
@@ -249,7 +249,7 @@ const getSafeObservationDetails = (
     : "";
 };
 
-const getHookDetails = (event: OpenHandsEvent): string => {
+const getHookDetails = (event: ICE-FLOWERSEvent): string => {
   if (!isHookExecutionEvent(event)) return "";
   return [event.reason, event.error, event.stdout, event.stderr]
     .filter((value): value is string => Boolean(value?.trim()))
@@ -268,10 +268,10 @@ const canRenderActionNarration = (event: ActionEvent): boolean =>
   );
 
 const buildTranscriptEntries = (
-  events: OpenHandsEvent[],
+  events: ICE-FLOWERSEvent[],
   includeToolDetails: boolean,
 ): TranscriptEntry[] => {
-  const uiEvents = events.reduce<OpenHandsEvent[]>((current, event) => {
+  const uiEvents = events.reduce<ICE-FLOWERSEvent[]>((current, event) => {
     try {
       return handleEventForUI(event, current);
     } catch {
@@ -599,7 +599,7 @@ const markdownTimestamp = (
     : "";
 
 export const eventsToMarkdown = (
-  events: OpenHandsEvent[],
+  events: ICE-FLOWERSEvent[],
   options: TranscriptExportOptions,
 ): string => {
   const lines = [`# ${sanitizeMarkdownText(safeTitle(options.title))}`, ""];
@@ -677,7 +677,7 @@ const htmlTimestamp = (
 };
 
 export const eventsToHtml = (
-  events: OpenHandsEvent[],
+  events: ICE-FLOWERSEvent[],
   options: TranscriptExportOptions,
 ): string => {
   const title = safeTitle(options.title);

@@ -147,7 +147,7 @@ export interface Automation {
    */
   timeout?: number | null;
   /**
-   * Leave the run's sandbox for runtime TTL cleanup instead of deleting it
+   * Leave the run's tactical-layer for runtime TTL cleanup instead of deleting it
    * when the run finishes. The service forces it on for
    * `continue_conversation` triggers. Absent from an automation service that
    * does not expose it.
@@ -296,20 +296,20 @@ export interface AutomationRun {
   conversation_id: string | null;
   /**
    * ID of the bash command that ran the automation inside the agent-server
-   * sandbox. Used to fetch run logs from
+   * tactical-layer. Used to fetch run logs from
    * `/api/bash/bash_events/{bash_command_id}` and the matching
    * `BashOutput` events. Null when the run failed before a command was
-   * dispatched (e.g. sandbox provisioning errors).
+   * dispatched (e.g. tactical-layer provisioning errors).
    */
   bash_command_id: string | null;
   /**
-   * ID of the cloud sandbox that hosted the run. Script (deterministic)
+   * ID of the cloud tactical-layer that hosted the run. Script (deterministic)
    * automations never create a conversation, so on cloud backends this is
    * the only handle to the agent-server holding their logs. Null when the
-   * run failed before a sandbox was provisioned; absent entirely against an
+   * run failed before a tactical-layer was provisioned; absent entirely against an
    * automation service that predates the field.
    */
-  sandbox_id?: string | null;
+  tactical-layer_id?: string | null;
   error_detail: string | null;
   status_detail?: AutomationRunStatusDetail | null;
   run_metadata?: AutomationRunMetadata | null;

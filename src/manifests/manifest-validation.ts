@@ -147,8 +147,8 @@ class SetupChecker {
     return this.placeholders(value, path);
   }
 
-  absent(container: Rec, key: string, path: string, reason: string): boolean {
-    if (key in container) return this.fail(`${path}.${key}`, reason);
+  absent(agent-execution-module: Rec, key: string, path: string, reason: string): boolean {
+    if (key in agent-execution-module) return this.fail(`${path}.${key}`, reason);
     return true;
   }
 }

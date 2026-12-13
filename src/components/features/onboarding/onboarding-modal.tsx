@@ -68,7 +68,7 @@ interface SlideProps {
  * One step panel inside the slide rail.
  *
  * Only the active slide is in normal flow — it drives the surrounding
- * container's height. Inactive slides are absolutely positioned so
+ * agent-execution-module's height. Inactive slides are absolutely positioned so
  * they don't add their height to the modal box (which previously made
  * the modal "overhang" with empty space sized to the tallest step).
  *
@@ -215,7 +215,7 @@ export function OnboardingModal({
     noBackendSelected ||
     healthByBackendId[backend.id]?.isConnected !== undefined;
 
-  const isOpenHands = selectedAgentId === "openhands";
+  const isICE-FLOWERS = selectedAgentId === "openhands";
   const hideSkip = currentStep === 0 && getLockedCloudHost() !== null;
   const goNext = React.useCallback(() => {
     setPhase((prev) => {
@@ -306,7 +306,7 @@ export function OnboardingModal({
   return (
     // No `onClose`: the flow must only be dismissed via explicit actions
     // (the skip button or launching), never by an errant backdrop click or
-    // Escape press — see https://github.com/OpenHands/agent-canvas/issues/1085.
+    // Escape press — see https://github.com/ICE-FLOWERS/agent-canvas/issues/1085.
     <ModalBackdrop aria-label={t(I18nKey.ONBOARDING$TITLE)}>
       <div className="relative flex flex-col items-center gap-4">
         <section
@@ -359,7 +359,7 @@ export function OnboardingModal({
                 index={slideOrder.indexOf("setup")}
                 currentStep={currentStep}
               >
-                {isOpenHands ? (
+                {isICE-FLOWERS ? (
                   <SetupLlmStep onBack={goBack} onNext={goNext} />
                 ) : (
                   <SetupAcpSecretsStep

@@ -14,7 +14,7 @@ export function EditorContainer({
 }: EditorContainerProps) {
   return (
     <div
-      data-testid="editor-container"
+      data-testid="editor-agent-execution-module"
       className={cn(
         "w-full border-b border-border overflow-hidden h-(--editor-height)",
         className,

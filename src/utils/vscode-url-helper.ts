@@ -51,7 +51,7 @@ export function getEditorToken(agentServerUrl: string | null): string | null {
  * agent-server v1.67.0 the editor accepts only its own per-process token and
  * answers 401 to anything else.
  *
- * @param exposedUrl The `VSCODE` entry of the sandbox's `exposed_urls`
+ * @param exposedUrl The `VSCODE` entry of the tactical-layer's `exposed_urls`
  * @param token The editor token reported by the runtime, if any
  * @returns The URL carrying the editor token, or null without a token
  */

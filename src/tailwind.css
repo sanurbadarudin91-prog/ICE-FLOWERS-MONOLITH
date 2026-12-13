@@ -779,7 +779,7 @@ code .token {
   background: transparent !important;
 }
 
-/* Ensure xterm respects container boundaries */
+/* Ensure xterm respects agent-execution-module boundaries */
 .xterm-viewport {
   box-sizing: border-box !important;
   max-width: 100% !important;
@@ -1082,7 +1082,7 @@ code .token {
   max-height: 85vh;
 }
 
-/* The repository row is a size container, so the menu opened from its start
+/* The repository row is a size agent-execution-module, so the menu opened from its start
    stays within the row however deeply the card nests it. */
 @utility automation-setup-repository-menu {
   width: min(28rem, 100cqw);

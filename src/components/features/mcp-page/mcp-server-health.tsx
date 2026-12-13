@@ -64,7 +64,7 @@ function getStatusLabel(
  * recovery actions (fix credentials, re-run OAuth, open the docs).
  *
  * Renders nothing for stdio servers on cloud backends: those spawn inside
- * the cloud sandbox, so `McpService.testServer` short-circuits them with a
+ * the cloud tactical-layer, so `McpService.testServer` short-circuits them with a
  * synthetic success that must not be presented as a health verdict. Remote
  * servers on cloud backends are probed through the app server.
  */

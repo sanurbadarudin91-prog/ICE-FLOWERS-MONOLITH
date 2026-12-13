@@ -15,38 +15,38 @@ interface AlertConfig {
   label: string;
   icon: IconType;
   // Literal semantic recipes remain visible to the Tailwind content scanner.
-  containerClass: string;
+  agent-execution-moduleClass: string;
 }
 
 const ALERT_CONFIG: Record<AlertType, AlertConfig> = {
   note: {
     label: "Note",
     icon: FaCircleInfo,
-    containerClass:
+    agent-execution-moduleClass:
       "border-l-markdown-alert-note bg-markdown-alert-note/5 text-markdown-alert-note",
   },
   tip: {
     label: "Tip",
     icon: FaLightbulb,
-    containerClass:
+    agent-execution-moduleClass:
       "border-l-markdown-alert-tip bg-markdown-alert-tip/5 text-markdown-alert-tip",
   },
   important: {
     label: "Important",
     icon: FaCircleExclamation,
-    containerClass:
+    agent-execution-moduleClass:
       "border-l-markdown-alert-important bg-markdown-alert-important/5 text-markdown-alert-important",
   },
   warning: {
     label: "Warning",
     icon: FaTriangleExclamation,
-    containerClass:
+    agent-execution-moduleClass:
       "border-l-markdown-alert-warning bg-markdown-alert-warning/5 text-markdown-alert-warning",
   },
   caution: {
     label: "Caution",
     icon: FaCircleStop,
-    containerClass:
+    agent-execution-moduleClass:
       "border-l-markdown-alert-caution bg-markdown-alert-caution/5 text-markdown-alert-caution",
   },
 };
@@ -84,7 +84,7 @@ export function blockquote({
         data-testid={`markdown-alert-${alertType}`}
         className={cn(
           "my-3 rounded-r-sm border-l-4 px-3 py-2",
-          config.containerClass,
+          config.agent-execution-moduleClass,
         )}
       >
         <p className="flex items-center gap-2 font-semibold">

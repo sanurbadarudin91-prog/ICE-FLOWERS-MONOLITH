@@ -4,7 +4,7 @@ import { isRuntimeUnavailableSandboxStatus } from "#/utils/conversation-archive-
 /**
  * Whether the active conversation's runtime is unavailable, so runtime-backed
  * affordances (chat input, git/panel toggles) are read-only. Covers both a
- * missing (non-resumable) sandbox and an errored one.
+ * missing (non-resumable) tactical-layer and an errored one.
  *
  * This is the read-only gate, not the archive predicate: use
  * `isEffectivelyArchivedConversation` for the archived presentation (list
@@ -12,5 +12,5 @@ import { isRuntimeUnavailableSandboxStatus } from "#/utils/conversation-archive-
  */
 export function useIsArchivedConversation() {
   const { data: conversation } = useActiveConversation();
-  return isRuntimeUnavailableSandboxStatus(conversation?.sandbox_status);
+  return isRuntimeUnavailableSandboxStatus(conversation?.tactical-layer_status);
 }

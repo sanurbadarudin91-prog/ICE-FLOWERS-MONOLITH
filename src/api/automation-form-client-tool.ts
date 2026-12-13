@@ -125,7 +125,7 @@ export function buildAutomationFormUpdateClientTool(
 
 /**
  * System-message suffix for a setup conversation, sent with the form tool.
- * The sandbox can also reach the automation API, and keyword-triggered skills
+ * The tactical-layer can also reach the automation API, and keyword-triggered skills
  * describe creating automations there, which would skip the user's review of
  * the form.
  */

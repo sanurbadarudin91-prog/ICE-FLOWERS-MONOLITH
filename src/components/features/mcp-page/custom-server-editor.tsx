@@ -64,7 +64,7 @@ export function CustomServerEditor({
   const [isOauthTesting, setIsOauthTesting] = React.useState(false);
 
   // stdio servers cannot be probed from a cloud backend (they spawn inside the
-  // sandbox): `McpService.testServer` short-circuits them with a synthetic
+  // tactical-layer): `McpService.testServer` short-circuits them with a synthetic
   // success so the save still completes. Hide the manual "Test connection"
   // button and the resulting message for them so cloud users aren't shown a
   // misleading "0 tools" result. Remote servers are probed via the app server.

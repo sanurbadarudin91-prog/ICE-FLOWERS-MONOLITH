@@ -9,7 +9,7 @@ import csharp from "react-syntax-highlighter/dist/esm/languages/prism/csharp";
 import css from "react-syntax-highlighter/dist/esm/languages/prism/css";
 import dart from "react-syntax-highlighter/dist/esm/languages/prism/dart";
 import diff from "react-syntax-highlighter/dist/esm/languages/prism/diff";
-import docker from "react-syntax-highlighter/dist/esm/languages/prism/docker";
+import agent-execution-module from "react-syntax-highlighter/dist/esm/languages/prism/agent-execution-module";
 import elixir from "react-syntax-highlighter/dist/esm/languages/prism/elixir";
 import erlang from "react-syntax-highlighter/dist/esm/languages/prism/erlang";
 import fsharp from "react-syntax-highlighter/dist/esm/languages/prism/fsharp";
@@ -77,7 +77,7 @@ const LANGUAGES: Record<string, unknown> = {
   css,
   dart,
   diff,
-  docker,
+  agent-execution-module,
   elixir,
   erlang,
   fsharp,

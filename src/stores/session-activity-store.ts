@@ -12,8 +12,8 @@ export interface SessionActivity {
   phase: "pending" | "connecting" | "complete" | "failed";
   steps: AppConversationStartTaskStatus[];
   currentStatus?: AppConversationStartTaskStatus;
-  /** Whether the session's sandbox came from a warm pool; unset when unknown. */
-  sandboxFromWarmPool?: boolean;
+  /** Whether the session's tactical-layer came from a warm pool; unset when unknown. */
+  tactical-layerFromWarmPool?: boolean;
   open: boolean;
   detailsOpen?: boolean;
   afterEventId?: string;
@@ -65,7 +65,7 @@ interface SessionActivityState {
   observe: (
     key: string,
     status: AppConversationStartTaskStatus,
-    sandboxFromWarmPool?: boolean | null,
+    tactical-layerFromWarmPool?: boolean | null,
   ) => void;
   complete: (key: string, id: string) => void;
   transfer: (from: string, to: string) => void;
@@ -109,7 +109,7 @@ export const useSessionActivityStore = create<SessionActivityState>()(
             ),
           };
         }),
-      observe: (key, status, sandboxFromWarmPool) =>
+      observe: (key, status, tactical-layerFromWarmPool) =>
         set((state) => {
           const entries = state.entries[key];
           const last = entries?.at(-1);
@@ -118,8 +118,8 @@ export const useSessionActivityStore = create<SessionActivityState>()(
           const next: SessionActivity = {
             ...last,
             currentStatus: status,
-            sandboxFromWarmPool:
-              sandboxFromWarmPool ?? last.sandboxFromWarmPool,
+            tactical-layerFromWarmPool:
+              tactical-layerFromWarmPool ?? last.tactical-layerFromWarmPool,
             steps: last.steps.includes(status)
               ? last.steps
               : [...last.steps, status],

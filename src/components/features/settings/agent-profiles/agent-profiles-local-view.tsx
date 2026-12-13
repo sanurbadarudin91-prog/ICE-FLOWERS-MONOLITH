@@ -182,7 +182,7 @@ function toAgentSettingsOverride(
   };
 }
 
-/** An OpenHands `default` opens on the MCP servers switched on and every secret. */
+/** An ICE-FLOWERS `default` opens on the MCP servers switched on and every secret. */
 function defaultProfileOverride(
   profile: AgentProfile,
   settings: Settings | undefined,
@@ -197,7 +197,7 @@ function defaultProfileOverride(
 /**
  * AgentProfilesLocalView mirrors {@link LlmSettingsLocalView}: a list of the
  * user's Agent profiles, with a create/edit view that reuses the existing Agent
- * settings form (embedded) plus a profile name and — for OpenHands profiles —
+ * settings form (embedded) plus a profile name and — for ICE-FLOWERS profiles —
  * an LLM-profile picker.
  */
 export function AgentProfilesLocalView() {
@@ -290,7 +290,7 @@ export function AgentProfilesLocalView() {
     setNameTouched(false);
     setEditingProfile(null);
     setSeedProfile(seed);
-    // A new profile copies an OpenHands `default`, skills included.
+    // A new profile copies an ICE-FLOWERS `default`, skills included.
     setOverride({
       ...(seed
         ? toAgentSettingsOverride(seed)
@@ -558,7 +558,7 @@ export function AgentProfilesLocalView() {
     viewMode === "edit" && editingProfile
       ? t(I18nKey.SETTINGS$PROFILE_LOADED, { name: editingProfile.name })
       : t(I18nKey.SETTINGS$AGENT_PROFILE_SAVE_HINT);
-  const isOpenHands = saveControl?.agentType !== "acp";
+  const isICE-FLOWERS = saveControl?.agentType !== "acp";
   const isDefaultLocked =
     viewMode === "edit" && isSharedDefault(editingProfile?.name);
   const isEditingDefault =
@@ -593,11 +593,11 @@ export function AgentProfilesLocalView() {
       : "";
   const availableLlmRefsDirty =
     viewMode === "edit" &&
-    isOpenHands &&
+    isICE-FLOWERS &&
     !sameAvailableLlmRefs(availableLlmProfileRefs, loadedAvailableLlmRefs);
   const llmProfileRefDirty =
     viewMode === "edit" &&
-    isOpenHands &&
+    isICE-FLOWERS &&
     effectiveDefaultLlmProfileRef !== loadedDefaultLlmProfileRef;
   const hasUnsavedChanges =
     viewMode === "create" ||

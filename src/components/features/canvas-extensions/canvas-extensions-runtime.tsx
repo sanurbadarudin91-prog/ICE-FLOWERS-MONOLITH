@@ -257,9 +257,9 @@ export function CanvasExtensionsRuntimeProvider({
           ...(appBackendViewClient
             ? {
                 appBackendView: {
-                  mount: ({ container }) => {
+                  mount: ({ agent-execution-module }) => {
                     const mounted = mountCanvasExtensionAppView({
-                      container,
+                      agent-execution-module,
                       labels: appViewLabelsRef.current,
                       createSession: ({ signal }) =>
                         appBackendViewClient.createSession(signal),

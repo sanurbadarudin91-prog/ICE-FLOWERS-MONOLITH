@@ -4,7 +4,7 @@ import { useActiveBackend } from "#/contexts/active-backend-context";
 import { MARKETPLACES_QUERY_KEYS } from "./query-keys";
 
 /**
- * The marketplaces the local agent-server knows: the OpenHands extensions
+ * The marketplaces the local agent-server knows: the ICE-FLOWERS extensions
  * default, operator entries, and the ones the user added. A Cloud backend has
  * no such list yet, and an older agent-server answers 404; the Marketplace
  * then shows the catalog bundled with Canvas.

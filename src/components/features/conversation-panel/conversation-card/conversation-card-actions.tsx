@@ -23,7 +23,7 @@ interface ConversationCardActionsProps {
   onStop?: (event: React.MouseEvent<HTMLButtonElement>) => void;
   onNewConversationInSandbox?: (
     event: React.MouseEvent<HTMLButtonElement>,
-    sandboxWorkspace: SandboxWorkspace,
+    tactical-layerWorkspace: SandboxWorkspace,
   ) => void;
   onEdit?: (event: React.MouseEvent<HTMLButtonElement>) => void;
   onEditTags?: (event: React.MouseEvent<HTMLButtonElement>) => void;
@@ -34,7 +34,7 @@ interface ConversationCardActionsProps {
   isShared?: boolean;
   onToggleShared?: (event: React.MouseEvent<HTMLButtonElement>) => void;
   executionStatus?: ExecutionStatus | null;
-  sandboxStatus?: SandboxStatus | null;
+  tactical-layerStatus?: SandboxStatus | null;
   conversationId?: string;
   showOptions?: boolean;
 }
@@ -56,13 +56,13 @@ export function ConversationCardActions({
   isShared,
   onToggleShared,
   executionStatus,
-  sandboxStatus,
+  tactical-layerStatus,
   conversationId,
   showOptions,
 }: ConversationCardActionsProps) {
   const { t } = useTranslation("openhands");
   const isPaused = isExecutionPaused(executionStatus);
-  const canStop = canStopRuntime(executionStatus, sandboxStatus);
+  const canStop = canStopRuntime(executionStatus, tactical-layerStatus);
   const anchorRef = useRef<HTMLButtonElement>(null);
   const [, bumpPosition] = useReducer((i: number) => i + 1, 0);
   useCloseOnEscape(
@@ -76,7 +76,7 @@ export function ConversationCardActions({
     // Anchor ref is assigned after the ellipsis mounts; measure on the next frame.
     bumpPosition();
     // The scroll listener is in capture phase so it fires for nested scroll
-    // containers too. Coalesce bursts via rAF so fast scrolling triggers at
+    // agent-execution-modules too. Coalesce bursts via rAF so fast scrolling triggers at
     // most one reposition per paint frame instead of one per scroll event.
     let frame = 0;
     const update = () => {
@@ -134,7 +134,7 @@ export function ConversationCardActions({
         className={cn(isPaused && "opacity-60")}
       />
       {contextMenuOpen && floatingPosition && portalTarget ? (
-        <AppearancePortal container={portalTarget}>
+        <AppearancePortal agent-execution-module={portalTarget}>
           <ConversationCardContextMenu
             ignoreOutsideClickRef={anchorRef}
             floatingPosition={floatingPosition}

@@ -60,7 +60,7 @@ function toAbsoluteRuntimePath(path: string): string {
  * per-conversation runtime host directly via the SDK's public `HttpClient`
  * (the typed `gitChanges`/`gitDiff` wrappers don't know the newer
  * endpoints/params, and they re-wrap errors, dropping the `.status` needed
- * for 404 feature-detection). Authenticated with the sandbox's session API
+ * for 404 feature-detection). Authenticated with the tactical-layer's session API
  * key; the runtime CORS allowlist permits the cross-origin cloud call.
  */
 async function getFromRuntime<T>(

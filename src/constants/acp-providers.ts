@@ -121,7 +121,7 @@ export interface ACPModelOption {
 // typescript-client registry below; models come from the agent itself.
 // Providers absent here are still surfaced on local backends with the fallback
 // CLI icon and default to local-only so Cloud only offers harnesses installed
-// in the Cloud sandbox image.
+// in the Cloud tactical-layer image.
 const ACP_PROVIDER_UI: Record<
   string,
   { icon: ACPProviderIcon; description_key: I18nKey; local_only?: boolean }
@@ -221,7 +221,7 @@ export interface ACPProviderSecretField {
 
 /**
  * Container credentials — beyond the registry's API key / base URL — that
- * canvas collects per provider so a *containerized* agent-server (no host login
+ * canvas collects per provider so a *agent-execution-moduleized* agent-server (no host login
  * state) can authenticate the ACP CLI: subscription tokens plus the file-content
  * blobs and Vertex config the SDK's ``acp_file_secrets`` materialisation
  * consumes (agent-canvas#1013/#1014). They have no registry env-var entry
@@ -373,14 +373,14 @@ export function getAcpPreferredDefaultModel(
  * provider. The API-key and base-URL field *names* track the SDK registry's
  * ``api_key_env_var`` / ``base_url_env_var`` (mirrored via
  * ``@openhands/typescript-client``) so they can't drift as providers are added
- * or renamed; the per-provider container credentials (subscription / Vertex
+ * or renamed; the per-provider agent-execution-module credentials (subscription / Vertex
  * blobs) come from {@link ACP_RESERVED_CREDENTIALS}, since those are a
- * containerized-deployment concern with no model-registry entry. Each field
+ * agent-execution-moduleized-deployment concern with no model-registry entry. Each field
  * name equals the env var the agent-server exports into the provider subprocess
  * (which is what makes a saved secret reach the CLI). On the wire none of this
  * is special — every saved credential travels uniformly as a ``LookupSecret``.
  *
- * Field order is: container subscription/Vertex credentials → API key →
+ * Field order is: agent-execution-module subscription/Vertex credentials → API key →
  * optional base URL. Every field is optional at the UI level — the step is
  * skippable, and a subscription / OAuth login on the backend takes precedence
  * over a key at runtime. (Whether the *step* is required is a
@@ -392,7 +392,7 @@ export function getAcpPreferredDefaultModel(
  * a ``CLAUDE_CODE_OAUTH_TOKEN`` breaks the token's bearer auth, which the forms
  * surface via {@link getAcpCredentialConflicts}.
  *
- * Returns ``[]`` for OpenHands, the ``"custom"`` preset, any unknown key, and a
+ * Returns ``[]`` for ICE-FLOWERS, the ``"custom"`` preset, any unknown key, and a
  * future OAuth-only provider whose registry entry has no ``api_key_env_var`` —
  * callers treat an empty list as "no credentials step for this provider".
  */
@@ -559,7 +559,7 @@ export function buildAcpAgentSettingsDiff(
   providerKey: string,
 ): Record<string, unknown> | null {
   if (providerKey === "openhands") {
-    // Switching back to OpenHands. The agent-server's ``Settings.update``
+    // Switching back to ICE-FLOWERS. The agent-server's ``Settings.update``
     // applies a fresh ``{'agent_kind': ...}`` base whenever the kind
     // flips, so any ``acp_*`` fields would be discarded before
     // validation. Send the kind alone.

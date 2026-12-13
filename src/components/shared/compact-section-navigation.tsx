@@ -27,13 +27,13 @@ function SectionDisclosure({
   const [isOpen, setIsOpen] = useState(false);
   const menuId = useId();
   const triggerRef = useRef<HTMLButtonElement>(null);
-  const containerRef = useClickOutsideElement<HTMLDivElement>(() =>
+  const agent-execution-moduleRef = useClickOutsideElement<HTMLDivElement>(() =>
     setIsOpen(false),
   );
   useCloseOnEscape(isOpen, () => setIsOpen(false), triggerRef);
 
   return (
-    <div ref={containerRef} className="relative" data-testid={testId}>
+    <div ref={agent-execution-moduleRef} className="relative" data-testid={testId}>
       <button
         ref={triggerRef}
         type="button"

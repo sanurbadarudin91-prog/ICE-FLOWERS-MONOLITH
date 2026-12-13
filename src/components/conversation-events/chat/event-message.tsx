@@ -1,6 +1,6 @@
 import React from "react";
 import {
-  OpenHandsEvent,
+  ICE-FLOWERSEvent,
   MessageEvent,
   ActionEvent,
 } from "#/types/agent-server/core";
@@ -48,7 +48,7 @@ import { getReasoningContent, splitInlineThink } from "./event-thought-helpers";
 import { useStreamedText } from "#/hooks/use-streamed-text";
 
 interface EventMessageProps {
-  event: OpenHandsEvent & { isFromPlanningAgent?: boolean };
+  event: ICE-FLOWERSEvent & { isFromPlanningAgent?: boolean };
   /**
    * The action paired with an observation. null means the caller performed
    * the lookup and found no action.

@@ -99,9 +99,9 @@ export function WebSocketProviderWrapper({
   // A paused or unavailable runtime cannot accept a WebSocket connection. Its
   // persisted event history remains available through the backend API.
   const conversationUrl =
-    conversation?.sandbox_status === "PAUSED" ||
-    conversation?.sandbox_status === "STARTING" ||
-    isRuntimeUnavailableSandboxStatus(conversation?.sandbox_status)
+    conversation?.tactical-layer_status === "PAUSED" ||
+    conversation?.tactical-layer_status === "STARTING" ||
+    isRuntimeUnavailableSandboxStatus(conversation?.tactical-layer_status)
       ? null
       : conversation?.conversation_url;
 

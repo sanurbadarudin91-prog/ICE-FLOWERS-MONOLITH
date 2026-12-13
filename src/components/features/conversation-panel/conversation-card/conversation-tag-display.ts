@@ -39,7 +39,7 @@ export type ConversationTagLabelKind =
 
 /**
  * Map a server tag key to a hovercard label kind. ``archiveworkspacepath`` is
- * treated as "workspace" — the sandbox working directory for the conversation.
+ * treated as "workspace" — the tactical-layer working directory for the conversation.
  * ACM / Work stamps (``Appmode``, ``Worktools``, ``Workwsid``) get dedicated
  * kinds so chips and hovercards show friendly labels instead of the wire key.
  *
@@ -175,17 +175,17 @@ export function truncateTagChipValue(
 }
 
 /**
- * How many chips fit in ``containerWidth`` while keeping a single nowrap row
+ * How many chips fit in ``agent-execution-moduleWidth`` while keeping a single nowrap row
  * and reserving space for a ``+N`` overflow control when any chips would hide.
  *
- * Returns ``widths.length`` when ``containerWidth <= 0`` (not laid out yet /
+ * Returns ``widths.length`` when ``agent-execution-moduleWidth <= 0`` (not laid out yet /
  * jsdom) so callers can show every chip until a real measurement arrives.
  * Returns ``0`` when the row is too narrow for even one chip + overflow — the
  * UI then shows only the ``+N`` control with the full list in the popover.
  */
 export function computeVisibleTagChipCount(
   widths: number[],
-  containerWidth: number,
+  agent-execution-moduleWidth: number,
   options: {
     gapPx?: number;
     overflowWidthPx?: number;
@@ -197,7 +197,7 @@ export function computeVisibleTagChipCount(
   if (widths.length === 0) {
     return 0;
   }
-  if (containerWidth <= 0) {
+  if (agent-execution-moduleWidth <= 0) {
     return widths.length;
   }
 
@@ -207,7 +207,7 @@ export function computeVisibleTagChipCount(
     const gap = i > 0 ? gapPx : 0;
     const remaining = widths.length - i - 1;
     const reserve = remaining > 0 ? overflowWidthPx + gapPx : 0;
-    if (used + gap + width + reserve > containerWidth) {
+    if (used + gap + width + reserve > agent-execution-moduleWidth) {
       return i;
     }
     used += gap + width;

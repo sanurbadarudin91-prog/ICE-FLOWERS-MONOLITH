@@ -142,14 +142,14 @@ export function ConversationNameWithStatus() {
               onClose={closeMenu}
               ignoreOutsideClickRef={triggerRef}
               onStopServer={
-                canStopRuntime(executionStatus, conversation?.sandbox_status)
+                canStopRuntime(executionStatus, conversation?.tactical-layer_status)
                   ? handleStopServer
                   : undefined
               }
               onStartServer={
-                // A running sandbox needs no start; the composer resumes the agent.
+                // A running tactical-layer needs no start; the composer resumes the agent.
                 isExecutionPaused(executionStatus) &&
-                conversation?.sandbox_status !== "RUNNING"
+                conversation?.tactical-layer_status !== "RUNNING"
                   ? handleStartServer
                   : undefined
               }

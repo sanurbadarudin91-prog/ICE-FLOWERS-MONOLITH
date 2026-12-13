@@ -36,7 +36,7 @@ interface SetupAcpSecretsStepProps {
  * Onboarding credentials step for ACP providers (Claude Code, Codex, Gemini
  * CLI). The fields are derived from {@link getAcpProviderSecrets}: the API key
  * + optional base URL (from the SDK registry) plus the per-provider
- * credentials a *containerized* agent-server needs (Codex ``auth.json``, the
+ * credentials a *agent-execution-moduleized* agent-server needs (Codex ``auth.json``, the
  * Claude OAuth token, the Gemini Vertex service-account JSON + project/location).
  * Each field maps 1:1 to a **global secret** whose name equals the env var the
  * agent-server exports into the provider subprocess, so saving here is the same
@@ -44,7 +44,7 @@ interface SetupAcpSecretsStepProps {
  *
  * The step is **optional on a backend that can fall back to a host login** (a
  * native agent-server where the user has already run ``claude``/``codex``/
- * ``gcloud`` login) and **required otherwise** — a fresh Docker container or a
+ * ``gcloud`` login) and **required otherwise** — a fresh Docker agent-execution-module or a
  * cloud backend has no host login, so the agent can't authenticate without
  * credentials. Required-ness is capability-driven (see {@link backendRequiresAcpCredentials}):
  * we never block "Next" when the login probe detects an existing session, and
@@ -89,7 +89,7 @@ export function SetupAcpSecretsStep({
   const isAuthenticated = authStatus === "authenticated";
   // Required when the backend can't fall back to a host login (see component
   // docstring). Cloud never has one; a local backend that probes as logged-out
-  // is a fresh container — require credentials there, but stay permissive when
+  // is a fresh agent-execution-module — require credentials there, but stay permissive when
   // the probe resolves "unknown" so a native dev is never blocked.
   const required = backendRequiresAcpCredentials(
     activeBackend.backend.kind,
@@ -232,7 +232,7 @@ export function SetupAcpSecretsStep({
  * - **cloud** → always required: a remote backend has no host CLI login to fall
  *   back on.
  * - **local + ``"unauthenticated"``** → required: the probe ran and found no
- *   login, i.e. a fresh containerized agent-server.
+ *   login, i.e. a fresh agent-execution-moduleized agent-server.
  * - **local + ``"authenticated"`` / ``"unknown"``** → optional: either a login
  *   exists, or the probe couldn't classify it (CLI missing, odd output) — in
  *   which case we stay permissive rather than block a working native dev.

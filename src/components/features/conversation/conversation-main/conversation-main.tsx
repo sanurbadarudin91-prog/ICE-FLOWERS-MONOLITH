@@ -158,7 +158,7 @@ export function ConversationMain({ children }: { children?: ReactNode } = {}) {
   const showMobileAutomationForm =
     isMobile && isAutomationSetupMode && mobileAutomationView === "form";
 
-  const { leftWidth, rightWidth, isDragging, containerRef, handleMouseDown } =
+  const { leftWidth, rightWidth, isDragging, agent-execution-moduleRef, handleMouseDown } =
     useResizablePanels({
       defaultLeftWidth: 50,
       minLeftWidth: 30,
@@ -303,7 +303,7 @@ export function ConversationMain({ children }: { children?: ReactNode } = {}) {
       ) : null}
 
       <div
-        ref={containerRef}
+        ref={agent-execution-moduleRef}
         className={cn(
           "flex flex-1 overflow-hidden",
           isMobile
@@ -478,7 +478,7 @@ export function ConversationMain({ children }: { children?: ReactNode } = {}) {
                 ) : null}
                 {showDockedComposer ? (
                   // The setup form scrolls in a padded column with a stable
-                  // scrollbar gutter. This overlay has to be a scroll container
+                  // scrollbar gutter. This overlay has to be a scroll agent-execution-module
                   // with the same gutter, or the composer centers in a wider
                   // box and sits off the fields.
                   <AutomationSetupDockedComposer
@@ -492,7 +492,7 @@ export function ConversationMain({ children }: { children?: ReactNode } = {}) {
         {!children && (
           <ConversationOverviewDrawer
             isMobile={isMobile}
-            resizeContainerRef={containerRef}
+            resizeContainerRef={agent-execution-moduleRef}
           />
         )}
       </div>

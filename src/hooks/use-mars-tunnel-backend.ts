@@ -8,7 +8,7 @@ import {
   openMarsTunnel,
   waitForMarsAgentServer,
 } from "#/api/mars/mars-tunnel-backend";
-import { prepareMarsSandbox } from "#/api/mars/mars-sandbox-setup";
+import { prepareMarsSandbox } from "#/api/mars/mars-tactical-layer-setup";
 import { resetBackendHealth } from "#/api/backend-registry/health-store";
 import { useActiveBackendContext } from "#/contexts/active-backend-context";
 import {
@@ -162,7 +162,7 @@ export function useMarsTunnelBackend() {
  * another process has since taken yields a new one.
  *
  * Only the active one: connecting resumes a paused session, so restoring
- * every registered session would wake (and bill) sandboxes the user is not
+ * every registered session would wake (and bill) tactical-layeres the user is not
  * using.
  *
  * Returns true while the backend active at launch is still being
@@ -200,7 +200,7 @@ export function useRestoreMarsTunnels(): boolean {
     if (attempted.current.has(backend.id)) return;
     attempted.current.add(backend.id);
 
-    // A paused sandbox is woken by the connect; its agent-server answers
+    // A paused tactical-layer is woken by the connect; its agent-server answers
     // only once booted.
     void connectAndWait(sessionId, {
       localPort: getMarsBackendLocalPort(backend),

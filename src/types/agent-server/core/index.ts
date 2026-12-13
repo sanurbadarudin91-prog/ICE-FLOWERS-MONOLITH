@@ -6,5 +6,5 @@ export * from "./base";
 // Event types (main events that extend BaseEvent)
 export * from "./events";
 
-// Union type for all OpenHands events
+// Union type for all ICE-FLOWERS events
 export * from "./openhands-event";

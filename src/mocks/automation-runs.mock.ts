@@ -29,7 +29,7 @@ function makeRun(
     status,
     conversation_id: hasConversation ? `conv-${id}` : null,
     // Runs that have a conversation also have a bash command; runs that
-    // failed before sandbox creation have neither.
+    // failed before tactical-layer creation have neither.
     bash_command_id: hasConversation ? `cmd-${id}` : null,
     error_detail:
       status === AutomationRunStatus.FAILED
@@ -102,7 +102,7 @@ export const MOCK_AUTOMATION_RUNS: Record<string, AutomationRun[]> = {
     makeRun("r1-10", AutomationRunStatus.COMPLETED, 11),
   ],
   "a1000000-0000-0000-0000-000000000002": [
-    // Queued: no sandbox or conversation yet, and only the phase says so.
+    // Queued: no tactical-layer or conversation yet, and only the phase says so.
     makeInFlightRun(
       "r2-00",
       AutomationRunStatus.PENDING,
@@ -131,7 +131,7 @@ export const MOCK_AUTOMATION_RUNS: Record<string, AutomationRun[]> = {
     makeRun("r3-03", AutomationRunStatus.SKIPPED, 3, 9, false),
   ],
   "a1000000-0000-0000-0000-000000000004": [
-    makeRun("r4-01", AutomationRunStatus.FAILED, 14, 11, false), // Failed before sandbox creation
+    makeRun("r4-01", AutomationRunStatus.FAILED, 14, 11, false), // Failed before tactical-layer creation
     makeRun("r4-02", AutomationRunStatus.COMPLETED, 21, 11),
   ],
   "a1000000-0000-0000-0000-000000000005": [],

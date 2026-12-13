@@ -7,7 +7,7 @@ export function WorkspaceModeIcon({ mode }: { mode: WorkspaceMode }) {
   if (mode === "new_worktree") {
     return <GitBranch className="size-3" strokeWidth={2} aria-hidden />;
   }
-  if (mode === "docker_container") {
+  if (mode === "agent-execution-module_agent-execution-module") {
     return <FaDocker className="size-3" aria-hidden />;
   }
 

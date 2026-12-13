@@ -36,7 +36,7 @@ interface AgentProfileActionsMenuProps {
   /**
    * Element the menu anchors against. When provided, the menu renders into a
    * body portal with fixed positioning so it isn't clipped by scroll
-   * containers (matches the LLM-profiles menu behavior).
+   * agent-execution-modules (matches the LLM-profiles menu behavior).
    */
   anchorRef?: React.RefObject<HTMLElement | null>;
 }

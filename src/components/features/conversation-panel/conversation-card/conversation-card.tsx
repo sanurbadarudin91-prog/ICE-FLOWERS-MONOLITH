@@ -41,12 +41,12 @@ interface ConversationCardProps {
   onUnarchive?: () => void;
   onStop?: () => void;
   /**
-   * Starts a new conversation in this conversation's sandbox, in a workspace
+   * Starts a new conversation in this conversation's tactical-layer, in a workspace
    * of its own or in this conversation's workspace. The panel passes it only
-   * for Cloud rows whose sandbox can still be used, so the menu item
-   * disappears on Local backends and on missing/errored sandboxes.
+   * for Cloud rows whose tactical-layer can still be used, so the menu item
+   * disappears on Local backends and on missing/errored tactical-layeres.
    */
-  onNewConversationInSandbox?: (sandboxWorkspace: SandboxWorkspace) => void;
+  onNewConversationInSandbox?: (tactical-layerWorkspace: SandboxWorkspace) => void;
   onChangeTitle?: (title: string) => void;
   /**
    * Opens the tag editor for this conversation. Local agent-server backends
@@ -65,7 +65,7 @@ interface ConversationCardProps {
   createdAt?: string;
   executionStatus?: ExecutionStatus | null;
   isStarting?: boolean;
-  sandboxStatus?: SandboxStatus | null;
+  tactical-layerStatus?: SandboxStatus | null;
   conversationId?: string;
   contextMenuOpen?: boolean;
   onContextMenuToggle?: (isOpen: boolean) => void;
@@ -82,7 +82,7 @@ interface ConversationCardProps {
   showTags?: boolean;
   /**
    * The row's effective archived state. Leave undefined to let the card infer
-   * it from `sandboxStatus` (a missing, non-resumable runtime); pass it
+   * it from `tactical-layerStatus` (a missing, non-resumable runtime); pass it
    * explicitly when the panel also knows about an explicit archive so the
    * chip, dot, and dimmed title stay in agreement.
    */
@@ -119,7 +119,7 @@ export function ConversationCard({
   conversationId,
   executionStatus,
   isStarting,
-  sandboxStatus,
+  tactical-layerStatus,
   contextMenuOpen = false,
   onContextMenuToggle,
   isActive = false,
@@ -151,8 +151,8 @@ export function ConversationCard({
 
   // Effective archived state: an explicit prop (the panel passes the user's
   // archive plus the missing-runtime inference), or the missing-runtime
-  // fallback for standalone callers that only pass `sandboxStatus`.
-  const effectiveArchived = isArchived ?? isMissingSandboxStatus(sandboxStatus);
+  // fallback for standalone callers that only pass `tactical-layerStatus`.
+  const effectiveArchived = isArchived ?? isMissingSandboxStatus(tactical-layerStatus);
 
   const onTitleSave = (newTitle: string) => {
     if (newTitle !== "" && newTitle !== title) {
@@ -191,11 +191,11 @@ export function ConversationCard({
 
   const handleNewConversationInSandbox = (
     event: React.MouseEvent<HTMLButtonElement>,
-    sandboxWorkspace: SandboxWorkspace,
+    tactical-layerWorkspace: SandboxWorkspace,
   ) => {
     event.preventDefault();
     event.stopPropagation();
-    onNewConversationInSandbox?.(sandboxWorkspace);
+    onNewConversationInSandbox?.(tactical-layerWorkspace);
     onContextMenuToggle?.(false);
   };
 
@@ -344,10 +344,10 @@ export function ConversationCard({
             onTitleSave={onTitleSave}
             executionStatus={executionStatus}
             isStarting={isStarting}
-            sandboxStatus={sandboxStatus}
+            tactical-layerStatus={tactical-layerStatus}
             isArchived={effectiveArchived}
           />
-          {sandboxStatus === "ERROR" && !effectiveArchived && (
+          {tactical-layerStatus === "ERROR" && !effectiveArchived && (
             <ConversationStatusBadges />
           )}
         </div>
@@ -418,7 +418,7 @@ export function ConversationCard({
                       isShared={isShared}
                       onToggleShared={onToggleShared && handleToggleShared}
                       executionStatus={executionStatus}
-                      sandboxStatus={sandboxStatus}
+                      tactical-layerStatus={tactical-layerStatus}
                       conversationId={conversationId}
                       showOptions={showOptions}
                     />
@@ -457,7 +457,7 @@ export function ConversationCard({
                   isShared={isShared}
                   onToggleShared={onToggleShared && handleToggleShared}
                   executionStatus={executionStatus}
-                  sandboxStatus={sandboxStatus}
+                  tactical-layerStatus={tactical-layerStatus}
                   conversationId={conversationId}
                   showOptions={showOptions}
                 />

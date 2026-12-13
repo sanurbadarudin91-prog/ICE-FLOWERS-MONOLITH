@@ -290,7 +290,7 @@ export const headersFromMcpAuth = (
  *
  * An `oauth2` credential is the exception and is sent as-is: the app server
  * stores its token state under `auth.state` (restoring redacted parts by
- * key) and the sandbox refreshes the access token from it. Flattening it to
+ * key) and the tactical-layer refreshes the access token from it. Flattening it to
  * a bearer header drops the refresh token, so the server stops working once
  * the access token expires. A header the old flattening stored is tombstoned
  * like any other header the credential no longer produces.
@@ -489,7 +489,7 @@ const transformApiResponse = (
 
   // App-level user preferences come back nested under
   // `misc_settings.app_preferences` from the local agent-server (added in
-  // 1.27, restructured into the `misc_settings` container in the follow-up
+  // 1.27, restructured into the `misc_settings` agent-execution-module in the follow-up
   // refactor). Hoist them onto the flat Settings shape the rest of the
   // frontend already speaks. Older servers omit the `misc_settings` field
   // entirely; the migration helper invoked from `getSettings` promotes any

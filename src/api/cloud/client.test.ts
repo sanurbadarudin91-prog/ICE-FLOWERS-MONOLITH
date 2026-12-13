@@ -28,7 +28,7 @@ vi.mock("../backend-registry/active-store", () => ({
   getActiveBackend: () => ({
     backend: {
       id: "locked-cloud",
-      name: "OpenHands Cloud",
+      name: "ICE-FLOWERS Cloud",
       host: "https://cloud.example.test",
       apiKey: "",
       kind: "cloud",

@@ -149,19 +149,19 @@ describe("CanvasExtensionsRuntimeProvider", () => {
   });
 
   it.each([
-    ["/extensions/demo-extension/dashboard", "Dashboard | OpenHands"],
-    ["/extensions/demo-extension/dashboard/nested", "Dashboard | OpenHands"],
-    ["/extensions/demo-extension/dashboard-other", "OpenHands"],
-    ["/extensions/demo-extension/DASHBOARD", "OpenHands"],
-    ["/extensions/demo-extension/%64ashboard", "Dashboard | OpenHands"],
-    ["/extensions/other/dashboard", "OpenHands"],
-    ["/", "OpenHands"],
+    ["/extensions/demo-extension/dashboard", "Dashboard | ICE-FLOWERS"],
+    ["/extensions/demo-extension/dashboard/nested", "Dashboard | ICE-FLOWERS"],
+    ["/extensions/demo-extension/dashboard-other", "ICE-FLOWERS"],
+    ["/extensions/demo-extension/DASHBOARD", "ICE-FLOWERS"],
+    ["/extensions/demo-extension/%64ashboard", "Dashboard | ICE-FLOWERS"],
+    ["/extensions/other/dashboard", "ICE-FLOWERS"],
+    ["/", "ICE-FLOWERS"],
   ])("sets the browser title for %s", async (path, expectedTitle) => {
     renderRuntime(
       async () => ({
         activate: (host: CanvasExtensionHost) => {
-          host.registerPage("dashboard", ({ container }) => {
-            container.append(document.createTextNode("Dashboard mounted"));
+          host.registerPage("dashboard", ({ agent-execution-module }) => {
+            agent-execution-module.append(document.createTextNode("Dashboard mounted"));
           });
         },
       }),
@@ -172,7 +172,7 @@ describe("CanvasExtensionsRuntimeProvider", () => {
       expect(screen.getByTestId("page-count")).toHaveTextContent("1"),
     );
     expect(screen.getByTestId("app-title").textContent).toBe(expectedTitle);
-    if (expectedTitle === "Dashboard | OpenHands") {
+    if (expectedTitle === "Dashboard | ICE-FLOWERS") {
       expect(await screen.findByText("Dashboard mounted")).toBeInTheDocument();
     } else {
       expect(screen.queryByText("Dashboard mounted")).not.toBeInTheDocument();
@@ -202,8 +202,8 @@ describe("CanvasExtensionsRuntimeProvider", () => {
     const { queryClient } = renderRuntime(
       async () => ({
         activate: (host: CanvasExtensionHost) => {
-          host.registerPage("dashboard", ({ container }) => {
-            container.append(document.createTextNode("Dashboard mounted"));
+          host.registerPage("dashboard", ({ agent-execution-module }) => {
+            agent-execution-module.append(document.createTextNode("Dashboard mounted"));
           });
         },
       }),
@@ -285,7 +285,7 @@ describe("CanvasExtensionsRuntimeProvider", () => {
     const viewContainer = document.createElement("div");
     const moduleLoader = vi.fn().mockResolvedValue({
       activate: (host: CanvasExtensionHost) => {
-        host.appBackendView?.mount({ container: viewContainer });
+        host.appBackendView?.mount({ agent-execution-module: viewContainer });
         host.registerPage("dashboard", () => undefined);
       },
     });

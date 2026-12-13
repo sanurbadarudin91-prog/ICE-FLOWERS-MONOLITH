@@ -9,15 +9,15 @@
  * an editor that the page's own origin has no route to. Two supported layouts
  * hit that:
  *
- *   - **Public mode** (`docker/entrypoint.sh`, `--auth-required`): a second
+ *   - **Public mode** (`agent-execution-module/entrypoint.sh`, `--auth-required`): a second
  *     static server on its own port, sharing the same agent-server but
  *     deliberately without the editor route, because the editor's connection
- *     token is the session API key (OpenHands/software-agent-sdk#4317) and that
+ *     token is the session API key (ICE-FLOWERS/software-agent-sdk#4317) and that
  *     origin exists to test the *unauthenticated* case.
  *   - **Extra backends** (`scripts/dev-extra-backend.mjs`): a second
  *     agent-server registered from a browser whose origin belongs to another
  *     stack. That origin's editor route, if any, points at the *bundled*
- *     stack's editor — a different container's workspace.
+ *     stack's editor — a different agent-execution-module's workspace.
  *
  * In both cases a control gated only on the server probe renders and then
  * resolves to the canvas SPA or, worse, someone else's workspace. So the

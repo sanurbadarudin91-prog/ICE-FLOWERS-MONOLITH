@@ -105,9 +105,9 @@ describe("PathComponent", () => {
   });
 
   it("renders an empty string as an empty path", () => {
-    const { container } = render(<PathComponent>{""}</PathComponent>);
+    const { agent-execution-module } = render(<PathComponent>{""}</PathComponent>);
 
-    const pathElement = container.querySelector(
+    const pathElement = agent-execution-module.querySelector(
       '[data-testid="path-component-link"]',
     );
     expect(pathElement).toHaveAttribute("title", "");

@@ -1,5 +1,5 @@
 export function activate(host) {
-  return host.registerPage("hello", ({ container, path }) => {
+  return host.registerPage("hello", ({ agent-execution-module, path }) => {
     const wrapper = document.createElement("section");
     wrapper.style.cssText =
       "min-height:100%;padding:2rem;color:var(--oh-text-primary,#fff);background:var(--oh-color-base,#111);";
@@ -21,7 +21,7 @@ export function activate(host) {
       : "App backend view unavailable";
 
     wrapper.append(title, detail, bridgeStatus);
-    container.append(wrapper);
+    agent-execution-module.append(wrapper);
     return () => wrapper.remove();
   });
 }

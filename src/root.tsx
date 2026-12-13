@@ -327,7 +327,7 @@ export const links: LinksFunction = () => [
 ];
 
 export const meta: MetaFunction = () => [
-  { title: "OpenHands" },
+  { title: "ICE-FLOWERS" },
   { name: "description", content: "Let's Start Building!" },
 ];
 
@@ -352,7 +352,7 @@ export default function App() {
   const isActiveCloudBackend = active.backend.kind === "cloud";
   // A DigitalOcean MARS session is registered as an ordinary `kind: "local"`
   // backend whose guest key is intentionally empty (the in-guest agent-server
-  // key is set by the sandbox template, not us; the DigitalOcean token is the
+  // key is set by the tactical-layer template, not us; the DigitalOcean token is the
   // authorization boundary). On a page with no baked session key it must not
   // be mistaken for an unkeyed local backend: the same-origin `/mars/sessions/*`
   // proxy is authenticated by the bridge cookie, not by a per-backend key.

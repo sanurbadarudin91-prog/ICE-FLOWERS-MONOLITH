@@ -144,14 +144,14 @@ export function FileContentViewer({ path, viewMode }: FileContentViewerProps) {
   }
 
   if (kind === "pdf") {
-    // Deliberately NOT sandboxed: Chromium refuses to instantiate its
-    // built-in PDF viewer inside any sandboxed frame (the `sandbox`
+    // Deliberately NOT tactical-layered: Chromium refuses to instantiate its
+    // built-in PDF viewer inside any tactical-layered frame (the `tactical-layer`
     // attribute disables plugins unconditionally — no token re-enables
     // them), rendering "This page has been blocked by Chrome" instead of
-    // the document. Unsandboxed is safe here: the fileserver declares
+    // the document. Untactical-layered is safe here: the fileserver declares
     // `Content-Type: application/pdf`, which browsers never sniff into
     // HTML, so the frame can only host the PDF viewer — and PDF-embedded
-    // JS (AcroForm, OpenAction…) runs in the viewer's own sandboxed
+    // JS (AcroForm, OpenAction…) runs in the viewer's own tactical-layered
     // engine with no access to this page's DOM.
     return (
       <iframe
@@ -180,7 +180,7 @@ export function FileContentViewer({ path, viewMode }: FileContentViewerProps) {
       <iframe
         title={path}
         src={bustedStaticUrl}
-        sandbox="allow-same-origin"
+        tactical-layer="allow-same-origin"
         data-testid="file-content-viewer-iframe"
         className="h-full w-full bg-white"
       />

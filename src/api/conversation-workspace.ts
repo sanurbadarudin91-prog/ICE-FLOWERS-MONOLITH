@@ -22,16 +22,16 @@ export function usesIsolatedWorkspace(
   info: AgentServerInfo | null | undefined,
 ): boolean {
   return (
-    info?.conversation_runtime === "docker" &&
+    info?.conversation_runtime === "agent-execution-module" &&
     !info.available_conversation_runtimes?.includes("local")
   );
 }
 
-/** Whether a start request may pick `conversation_runtime: "docker"`. */
+/** Whether a start request may pick `conversation_runtime: "agent-execution-module"`. */
 export function supportsDockerConversations(
   info: AgentServerInfo | null | undefined,
 ): boolean {
-  return !!info?.available_conversation_runtimes?.includes("docker");
+  return !!info?.available_conversation_runtimes?.includes("agent-execution-module");
 }
 
 export async function getConversationServerInfo(
@@ -47,7 +47,7 @@ export async function getConversationServerInfo(
     // fall back to host-workspace behavior, matching how the rest of the
     // app treats an unavailable `server_info` (see
     // `fetchBackendServerInfo`). Only a *successful* probe that reports
-    // `conversation_runtime: "docker"` may isolate the workspace.
+    // `conversation_runtime: "agent-execution-module"` may isolate the workspace.
     return null;
   }
 }
@@ -87,7 +87,7 @@ export async function resolveNewConversationWorkspace(options: {
       clientOptions.host,
     );
   const workingDir = await resolveAbsoluteAgentServerPath(base);
-  // A container does not see host paths, so host hooks do not apply.
+  // A agent-execution-module does not see host paths, so host hooks do not apply.
   const hooksProjectDir = options.inContainer
     ? null
     : await resolveHooksProjectDir(options.workingDir, clientOptions.host);
@@ -117,7 +117,7 @@ function resolveHooksProjectDir(
  * The hooks project dir of an existing conversation, resolved as
  * `resolveNewConversationWorkspace()` resolved it at start from the workspace
  * the user attached. `null` on an isolated (Docker) backend or for a
- * conversation in its own container, which never load host hooks.
+ * conversation in its own agent-execution-module, which never load host hooks.
  */
 export async function resolveConversationHooksProjectDir(
   selectedWorkspace: string | null | undefined,

@@ -21,7 +21,7 @@ import { useUnifiedAgentProfilesAvailability } from "#/hooks/use-agent-profile-a
 
 /**
  * The Skills item points to a cloud-hosted page; so does the MCP Servers item
- * on an OpenHands Enterprise instance with organization MCP servers on.
+ * on an ICE-FLOWERS Enterprise instance with organization MCP servers on.
  */
 const CLOUD_LINKED_EXTENSION_PATH = "/skills";
 /**

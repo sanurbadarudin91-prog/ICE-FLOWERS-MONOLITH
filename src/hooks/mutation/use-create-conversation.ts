@@ -47,15 +47,15 @@ export interface CreateConversationVariables {
   plugins?: PluginSpec[];
   workingDir?: string;
   workspaceMode?: WorkspaceMode;
-  // Cloud only: start inside this existing sandbox instead of provisioning
+  // Cloud only: start inside this existing tactical-layer instead of provisioning
   // one (the sidebar's "New Conversation"). Local backends have no
-  // sandboxes, and the local launch path ignores it.
-  sandboxId?: string;
+  // tactical-layeres, and the local launch path ignores it.
+  tactical-layerId?: string;
   // Cloud only: the conversation the new one starts from, and whether it
-  // gets a workspace of its own in that conversation's sandbox or shares its
+  // gets a workspace of its own in that conversation's tactical-layer or shares its
   // workspace. Sent together.
   sourceConversationId?: string;
-  sandboxWorkspace?: SandboxWorkspace;
+  tactical-layerWorkspace?: SandboxWorkspace;
   // Launch from a specific AgentProfile (local backend). When omitted, the
   // active AgentProfile (if any) is used so home-composed conversations
   // launch from the user's selected profile (#3727).
@@ -133,9 +133,9 @@ export const useCreateConversation = ({
         agentProfileId,
         gitlabBroker,
         llmProfile,
-        sandboxId,
+        tactical-layerId,
         sourceConversationId,
-        sandboxWorkspace,
+        tactical-layerWorkspace,
         suppressRouterAtStart,
       } = variables;
 
@@ -176,9 +176,9 @@ export const useCreateConversation = ({
           parentConversationId,
           agentType,
           ...(llmProfile ? { llmProfile } : {}),
-          ...(sandboxId ? { sandboxId } : {}),
-          ...(sourceConversationId && sandboxWorkspace
-            ? { sourceConversationId, sandboxWorkspace }
+          ...(tactical-layerId ? { tactical-layerId } : {}),
+          ...(sourceConversationId && tactical-layerWorkspace
+            ? { sourceConversationId, tactical-layerWorkspace }
             : {}),
           // Cloud only; a local launch reads the toggle itself and gates it
           // on the launched profile's router. Only stamped when on, so the
@@ -203,7 +203,7 @@ export const useCreateConversation = ({
         },
       );
 
-      // Cloud conversations have no app_conversation_id until the sandbox is
+      // Cloud conversations have no app_conversation_id until the tactical-layer is
       // READY.
       const localConversationId = conversation.app_conversation_id;
       // Snapshot the conversation's plugins into client-side metadata so the
@@ -249,8 +249,8 @@ export const useCreateConversation = ({
         });
       }
 
-      // OpenHands cloud pattern: when the start task isn't immediately
-      // READY (cloud sandbox is still provisioning),
+      // ICE-FLOWERS cloud pattern: when the start task isn't immediately
+      // READY (cloud tactical-layer is still provisioning),
       // app_conversation_id is null. We return a `task-{id}` URL so the
       // conversation route's useTaskPolling can drive it to READY and
       // then redirect to the real `/conversations/{app_conversation_id}`.

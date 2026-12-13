@@ -66,12 +66,12 @@ export function ChatAddFileButton({
     () => ({
       conversationUrl: conversation?.conversation_url,
       sessionApiKey: conversation?.session_api_key,
-      sandboxStatus: conversation?.sandbox_status,
+      tactical-layerStatus: conversation?.tactical-layer_status,
     }),
     [
       conversation?.conversation_url,
       conversation?.session_api_key,
-      conversation?.sandbox_status,
+      conversation?.tactical-layer_status,
     ],
   );
   const { data: canConfigure } = useConversationConfigurationCapability(

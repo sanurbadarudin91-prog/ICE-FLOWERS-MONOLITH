@@ -24,7 +24,7 @@ export function isDraftAutomation(automation: AutomationStateSource): boolean {
 export const CONTINUE_CONVERSATION_DESTINATION = "continue_conversation";
 
 /**
- * The service keeps the sandbox of a `continue_conversation` automation alive
+ * The service keeps the tactical-layer of a `continue_conversation` automation alive
  * regardless of `keep_alive`, because the next event resumes its conversation.
  */
 export function isKeepAliveForced(

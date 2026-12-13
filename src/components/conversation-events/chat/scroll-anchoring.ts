@@ -225,7 +225,7 @@ export const shouldAnchorScroll = (
 };
 
 /**
- * Applies a buffered size-change correction to the scroll container and returns
+ * Applies a buffered size-change correction to the scroll agent-execution-module and returns
  * the amount consumed from the buffer (so the caller keeps any excess for the
  * next change), or `0` when there is nothing to apply.
  *
@@ -245,11 +245,11 @@ export const shouldAnchorScroll = (
  * delta, so nothing is retried.
  */
 export const applyBufferedScrollCorrection = (
-  container: Pick<HTMLElement, "scrollTop" | "scrollHeight" | "clientHeight">,
+  agent-execution-module: Pick<HTMLElement, "scrollTop" | "scrollHeight" | "clientHeight">,
   pending: PendingScrollCorrection,
 ): number => {
   if (pending.delta === 0) return 0;
-  const element = container;
+  const element = agent-execution-module;
   const max = Math.max(0, element.scrollHeight - element.clientHeight);
   const target = pending.pinned
     ? max

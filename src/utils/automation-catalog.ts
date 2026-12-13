@@ -165,9 +165,9 @@ export function getTemplateTriggerKinds(
 }
 
 /**
- * Catalog entries an OpenHands Enterprise install does not offer: each one
+ * Catalog entries an ICE-FLOWERS Enterprise install does not offer: each one
  * overlaps a built-in integration, depends on a user-managed secret, or is
- * covered by the Create Automation UI. They stay in the catalog for OpenHands
+ * covered by the Create Automation UI. They stay in the catalog for ICE-FLOWERS
  * Cloud and local backends.
  */
 const SELF_HOSTED_HIDDEN_AUTOMATION_IDS: ReadonlySet<string> = new Set([
@@ -283,7 +283,7 @@ function getUsedBuiltInIntegrations(
 }
 
 /**
- * The built-in integrations an OpenHands Enterprise instance clearly uses
+ * The built-in integrations an ICE-FLOWERS Enterprise instance clearly uses
  * something else for: a git provider it does not configure while it does
  * configure another, or Jira Cloud on an instance that uses Jira Data Center
  * instead (reported as `jira`). An instance that reports no git provider gives

@@ -28,7 +28,7 @@ import { callCloudProxy } from "./proxy";
 
 const cloudBackend: Backend = {
   id: "locked-cloud",
-  name: "OpenHands Cloud",
+  name: "ICE-FLOWERS Cloud",
   host: "https://cloud.example.test",
   apiKey: "",
   kind: "cloud",

@@ -14,7 +14,7 @@ const MODEL_ROUTER_ROUTES_CAPABILITY = "conversation_model_router_routes_v1";
 interface ConversationRuntimeCapabilityOptions {
   conversationUrl?: string | null;
   sessionApiKey?: string | null;
-  sandboxStatus?: string | null;
+  tactical-layerStatus?: string | null;
 }
 
 interface ServerInfoWithCapabilities {
@@ -76,7 +76,7 @@ function useRuntimeConfigurationCapabilities(
   const apiKey =
     backend.kind === "cloud" ? runtime.sessionApiKey : backend.apiKey;
   const isRuntimeReachable =
-    backend.kind === "local" || runtime.sandboxStatus === "RUNNING";
+    backend.kind === "local" || runtime.tactical-layerStatus === "RUNNING";
   const shouldQuery = enabled && !!runtimeUrl && isRuntimeReachable;
 
   // The connection revision/runtime URL change with credentials; keep API keys out of the cache key.

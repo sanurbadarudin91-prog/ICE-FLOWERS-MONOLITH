@@ -7,7 +7,7 @@ import { useChatSubmission } from "#/hooks/chat/use-chat-submission";
 import { useSlashCommand } from "#/hooks/chat/use-slash-command";
 import { useConversationMentionPicker } from "#/hooks/chat/use-conversation-mention-picker";
 import { ChatInputGrip } from "./components/chat-input-grip";
-import { ChatInputContainer } from "./components/chat-input-container";
+import { ChatInputContainer } from "./components/chat-input-agent-execution-module";
 import { HiddenFileInput } from "./components/hidden-file-input";
 import { useConversationStore } from "#/stores/conversation-store";
 import { cn } from "#/utils/utils";

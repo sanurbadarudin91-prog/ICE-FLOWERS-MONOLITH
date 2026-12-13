@@ -11,7 +11,7 @@ import { AGENT_CANVAS_CLIENT_HEADERS } from "./client-source";
 
 export {
   DeviceFlowError,
-  isOpenHandsCloudHost,
+  isICE-FLOWERSCloudHost,
 } from "@openhands/typescript-client/client/device-flow-client";
 
 export function startDeviceFlow(

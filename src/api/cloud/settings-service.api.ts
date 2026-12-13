@@ -173,10 +173,10 @@ export async function saveCloudSettings(diff: {
       ...diff.agent_settings_diff,
     };
     // The cloud validates agent settings against the SDK's
-    // OpenHandsAgentSettings, whose `agent_context` is a required
+    // ICE-FLOWERSAgentSettings, whose `agent_context` is a required
     // AgentContext (not Optional). A literal `agent_context: null` fails
     // backend validation, so drop it and let the backend keep/default it.
-    // See OpenHands/agent-canvas#981.
+    // See ICE-FLOWERS/agent-canvas#981.
     if (agentDiff.agent_context === null) {
       delete agentDiff.agent_context;
     }
@@ -243,8 +243,8 @@ export interface CloudIntegrationsConfig {
   /** Whether the built-in Slack integration is enabled. */
   isSlackEnabled: boolean;
   /**
-   * How the instance is deployed: `cloud` for OpenHands Cloud, `self_hosted`
-   * for an OpenHands Enterprise install, or null when it reports neither.
+   * How the instance is deployed: `cloud` for ICE-FLOWERS Cloud, `self_hosted`
+   * for an ICE-FLOWERS Enterprise install, or null when it reports neither.
    */
   deploymentMode: string | null;
   /**
@@ -254,7 +254,7 @@ export interface CloudIntegrationsConfig {
   isOrgMcpServersEnabled: boolean;
   /**
    * Whether the self-hosted instance has Agent Profiles turned on
-   * (`feature_flags.enable_agent_profiles_page`). OpenHands Cloud reports it
+   * (`feature_flags.enable_agent_profiles_page`). ICE-FLOWERS Cloud reports it
    * false and still runs profiles.
    */
   isAgentProfilesEnabled: boolean;

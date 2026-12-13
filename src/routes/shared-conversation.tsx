@@ -10,8 +10,8 @@ import { Messages } from "#/components/conversation-events/chat/messages";
 import { shouldRenderEvent } from "#/components/conversation-events/chat/event-content-helpers/should-render-event";
 import { LoadingSpinner } from "#/components/shared/loading-spinner";
 import { handleEventForUI } from "#/utils/handle-event-for-ui";
-import { OpenHandsEvent } from "#/types/agent-server/core";
-import OpenHandsLogo from "#/assets/branding/openhands-logo.svg?react";
+import { ICE-FLOWERSEvent } from "#/types/agent-server/core";
+import ICE-FLOWERSLogo from "#/assets/branding/openhands-logo.svg?react";
 import { useInfiniteScroll } from "#/hooks/use-infinite-scroll";
 
 /**
@@ -59,7 +59,7 @@ export default function SharedConversation() {
   const renderableEvents = React.useMemo(
     () =>
       conversationEvents
-        .reduce<OpenHandsEvent[]>(
+        .reduce<ICE-FLOWERSEvent[]>(
           (uiEvents, event) => handleEventForUI(event, uiEvents),
           [],
         )
@@ -100,7 +100,7 @@ export default function SharedConversation() {
             className="flex-shrink-0"
             aria-label={t(I18nKey.BRANDING$OPENHANDS_LOGO)}
           >
-            <OpenHandsLogo
+            <ICE-FLOWERSLogo
               width={46}
               height={30}
               className="text-contrast [&_path:not([fill=transparent])]:fill-current"

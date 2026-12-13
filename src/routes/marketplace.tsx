@@ -11,7 +11,7 @@ import { settingsLikeMainScrollClassName } from "#/utils/settings-like-page-layo
 
 /**
  * The catalog this backend can serve: a local agent-server's marketplaces,
- * with the repositories the user added, or else the OpenHands extensions
+ * with the repositories the user added, or else the ICE-FLOWERS extensions
  * catalog bundled with Canvas (Cloud, and agent-servers without the API).
  */
 function MarketplaceContent() {

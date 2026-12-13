@@ -186,12 +186,12 @@ export function HomeChatLauncher() {
   const { error: workspacesError } = useLocalWorkspaces({ enabled: isLocal });
   const {
     isolated,
-    dockerSelectable,
+    agent-execution-moduleSelectable,
     serverInfoLoading,
     unsupportedMessage: runtimeWorkspaceMessage,
   } = useConversationWorkspace();
   const workspaceModes = getWorkspaceModeOptions(
-    dockerSelectable,
+    agent-execution-moduleSelectable,
     !isLocal || !!pendingWorkspace,
   );
   // A remembered mode the server no longer offers falls back, but only once
@@ -413,8 +413,8 @@ export function HomeChatLauncher() {
         workingDir: pendingWorkspace.path,
         workspaceMode: effectiveWorkspaceMode,
       };
-    } else if (isLocal && effectiveWorkspaceMode === "docker_container") {
-      // No workspace: the container gets its own, so only the runtime is sent.
+    } else if (isLocal && effectiveWorkspaceMode === "agent-execution-module_agent-execution-module") {
+      // No workspace: the agent-execution-module gets its own, so only the runtime is sent.
       variables = { ...variables, workspaceMode: effectiveWorkspaceMode };
     } else if (!isLocal && repositorySelection) {
       variables = {
@@ -503,7 +503,7 @@ export function HomeChatLauncher() {
         const isTaskConversation = targetConversationId.startsWith("task-");
 
         if (hasAttachments) {
-          // Cloud sandboxes provision asynchronously; uploads and the first
+          // Cloud tactical-layeres provision asynchronously; uploads and the first
           // message must target the runtime URL, not the bundled local server.
           const shouldDeferAttachments = !isLocal || isTaskConversation;
 

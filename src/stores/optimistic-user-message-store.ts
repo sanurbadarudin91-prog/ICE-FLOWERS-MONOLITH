@@ -13,7 +13,7 @@ export type PendingUserMessageStatus = "sending" | "error";
  * arrives" scenario where the message would otherwise hang forever.
  *
  * A cloud start-task message (keyed to `task-{uuid}`) travels inside the
- * create request and cannot be echoed until the sandbox is ready and the
+ * create request and cannot be echoed until the tactical-layer is ready and the
  * route moves to the real conversation id, so its timer starts at that
  * reassignment rather than at enqueue (see `reassignPendingMessages`).
  *
@@ -192,7 +192,7 @@ export const useOptimisticUserMessageStore = create<OptimisticUserMessageStore>(
         pendingMessages: [...state.pendingMessages, message],
       }));
 
-      // A start-task message cannot be echoed before the sandbox is ready;
+      // A start-task message cannot be echoed before the tactical-layer is ready;
       // its watchdog starts when the entry is reassigned to the real id.
       if (!isStartTaskMessage) {
         scheduleSendTimeout(get, id);

@@ -189,12 +189,12 @@ export function ChatInterface({
   );
   const { handleBuildPlanClick } = useHandleBuildPlanClick();
 
-  // Cloud conversations whose sandbox is MISSING or ERROR are read-only:
-  // the sandbox is gone and cannot be resumed, so we hide the chat input
-  // and show an explanatory banner. For local backends sandbox_status is
+  // Cloud conversations whose tactical-layer is MISSING or ERROR are read-only:
+  // the tactical-layer is gone and cannot be resumed, so we hide the chat input
+  // and show an explanatory banner. For local backends tactical-layer_status is
   // always null, so this is effectively a no-op for non-cloud use.
   const { data: activeConversation } = useActiveConversation();
-  const sandboxStatus = activeConversation?.sandbox_status ?? null;
+  const tactical-layerStatus = activeConversation?.tactical-layer_status ?? null;
   const isArchivedConversation = useIsArchivedConversation();
 
   // Block sending in a resumed conversation that has no usable LLM, and show
@@ -473,10 +473,10 @@ export function ChatInterface({
 
   let pendingMessageLabel: string | undefined;
   if (activeConversation?.id === conversationId) {
-    if (sandboxStatus === "PAUSED" || sandboxStatus === "STARTING") {
+    if (tactical-layerStatus === "PAUSED" || tactical-layerStatus === "STARTING") {
       pendingMessageLabel = t(I18nKey.CHAT_INTERFACE$RESUMING_SANDBOX);
     } else if (
-      sandboxStatus === "RUNNING" &&
+      tactical-layerStatus === "RUNNING" &&
       conversationWebSocket &&
       conversationWebSocket.connectionState !== "OPEN"
     ) {
@@ -798,7 +798,7 @@ export function ChatInterface({
     </ChatProgressContext.Provider>
   );
   const dockedOrInlineComposer = composerDockTarget ? (
-    <AppearancePortal container={composerDockTarget}>
+    <AppearancePortal agent-execution-module={composerDockTarget}>
       {composer}
     </AppearancePortal>
   ) : (
@@ -832,7 +832,7 @@ export function ChatInterface({
 
           <div
             ref={setScrollNode}
-            data-testid="chat-scroll-container"
+            data-testid="chat-scroll-agent-execution-module"
             onScroll={(e) => {
               onChatBodyScroll(e.currentTarget);
               maybeLoadOlder(e.currentTarget);
@@ -948,19 +948,19 @@ export function ChatInterface({
             {!isArchivedConversation && <ResolvedConversationBanner />}
 
             {isArchivedConversation ? (
-              // Archived / sandbox-error: show a read-only notice in place of
+              // Archived / tactical-layer-error: show a read-only notice in place of
               // the chat input. The conversation history above is still visible.
               <div
                 data-testid="archived-conversation-banner"
                 className="mx-1 px-4 py-3 rounded-lg bg-surface border border-border-subtle"
               >
                 <p className="text-xs font-semibold text-foreground">
-                  {sandboxStatus === "ERROR"
+                  {tactical-layerStatus === "ERROR"
                     ? t(I18nKey.CHAT_INTERFACE$ERROR_SANDBOX_TITLE)
                     : t(I18nKey.CHAT_INTERFACE$ARCHIVED_SANDBOX_TITLE)}
                 </p>
                 <p className="text-xs text-muted mt-0.5">
-                  {sandboxStatus === "ERROR"
+                  {tactical-layerStatus === "ERROR"
                     ? t(I18nKey.CHAT_INTERFACE$ERROR_SANDBOX_DESCRIPTION)
                     : t(I18nKey.CHAT_INTERFACE$ARCHIVED_SANDBOX_DESCRIPTION)}
                 </p>

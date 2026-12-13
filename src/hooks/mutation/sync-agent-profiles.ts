@@ -259,7 +259,7 @@ export function enabledMcpServerRefs(
   return enabled.length === Object.keys(config).length ? null : enabled;
 }
 
-/** What an OpenHands `default` stores: every switched-on MCP server and every secret. */
+/** What an ICE-FLOWERS `default` stores: every switched-on MCP server and every secret. */
 export function sharedDefaultProfileFields(
   input: AgentProfileSaveInput,
 ): AgentProfileSaveInput {
@@ -270,7 +270,7 @@ export function sharedDefaultProfileFields(
   } as AgentProfileSaveInput;
 }
 
-/** Make the active LLM profile and the MCP page's switches match an edited OpenHands `default`. */
+/** Make the active LLM profile and the MCP page's switches match an edited ICE-FLOWERS `default`. */
 export async function applyDefaultAgentProfileToGlobal(
   queryClient: QueryClient,
   input: AgentProfileSaveInput,

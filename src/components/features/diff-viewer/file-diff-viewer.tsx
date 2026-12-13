@@ -22,7 +22,7 @@ import { MarkdownRenderer } from "#/components/features/markdown/markdown-render
 import { COLOR_THEMES, type ColorThemeKey } from "#/themes/color-themes";
 import { Typography } from "#/ui/typography";
 import { LoadingSpinner } from "./loading-spinner";
-import { EditorContainer } from "./editor-container";
+import { EditorContainer } from "./editor-agent-execution-module";
 import { AccordionPanel } from "./accordion-panel";
 
 type ViewMode = "diff" | "old" | "new";

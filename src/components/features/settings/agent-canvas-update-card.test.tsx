@@ -111,13 +111,13 @@ describe("AgentCanvasUpdateCard", () => {
       await screen.findByTestId("agent-canvas-update-command-npm"),
     ).toHaveTextContent(AGENT_CANVAS_UPDATE_COMMANDS.npm);
     expect(
-      screen.queryByTestId("agent-canvas-update-command-docker"),
+      screen.queryByTestId("agent-canvas-update-command-agent-execution-module"),
     ).not.toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("button", { name: /docker/i }));
+    fireEvent.click(screen.getByRole("button", { name: /agent-execution-module/i }));
     expect(
-      screen.getByTestId("agent-canvas-update-command-docker"),
-    ).toHaveTextContent(AGENT_CANVAS_UPDATE_COMMANDS.docker);
+      screen.getByTestId("agent-canvas-update-command-agent-execution-module"),
+    ).toHaveTextContent(AGENT_CANVAS_UPDATE_COMMANDS.agent-execution-module);
     expect(
       screen.getByTestId("agent-canvas-update-release-notes"),
     ).toHaveAttribute("href", AGENT_CANVAS_RELEASE_NOTES_URL);

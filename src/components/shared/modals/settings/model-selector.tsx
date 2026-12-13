@@ -14,10 +14,10 @@ import { PRODUCT_URL } from "#/utils/constants";
 import { useSearchProviders } from "#/hooks/query/use-search-providers";
 import { useProviderModels } from "#/hooks/query/use-provider-models";
 import { FREE_MODEL_BADGE_LABEL } from "#/utils/format-model-name";
-import { FreeOpenHandsModelsNote } from "#/components/shared/free-models-note";
+import { FreeICE-FLOWERSModelsNote } from "#/components/shared/free-models-note";
 import type { LLMProvider } from "#/api/config-service/config-service.types";
 
-// Sorts by the label the picker shows, keeping the managed OpenHands provider
+// Sorts by the label the picker shows, keeping the managed ICE-FLOWERS provider
 // first as the backend does.
 const compareProviderLabels = (a: LLMProvider, b: LLMProvider) =>
   Number(b.name === "openhands") - Number(a.name === "openhands") ||
@@ -393,7 +393,7 @@ export function ModelSelector({
           </p>
         )}
         {selectedProvider === "openhands" && freeModelNames.length > 0 ? (
-          <FreeOpenHandsModelsNote
+          <FreeICE-FLOWERSModelsNote
             modelIds={freeModelNames.map(
               (name) => `${selectedProvider}/${name}`,
             )}

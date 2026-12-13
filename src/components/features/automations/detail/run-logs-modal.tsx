@@ -39,10 +39,10 @@ interface RunLogsModalProps {
   /** Conversation that owns the bash command. */
   conversationId: string | null;
   /**
-   * Cloud sandbox that ran the command; the runtime handle for runs with
+   * Cloud tactical-layer that ran the command; the runtime handle for runs with
    * no conversation (script automations).
    */
-  sandboxId?: string | null;
+  tactical-layerId?: string | null;
   /** Bash command id to fetch logs for. */
   bashCommandId: string | null;
   isOpen: boolean;
@@ -198,7 +198,7 @@ function RunInspectionSummary({ run }: { run: AutomationRun | undefined }) {
 
 export function RunLogsModal({
   conversationId,
-  sandboxId,
+  tactical-layerId,
   bashCommandId,
   isOpen,
   onClose,
@@ -212,12 +212,12 @@ export function RunLogsModal({
     data: outputs,
     isFetching,
     isResolvingConversation,
-    sandboxIssue,
+    tactical-layerIssue,
     conversationMissing,
     error,
   } = useBashCommandLogs({
     conversationId,
-    sandboxId,
+    tactical-layerId,
     bashCommandId,
     enabled: isOpen,
   });
@@ -345,18 +345,18 @@ export function RunLogsModal({
               </p>
             )}
 
-            {!noBashCommand && !conversationMissing && sandboxIssue && (
+            {!noBashCommand && !conversationMissing && tactical-layerIssue && (
               <p
-                data-testid={`run-logs-sandbox-issue-${sandboxIssue}`}
+                data-testid={`run-logs-tactical-layer-issue-${tactical-layerIssue}`}
                 className="text-muted italic"
               >
-                {t(SANDBOX_ISSUE_I18N[sandboxIssue])}
+                {t(SANDBOX_ISSUE_I18N[tactical-layerIssue])}
               </p>
             )}
 
             {!noBashCommand &&
               !conversationMissing &&
-              !sandboxIssue &&
+              !tactical-layerIssue &&
               loading && (
                 <p className="text-muted italic">
                   {t(I18nKey.AUTOMATIONS$DETAIL$LOGS_LOADING)}
@@ -365,7 +365,7 @@ export function RunLogsModal({
 
             {!noBashCommand &&
               !conversationMissing &&
-              !sandboxIssue &&
+              !tactical-layerIssue &&
               !loading &&
               error &&
               !outputs && (
@@ -374,7 +374,7 @@ export function RunLogsModal({
                 </p>
               )}
 
-            {!loading && !sandboxIssue && outputs && (
+            {!loading && !tactical-layerIssue && outputs && (
               <pre
                 data-testid={`run-logs-output-${activeTab}`}
                 className={`whitespace-pre-wrap break-words ${

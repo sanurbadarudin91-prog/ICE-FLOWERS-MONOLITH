@@ -137,7 +137,7 @@ export function HomeAutomationMenu({
       />
 
       {menuOpen && floatingPosition && portalTarget ? (
-        <AppearancePortal container={portalTarget}>
+        <AppearancePortal agent-execution-module={portalTarget}>
           <ContextMenu
             ref={menuRef}
             testId={panelTestId}

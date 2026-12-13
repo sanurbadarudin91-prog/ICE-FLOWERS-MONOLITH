@@ -20,7 +20,7 @@ export interface ConversationRuntimeContext {
 }
 
 /**
- * Resolve the sandbox runtime URL + session key needed for file upload and
+ * Resolve the tactical-layer runtime URL + session key needed for file upload and
  * send-event calls. Cloud conversations only exist on the provisioned runtime,
  * not on the bundled local agent-server.
  */
@@ -58,7 +58,7 @@ function requireCloudRuntime(
 } {
   if (!runtime.conversationUrl || !runtime.sessionApiKey) {
     throw new Error(
-      "Conversation sandbox is still starting. Wait for it to finish, then try again.",
+      "Conversation tactical-layer is still starting. Wait for it to finish, then try again.",
     );
   }
   return {
@@ -161,7 +161,7 @@ async function uploadFilesToRuntime(options: {
       // of the filesystem root. Without this, default conversations whose
       // working_dir is `workspace/project/<hex>` (relative) land at
       // `/workspace/project/<hex>/...` on the agent-server, which on macOS
-      // and fresh containers is a read-only mount.
+      // and fresh agent-execution-modules is a read-only mount.
       const uploadPath = await buildWorkspaceUploadPath(file.name, workingDir, {
         conversationUrl,
         sessionApiKey,

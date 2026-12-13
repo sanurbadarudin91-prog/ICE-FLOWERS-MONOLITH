@@ -28,7 +28,7 @@ interface DropdownProps {
   openOnHover?: boolean;
   /** When false, the combobox placeholder uses normal (non-italic) type. */
   italicPlaceholder?: boolean;
-  /** Size the trigger to its label instead of stretching to the container width. */
+  /** Size the trigger to its label instead of stretching to the agent-execution-module width. */
   fitContent?: boolean;
   /** Keep the menu exactly as wide as the trigger; long labels truncate. */
   matchTriggerWidth?: boolean;

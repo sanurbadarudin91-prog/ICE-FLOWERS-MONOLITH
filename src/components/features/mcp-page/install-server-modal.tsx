@@ -223,7 +223,7 @@ export function InstallServerModal({
   const [isAuthorizingOAuth, setIsAuthorizingOAuth] = React.useState(false);
   const template = option?.transport;
   // stdio servers on cloud backends get a synthetic test success (they only
-  // run inside the sandbox); never seed card health from it.
+  // run inside the tactical-layer); never seed card health from it.
   const isSyntheticTest = isCloudBackend && template?.kind === "stdio";
 
   // A git entry the cloud instance can also connect natively offers that as

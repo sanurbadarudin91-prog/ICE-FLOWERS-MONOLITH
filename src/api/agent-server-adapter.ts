@@ -58,7 +58,7 @@ import {
   toSkillEnablement,
   type SkillEnablement,
 } from "#/utils/skill-enablement";
-import type { StoredOpenHandsProfile } from "./agent-profiles-service/profile-behavior";
+import type { StoredICE-FLOWERSProfile } from "./agent-profiles-service/profile-behavior";
 import SettingsService from "./settings-service/settings-service.api";
 import { getStoredConversationMetadata } from "./conversation-metadata-store";
 import LLMSubscriptionService from "./llm-subscription-service";
@@ -99,8 +99,8 @@ export interface DirectConversationInfo {
   updated_at: string;
   execution_status?: string | null;
   max_budget_per_run?: number | null;
-  /** Cloud-only sandbox lifecycle state. Omitted / null for local agent-server conversations. */
-  sandbox_status?: string | null;
+  /** Cloud-only tactical-layer lifecycle state. Omitted / null for local agent-server conversations. */
+  tactical-layer_status?: string | null;
   /** Availability of the runtime that backs a local conversation. */
   runtime_info?: Pick<
     ConversationRuntimeInfo,
@@ -211,7 +211,7 @@ function budgetOption(maxBudgetPerRun: number | undefined) {
  * `/server_info.runtime_services`. All URLs are written from the agent's point of
  * view, not the browser's. The block is rendered into the agent's system prompt
  * via `AgentContext.system_message_suffix` so the agent knows what's reachable
- * from inside its sandbox without having to probe.
+ * from inside its tactical-layer without having to probe.
  */
 export interface RuntimeServicesInfo {
   mode?: string;
@@ -310,7 +310,7 @@ export function buildRuntimeServicesSystemSuffix(
     lines.push("You are running inside an agent-canvas dev stack.");
   }
   lines.push(
-    "The following services are reachable from your sandbox. URLs are written",
+    "The following services are reachable from your tactical-layer. URLs are written",
     "from your point of view (i.e., as you should curl/fetch them).",
     "",
   );
@@ -339,7 +339,7 @@ export function buildRuntimeServicesSystemSuffix(
   if (automation?.url_from_agent) {
     lines.push(
       `* Automation backend: ${automation.url_from_agent}`,
-      `    ${automation.description ?? "OpenHands Automations service."}`,
+      `    ${automation.description ?? "ICE-FLOWERS Automations service."}`,
     );
     if (automation.docs_url) {
       lines.push(`    Docs:    ${automation.docs_url}`);
@@ -372,7 +372,7 @@ export function buildRuntimeServicesSystemSuffix(
   );
   if (agentServerUrl) {
     lines.push(
-      `In particular, ${agentServerUrl} inside your sandbox is the Agent Server`,
+      `In particular, ${agentServerUrl} inside your tactical-layer is the Agent Server`,
       "you are running inside of — NOT the automation backend.",
     );
   }
@@ -442,7 +442,7 @@ export function toAppConversation(
   // switching, so surfacing this string is display-only.
   const isAcp = info.agent?.kind === "ACPAgent";
   // Only surface ``acp_server`` for ACP conversations even if the wire
-  // payload accidentally carries an ``acpserver`` tag on an OpenHands
+  // payload accidentally carries an ``acpserver`` tag on an ICE-FLOWERS
   // conversation — the chip is identity info for the ACP CLI subprocess,
   // and showing it on a non-ACP conversation would be a lie. Fall back to the
   // agent's own ``acp_server`` (#3692) when the tag is missing — a profile
@@ -524,14 +524,14 @@ export function toAppConversation(
     execution_status:
       (info.execution_status as AppConversation["execution_status"]) ??
       ExecutionStatus.IDLE,
-    sandbox_status:
+    tactical-layer_status:
       info.runtime_info?.runtime_status === "missing" &&
       !info.runtime_info.can_resume
         ? "MISSING"
-        : ((info.sandbox_status as SandboxStatus | null) ?? null),
+        : ((info.tactical-layer_status as SandboxStatus | null) ?? null),
     conversation_url: toConversationUrl(info.id),
     session_api_key: getAgentServerClientOptions().apiKey ?? null,
-    sandbox_id: null,
+    tactical-layer_id: null,
     workspace: {
       working_dir: info.workspace?.working_dir ?? getAgentServerWorkingDir(),
     },
@@ -910,9 +910,9 @@ function getConversationRuntimeOptions(conversationSettings: SettingsRecord) {
     worktree_base: base,
     worktree_base_ref: ref,
     worktree_branch_prefix: branchPrefix,
-    container_memory: memory,
-    container_cpus: cpus,
-    container_browser: browser,
+    agent-execution-module_memory: memory,
+    agent-execution-module_cpus: cpus,
+    agent-execution-module_browser: browser,
   } = conversationSettings;
   const worktreeOptions = {
     ...(typeof base === "string" && base !== "default_branch" ? { base } : {}),
@@ -921,7 +921,7 @@ function getConversationRuntimeOptions(conversationSettings: SettingsRecord) {
       ? { branch_prefix: branchPrefix }
       : {}),
   };
-  const container = {
+  const agent-execution-module = {
     ...(typeof memory === "string" && memory ? { memory } : {}),
     ...(typeof cpus === "number" ? { cpus } : {}),
     ...(browser === false ? { browser } : {}),
@@ -930,7 +930,7 @@ function getConversationRuntimeOptions(conversationSettings: SettingsRecord) {
     ...(Object.keys(worktreeOptions).length > 0
       ? { worktree_options: worktreeOptions }
       : {}),
-    ...(Object.keys(container).length > 0 ? { container } : {}),
+    ...(Object.keys(agent-execution-module).length > 0 ? { agent-execution-module } : {}),
   };
 }
 
@@ -1021,7 +1021,7 @@ function buildAgentContext(
 
   // The bundled catalog is allow-listed, not deny-listed: it is a build-time
   // snapshot of ~60 skills, so a deny-list puts every future addition into
-  // every system prompt (OpenHands#16302). Skills the agent context already
+  // every system prompt (ICE-FLOWERS#16302). Skills the agent context already
   // carries are user-authored and stay opt-out.
   const mergedSkills = [
     ...existingSkills.filter(
@@ -1085,7 +1085,7 @@ function buildConfiguredConversationSettings(options: {
   );
 
   const workspace: WorkspacePayload =
-    executionRuntime === "docker"
+    executionRuntime === "agent-execution-module"
       ? {
           kind: "DockerExecutionWorkspace",
           working_dir: DOCKER_EXECUTION_WORKING_DIR,
@@ -1258,7 +1258,7 @@ export function buildStartConversationRequest(
         !options.suppressRouterAtStart,
       options.profileHasRouter ?? false,
     ),
-    // Sent with the form tool below, which only OpenHands profiles get.
+    // Sent with the form tool below, which only ICE-FLOWERS profiles get.
     options.automationSetup && options.agentProfileKind === "openhands"
       ? [AUTOMATION_SETUP_SYSTEM_SUFFIX, options.automationSetupContext]
           .filter(Boolean)
@@ -1342,7 +1342,7 @@ export function buildStartConversationRequest(
       ? { title_llm_profile: options.titleLlmProfile }
       : {}),
     worktree:
-      options.executionRuntime === "docker"
+      options.executionRuntime === "agent-execution-module"
         ? false
         : (options.worktree ?? true),
     ...getConversationRuntimeOptions(conversationSettings),
@@ -1430,7 +1430,7 @@ export function buildStartPlanningConversationRequest(options: {
   const agentSettings = toRecord(options.encryptedAgentSettings);
   const llm = buildNormalizedLlmSettings(agentSettings.llm);
   // Stream assistant tokens, matching the code agent (see
-  // buildConfiguredOpenHandsAgentSettings) — otherwise the agent-server never
+  // buildConfiguredICE-FLOWERSAgentSettings) — otherwise the agent-server never
   // emits StreamingDeltaEvents for the planner and its replies would appear
   // all at once instead of token-by-token.
   llm.stream = true;
@@ -1438,7 +1438,7 @@ export function buildStartPlanningConversationRequest(options: {
   const planPath = buildPlanPath(options.workingDir);
 
   // Put the planner's directive + boundaries in the system prompt (matching the
-  // OpenHands app-server's PLANNING_AGENT_INSTRUCTION), preserving any saved
+  // ICE-FLOWERS app-server's PLANNING_AGENT_INSTRUCTION), preserving any saved
   // suffix.
   const agentContext = buildAgentContext(
     agentSettings,
@@ -1490,7 +1490,7 @@ export function buildStartPlanningConversationRequest(options: {
       },
     },
     workspace:
-      options.executionRuntime === "docker"
+      options.executionRuntime === "agent-execution-module"
         ? {
             kind: "DockerExecutionWorkspace",
             working_dir: DOCKER_EXECUTION_WORKING_DIR,
@@ -1603,7 +1603,7 @@ async function resolveDefaultProfileSkillEnablement(): Promise<SkillEnablement |
       WELL_KNOWN_DEFAULT_AGENT_PROFILE_NAME,
     );
     return profile.agent_kind === "openhands"
-      ? profileSkillEnablement(profile as StoredOpenHandsProfile)
+      ? profileSkillEnablement(profile as StoredICE-FLOWERSProfile)
       : null;
   } catch (error) {
     if (error instanceof HttpError && error.status === 404) return null;
@@ -1630,7 +1630,7 @@ async function resolveAgentProfileSkillEnablement(
     if (summary?.agent_kind !== "openhands") return null;
     const { profile } = await AgentProfilesService.getProfile(summary.name);
     return profile.agent_kind === "openhands"
-      ? profileSkillEnablement(profile as StoredOpenHandsProfile)
+      ? profileSkillEnablement(profile as StoredICE-FLOWERSProfile)
       : null;
   } catch (error) {
     console.warn(

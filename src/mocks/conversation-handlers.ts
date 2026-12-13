@@ -5,7 +5,7 @@ import type { AppConversation } from "#/api/conversation-service/agent-server-co
 import type { SharedConversation } from "@openhands/typescript-client";
 import {
   ExecutionStatus,
-  type OpenHandsEvent,
+  type ICE-FLOWERSEvent,
 } from "#/types/agent-server/core";
 import {
   TABLE_DEMO_CONVERSATION_ID,
@@ -88,8 +88,8 @@ const conversations: MockConversation[] = [
     selected_repository: "octocat/earth",
     selected_branch: "main",
   },
-  // Conversation whose sandbox has been removed (MISSING). The conversation
-  // history is still readable but the sandbox cannot be resumed — the chat
+  // Conversation whose tactical-layer has been removed (MISSING). The conversation
+  // history is still readable but the tactical-layer cannot be resumed — the chat
   // input is replaced with a read-only archived banner.
   {
     id: "4",
@@ -97,9 +97,9 @@ const conversations: MockConversation[] = [
     created_at: new Date(now - 10 * 24 * 60 * 60 * 1000).toISOString(),
     updated_at: new Date(now - 10 * 24 * 60 * 60 * 1000).toISOString(),
     execution_status: "idle",
-    sandbox_status: "MISSING",
+    tactical-layer_status: "MISSING",
   },
-  // Conversation whose sandbox encountered an unrecoverable error. Same
+  // Conversation whose tactical-layer encountered an unrecoverable error. Same
   // read-only treatment but with the "Sandbox error" variant of the banner.
   {
     id: "5",
@@ -107,7 +107,7 @@ const conversations: MockConversation[] = [
     created_at: new Date(now - 7 * 24 * 60 * 60 * 1000).toISOString(),
     updated_at: new Date(now - 7 * 24 * 60 * 60 * 1000).toISOString(),
     execution_status: "idle",
-    sandbox_status: "ERROR",
+    tactical-layer_status: "ERROR",
   },
   {
     id: PAGINATION_LOCAL_CONVERSATION_ID,
@@ -144,7 +144,7 @@ const MODEL_ROUTER_ROUTES = new Map<
   Array<{ name: string; profile_name?: string }>
 >();
 
-const paginationEventsByConversation = new Map<string, OpenHandsEvent[]>([
+const paginationEventsByConversation = new Map<string, ICE-FLOWERSEvent[]>([
   [
     PAGINATION_LOCAL_CONVERSATION_ID,
     createPaginationEvents("Local pagination message"),
@@ -158,7 +158,7 @@ const paginationEventsByConversation = new Map<string, OpenHandsEvent[]>([
 function createPaginationEvent(
   index: number,
   messagePrefix: string,
-): OpenHandsEvent {
+): ICE-FLOWERSEvent {
   return {
     id: `${messagePrefix.toLowerCase().replaceAll(" ", "-")}-${index}`,
     // Split an equal-timestamp pair across the 50-event initial page.
@@ -175,14 +175,14 @@ function createPaginationEvent(
   };
 }
 
-function createPaginationEvents(messagePrefix: string): OpenHandsEvent[] {
+function createPaginationEvents(messagePrefix: string): ICE-FLOWERSEvent[] {
   return Array.from({ length: PAGINATION_EVENT_COUNT }, (_, index) =>
     createPaginationEvent(index + 1, messagePrefix),
   );
 }
 
 function searchPaginationEvents(
-  events: OpenHandsEvent[],
+  events: ICE-FLOWERSEvent[],
   searchParams: URLSearchParams,
 ) {
   const limit = Number(searchParams.get("limit") ?? "100");
@@ -242,7 +242,7 @@ function createCloudPaginationConversation(): AppConversation {
     execution_status: ExecutionStatus.IDLE,
     conversation_url: null,
     session_api_key: null,
-    sandbox_id: null,
+    tactical-layer_id: null,
     workspace: { working_dir: "/workspace/project" },
     public: false,
     sub_conversation_ids: [],
@@ -260,7 +260,7 @@ function createConversationResponse(
     created_at: conversation.created_at,
     updated_at: conversation.updated_at,
     execution_status: conversation.execution_status ?? "idle",
-    sandbox_status: conversation.sandbox_status ?? null,
+    tactical-layer_status: conversation.tactical-layer_status ?? null,
     metrics: conversation.metrics ?? null,
     agent: conversation.agent ?? null,
     workspace: conversation.workspace ?? null,
@@ -400,7 +400,7 @@ export const CONVERSATION_HANDLERS = [
       if (staticEvents) {
         return HttpResponse.json(
           searchPaginationEvents(
-            staticEvents as OpenHandsEvent[],
+            staticEvents as ICE-FLOWERSEvent[],
             searchParams,
           ),
         );

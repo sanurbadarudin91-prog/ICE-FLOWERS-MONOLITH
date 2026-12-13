@@ -132,7 +132,7 @@ interface BackendSelectorProps {
    * Override the internal Add Backend modal handling. When provided,
    * clicking "Add Backend" calls this instead of opening BackendSelector's
    * own modal. Useful when the selector is mounted inside an ephemeral
-   * container (e.g. the collapsed-sidebar popover) and the modal must
+   * agent-execution-module (e.g. the collapsed-sidebar popover) and the modal must
    * survive the parent unmounting.
    */
   onOpenAddBackend?: () => void;

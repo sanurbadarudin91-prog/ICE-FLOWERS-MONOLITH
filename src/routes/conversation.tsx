@@ -34,7 +34,7 @@ import { ConversationOverviewDrawerProvider } from "#/components/features/conver
 import { WebSocketProviderWrapper } from "#/contexts/websocket-provider-wrapper";
 import { useErrorMessageStore } from "#/stores/error-message-store";
 import { I18nKey } from "#/i18n/declaration";
-import { useCloudSandboxAutoResume } from "#/hooks/mutation/use-cloud-sandbox-auto-resume";
+import { useCloudSandboxAutoResume } from "#/hooks/mutation/use-cloud-tactical-layer-auto-resume";
 
 function AppContent() {
   const { t } = useTranslation("openhands");

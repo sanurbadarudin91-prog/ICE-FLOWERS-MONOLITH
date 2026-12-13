@@ -41,7 +41,7 @@ const DEFAULT_VERIFICATION = {
   critic_model_name: null,
 };
 
-function makeOpenHandsProfile(
+function makeICE-FLOWERSProfile(
   // Untyped in the pinned ts-client.
   overrides: Partial<AgentProfile> & {
     id: string;
@@ -69,11 +69,11 @@ export const MOCK_DEFAULT_AGENT_PROFILE_ID =
   "3f1c1b7e-0000-4000-8000-000000000001";
 
 const SEEDED_PROFILES: readonly AgentProfile[] = [
-  makeOpenHandsProfile({
+  makeICE-FLOWERSProfile({
     id: MOCK_DEFAULT_AGENT_PROFILE_ID,
     name: "default",
   }),
-  makeOpenHandsProfile({
+  makeICE-FLOWERSProfile({
     id: "3f1c1b7e-0000-4000-8000-000000000002",
     name: "research",
     tools: [{ name: "task_tool_set", params: {} }],

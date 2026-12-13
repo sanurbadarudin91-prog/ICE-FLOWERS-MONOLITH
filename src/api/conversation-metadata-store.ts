@@ -3,7 +3,7 @@ import type { PluginSpec } from "#/api/conversation-service/agent-server-convers
 
 const STORAGE_KEY = "openhands-agent-server-conversation-metadata";
 
-export type WorkspaceMode = "local_repo" | "new_worktree" | "docker_container";
+export type WorkspaceMode = "local_repo" | "new_worktree" | "agent-execution-module_agent-execution-module";
 
 export interface ConversationMetadata {
   selected_repository: string | null;
@@ -26,9 +26,9 @@ export interface ConversationMetadata {
    * `local_repo` means the runtime should operate directly in the selected
    * folder, even when it is not a git checkout. `new_worktree` preserves the
    * historical agent-server behavior for conversations that should start in a
-   * generated per-conversation worktree. `docker_container` runs the
-   * conversation in its own container with the selected folder mounted at
-   * `/workspace` (agent-server `conversation_runtime: "docker"`).
+   * generated per-conversation worktree. `agent-execution-module_agent-execution-module` runs the
+   * conversation in its own agent-execution-module with the selected folder mounted at
+   * `/workspace` (agent-server `conversation_runtime: "agent-execution-module"`).
    */
   workspace_mode?: WorkspaceMode | null;
   /**

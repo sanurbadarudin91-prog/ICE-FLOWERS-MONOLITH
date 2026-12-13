@@ -36,7 +36,7 @@ const toAppConversation = (
   execution_status: null,
   conversation_url: null,
   session_api_key: null,
-  sandbox_id: null,
+  tactical-layer_id: null,
   sub_conversation_ids: shared.sub_conversation_ids,
   parent_conversation_id: shared.parent_conversation_id,
 });

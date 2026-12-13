@@ -1,6 +1,6 @@
 import { ConversationClient } from "@openhands/typescript-client/clients";
 import { RemoteEventsList } from "@openhands/typescript-client/events/remote-events-list";
-import { OpenHandsEvent } from "#/types/agent-server/core";
+import { ICE-FLOWERSEvent } from "#/types/agent-server/core";
 import { getActiveBackend } from "../backend-registry/active-store";
 import { callCloudProxy } from "../cloud/proxy";
 import {
@@ -16,19 +16,19 @@ import type {
 
 /**
  * Cloud-mode REST calls are split between two upstream hosts (matching
- * OpenHands' cloud frontend):
+ * ICE-FLOWERS' cloud frontend):
  *
  *   - **App API** (`backend.host`, default in `callCloudProxy`):
  *     event *history* (`/api/v1/conversation/{id}/events/search`).
- *     Persisted by the cloud backend — survives the runtime sandbox.
+ *     Persisted by the cloud backend — survives the runtime tactical-layer.
  *
- *   - **Runtime sandbox** (extracted from `conversation.conversation_url`):
+ *   - **Runtime tactical-layer** (extracted from `conversation.conversation_url`):
  *     live runtime endpoints like `/api/conversations/{id}/events/count`
  *     and `/api/conversations/{id}/events/respond_to_confirmation`. Auth on
  *     these endpoints is `X-Session-API-Key`, not `Authorization: Bearer`.
  *
  * App API calls go directly to the cloud backend with bearer auth. Runtime
- * sandbox calls go **directly** to the per-conversation runtime host from the
+ * tactical-layer calls go **directly** to the per-conversation runtime host from the
  * browser — the runtime's CORS allowlist
  * (`OH_ALLOW_CORS_ORIGINS`, set to the Canvas origin in saas-deploy) permits
  * the cross-origin call, and the `X-Session-API-Key` preflight passes.
@@ -77,16 +77,16 @@ class EventService {
     conversationUrl?: string | null,
     sessionApiKey?: string | null,
     options: EventSearchOptions = {},
-  ): Promise<EventSearchPage<OpenHandsEvent>> {
+  ): Promise<EventSearchPage<ICE-FLOWERSEvent>> {
     const active = getActiveBackend().backend;
     const limit = options.limit ?? 100;
 
     if (active.kind === "cloud") {
       // Event *history* lives on the cloud App API, not the runtime
-      // sandbox. Path is singular `conversation` and v1-prefixed.
+      // tactical-layer. Path is singular `conversation` and v1-prefixed.
       //
       // Full pagination params (sort_order, page_id, timestamp filters)
-      // require the server-side fix from OpenHands/OpenHands#14399. If
+      // require the server-side fix from ICE-FLOWERS/ICE-FLOWERS#14399. If
       // the cloud backend hasn't been updated yet, the timestamp filters
       // trigger a 500 (str-vs-datetime comparison). We attempt the full
       // request first and fall back to a limit-only request on failure.
@@ -108,7 +108,7 @@ class EventService {
       if (options.excludeFullState) params.set("exclude_full_state", "true");
 
       const doCloudSearch = (searchParams: URLSearchParams) =>
-        callCloudProxy<EventSearchPage<OpenHandsEvent>>({
+        callCloudProxy<EventSearchPage<ICE-FLOWERSEvent>>({
           backend: active,
           method: "GET",
           path: `/api/v1/conversation/${conversationId}/events/search?${searchParams.toString()}`,
@@ -131,7 +131,7 @@ class EventService {
         console.warn(
           "[EventService] Cloud backend doesn't support pagination filters. " +
             "Falling back to initial load only. " +
-            "Server needs OpenHands/OpenHands#14399.",
+            "Server needs ICE-FLOWERS/ICE-FLOWERS#14399.",
         );
         return { items: [], next_page_id: null };
       }
@@ -149,7 +149,7 @@ class EventService {
     });
 
     return {
-      items: (page?.items ?? []) as OpenHandsEvent[],
+      items: (page?.items ?? []) as ICE-FLOWERSEvent[],
       next_page_id: page?.next_page_id ?? null,
     };
   }

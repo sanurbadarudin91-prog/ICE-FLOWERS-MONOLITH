@@ -13,14 +13,14 @@ export const useInfiniteScroll = ({
   fetchNextPage,
   threshold = 100,
 }: UseInfiniteScrollOptions) => {
-  const containerRef = useRef<HTMLDivElement>(null);
+  const agent-execution-moduleRef = useRef<HTMLDivElement>(null);
 
   const handleScroll = useCallback(() => {
-    if (!containerRef.current || isFetchingNextPage || !hasNextPage) {
+    if (!agent-execution-moduleRef.current || isFetchingNextPage || !hasNextPage) {
       return;
     }
 
-    const { scrollTop, scrollHeight, clientHeight } = containerRef.current;
+    const { scrollTop, scrollHeight, clientHeight } = agent-execution-moduleRef.current;
     const isNearBottom = scrollTop + clientHeight >= scrollHeight - threshold;
 
     if (isNearBottom) {
@@ -29,14 +29,14 @@ export const useInfiniteScroll = ({
   }, [hasNextPage, isFetchingNextPage, fetchNextPage, threshold]);
 
   useEffect(() => {
-    const container = containerRef.current;
-    if (!container) return undefined;
+    const agent-execution-module = agent-execution-moduleRef.current;
+    if (!agent-execution-module) return undefined;
 
-    container.addEventListener("scroll", handleScroll);
+    agent-execution-module.addEventListener("scroll", handleScroll);
     return () => {
-      container.removeEventListener("scroll", handleScroll);
+      agent-execution-module.removeEventListener("scroll", handleScroll);
     };
   }, [handleScroll]);
 
-  return containerRef;
+  return agent-execution-moduleRef;
 };

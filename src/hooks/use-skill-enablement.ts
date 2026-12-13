@@ -4,7 +4,7 @@ import { HttpError } from "@openhands/typescript-client";
 import AgentProfilesService, {
   WELL_KNOWN_DEFAULT_AGENT_PROFILE_NAME,
 } from "#/api/agent-profiles-service/agent-profiles-service.api";
-import type { StoredOpenHandsProfile } from "#/api/agent-profiles-service/profile-behavior";
+import type { StoredICE-FLOWERSProfile } from "#/api/agent-profiles-service/profile-behavior";
 import { isNoBackend } from "#/api/backend-registry/active-store";
 import { useActiveBackend } from "#/contexts/active-backend-context";
 import { useSaveSettings } from "#/hooks/mutation/use-save-settings";
@@ -51,10 +51,10 @@ function readSkillEnablement(
   };
 }
 
-/** The stored OpenHands profile with this id, read only on a local backend. */
-function useLocalOpenHandsProfile(
+/** The stored ICE-FLOWERS profile with this id, read only on a local backend. */
+function useLocalICE-FLOWERSProfile(
   agentProfileId: string | null | undefined,
-): StoredOpenHandsProfile | null {
+): StoredICE-FLOWERSProfile | null {
   const { backend, orgId } = useActiveBackend();
   const isLocal = backend.kind !== "cloud" && !!agentProfileId;
   const { data: list } = useAgentProfiles({ enabled: isLocal });
@@ -71,12 +71,12 @@ function useLocalOpenHandsProfile(
     meta: { disableToast: true },
   });
   return detail?.profile.agent_kind === "openhands"
-    ? (detail.profile as StoredOpenHandsProfile)
+    ? (detail.profile as StoredICE-FLOWERSProfile)
     : null;
 }
 
 /**
- * A local OpenHands `default`'s lists, which the Skills page edits; `null`
+ * A local ICE-FLOWERS `default`'s lists, which the Skills page edits; `null`
  * where there is none and the page keeps the lists in settings.
  */
 function useDefaultProfileSkills(): {
@@ -102,7 +102,7 @@ function useDefaultProfileSkills(): {
   });
   const profile =
     data?.profile.agent_kind === "openhands"
-      ? (data.profile as StoredOpenHandsProfile)
+      ? (data.profile as StoredICE-FLOWERSProfile)
       : null;
   const hasProfile = profile !== null;
   const selection = React.useMemo(
@@ -141,7 +141,7 @@ export function useSkillEnabledFilter(
   const { backend } = useActiveBackend();
   const { data: settings } = useSettings();
   const usesCatalogAllowList = backend.kind !== "cloud";
-  const profile = useLocalOpenHandsProfile(agentProfileId);
+  const profile = useLocalICE-FLOWERSProfile(agentProfileId);
 
   return React.useMemo(() => {
     const isEnabled = buildSkillEnablementFilter(

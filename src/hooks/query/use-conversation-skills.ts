@@ -13,7 +13,7 @@ import { useActiveConversation } from "./use-active-conversation";
  * agent-server actually loaded (public catalog, user/org repos, project
  * skills, auto-loaded marketplace plugins); the global `/api/v1/skills/search`
  * catalog only scans the API host's built-in skills directory. The route needs
- * a running sandbox, which `useActiveConversation` polls for.
+ * a running tactical-layer, which `useActiveConversation` polls for.
  *
  * Local (and cloud with no conversation route, e.g. the home page): the
  * workspace-scoped catalog, falling back to the global workspace dir for
@@ -37,8 +37,8 @@ export const useConversationSkills = () => {
       cloudConversationId
         ? SkillsService.getConversationSkills(cloudConversationId)
         : SkillsService.getSkills(projectDir),
-    // The cloud route 404s until the sandbox runs.
-    enabled: !cloudConversationId || conversation?.sandbox_status === "RUNNING",
+    // The cloud route 404s until the tactical-layer runs.
+    enabled: !cloudConversationId || conversation?.tactical-layer_status === "RUNNING",
     staleTime: 1000 * 60 * 10, // 10 minutes – skill list rarely changes
     refetchOnWindowFocus: false,
   });

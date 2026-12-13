@@ -41,8 +41,8 @@ export const useActiveConversation = () => {
       if (
         data &&
         (!data.conversation_url ||
-          data.sandbox_status === "PAUSED" ||
-          data.sandbox_status === "STARTING" ||
+          data.tactical-layer_status === "PAUSED" ||
+          data.tactical-layer_status === "STARTING" ||
           awaitingTitle)
       ) {
         return 3000;

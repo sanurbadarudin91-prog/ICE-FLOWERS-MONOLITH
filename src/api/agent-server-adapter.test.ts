@@ -162,7 +162,7 @@ describe("buildStartConversationRequest", () => {
       },
       workingDir: "/workspace",
       parentConversationId: "parent-1",
-      executionRuntime: "docker",
+      executionRuntime: "agent-execution-module",
     });
 
     expect(payload.workspace).toEqual({
@@ -171,7 +171,7 @@ describe("buildStartConversationRequest", () => {
     });
   });
 
-  it("defaults the planner to LocalWorkspace when executionRuntime is not docker", () => {
+  it("defaults the planner to LocalWorkspace when executionRuntime is not agent-execution-module", () => {
     const payload = buildStartPlanningConversationRequest({
       encryptedAgentSettings: {
         agent_kind: "openhands",
@@ -328,7 +328,7 @@ describe("buildStartConversationRequest", () => {
     expect(payload.agent_launch_additions).toBeUndefined();
   });
 
-  it("does not send the enabled catalog to an OpenHands profile, which selects its own", () => {
+  it("does not send the enabled catalog to an ICE-FLOWERS profile, which selects its own", () => {
     const payload = buildStartConversationRequest({
       settings: {
         ...makeSettings({ agent_kind: "openhands" }),
@@ -348,7 +348,7 @@ describe("buildStartConversationRequest — execution runtime", () => {
       settings: makeSettings({ agent_kind: "openhands" }),
       agentProfileId: "profile-xyz",
       workingDir: "/host/workspace",
-      executionRuntime: "docker",
+      executionRuntime: "agent-execution-module",
     });
 
     expect(payload.workspace).toEqual({
@@ -643,7 +643,7 @@ describe("buildStartPlanningConversationRequestWithEncryptedSettings", () => {
       await buildStartPlanningConversationRequestWithEncryptedSettings({
         workingDir: "/workspace",
         parentConversationId: "parent-1",
-        executionRuntime: "docker",
+        executionRuntime: "agent-execution-module",
       });
 
     expect(payload.workspace).toEqual({

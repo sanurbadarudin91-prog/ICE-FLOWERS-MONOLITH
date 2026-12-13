@@ -10,7 +10,7 @@ import {
   Monitor,
 } from "lucide-react";
 import { ServerClient } from "@openhands/typescript-client/clients";
-import OpenHandsLogoWhite from "#/assets/branding/openhands-logo-white.svg?react";
+import ICE-FLOWERSLogoWhite from "#/assets/branding/openhands-logo-white.svg?react";
 import DigitalOceanLogo from "#/assets/branding/digitalocean-logo.svg?react";
 import { getMarsBridge } from "#/api/mars/mars-tunnel-backend";
 import { DigitalOceanConnectPanel } from "./managed-agents/digitalocean-connect-panel";
@@ -30,7 +30,7 @@ import { useTracking } from "#/hooks/use-tracking";
 import type { CloudConnectionSource } from "#/services/cloud-funnel-analytics";
 import { getAgentServerClientOptions } from "#/api/agent-server-client-options";
 import { getLockedCloudHost } from "#/api/agent-server-config";
-import { isOpenHandsCloudHost } from "#/api/device-flow-client";
+import { isICE-FLOWERSCloudHost } from "#/api/device-flow-client";
 import {
   getDisplayAgentServerVersion,
   validateLocalBackend,
@@ -71,16 +71,16 @@ interface BackendFormModalProps {
 
 /**
  * Seed the default backend kind from the host. Uses proper hostname-suffix
- * matching (via {@link isOpenHandsCloudHost}) rather than a substring test, so
+ * matching (via {@link isICE-FLOWERSCloudHost}) rather than a substring test, so
  * a look-alike host such as `all-hands-testing.dev` isn't misread as cloud.
  *
- * This is only a *default*: a self-hosted OpenHands Cloud/Enterprise instance
+ * This is only a *default*: a self-hosted ICE-FLOWERS Cloud/Enterprise instance
  * on a truly custom domain is indistinguishable from a local agent-server by
  * host alone, so the manual add form lets the user override the kind
  * explicitly (see the Type selector in ManualConnectionColumn).
  */
 function inferKindFromHost(host: string): BackendKind {
-  return isOpenHandsCloudHost(host) ? "cloud" : "local";
+  return isICE-FLOWERSCloudHost(host) ? "cloud" : "local";
 }
 
 /**
@@ -159,9 +159,9 @@ function isValidHostUrl(host: string): boolean {
 const DEFAULT_OPENHANDS_CLOUD_HOST = "https://app.all-hands.dev";
 const LOCAL_BACKEND_COMMAND = "agent-canvas --backend-only --port 8001";
 const LOCAL_AGENT_SERVER_DOCS_URL =
-  "https://github.com/OpenHands/OpenHands/blob/main/docs/DEVELOPMENT.md#alternative-development-workflows";
+  "https://github.com/ICE-FLOWERS/ICE-FLOWERS/blob/main/docs/DEVELOPMENT.md#alternative-development-workflows";
 const REMOTE_AGENT_SERVER_DOCS_URL =
-  "https://github.com/OpenHands/OpenHands/blob/main/docs/SELF_HOSTING.md";
+  "https://github.com/ICE-FLOWERS/ICE-FLOWERS/blob/main/docs/SELF_HOSTING.md";
 const DEPLOYMENT_OPTIONS_URL =
   "https://docs.openhands.dev/overview/introduction";
 export type BackendConnectionMethod = "manual" | "cloud_login";
@@ -728,7 +728,7 @@ interface BackendConnectionOptionsProps {
 }
 
 /**
- * Manual agent-server connection plus OpenHands Cloud OAuth login.
+ * Manual agent-server connection plus ICE-FLOWERS Cloud OAuth login.
  * Used by both the Add Backend modal and the onboarding backend step so
  * supported backend choices stay consistent across first-run and settings UI.
  */
@@ -814,7 +814,7 @@ interface ManualConnectionColumnProps {
 
 /**
  * Manual connection via Host + API Key. Designed for self-hosted agent servers
- * and self-hosted OpenHands Cloud with API key auth.
+ * and self-hosted ICE-FLOWERS Cloud with API key auth.
  */
 function ManualConnectionColumn({
   onConnected,
@@ -974,8 +974,8 @@ interface CloudLoginColumnProps {
 }
 
 /**
- * One-click OAuth login with OpenHands Cloud. Includes an "Advanced"
- * disclosure for users who self-host OpenHands Cloud and need to override the
+ * One-click OAuth login with ICE-FLOWERS Cloud. Includes an "Advanced"
+ * disclosure for users who self-host ICE-FLOWERS Cloud and need to override the
  * host.
  */
 function CloudLoginColumn({
@@ -997,7 +997,7 @@ function CloudLoginColumn({
   const handleLoginSuccess = (apiKey: string) => {
     onConnected(
       {
-        name: "OpenHands Cloud",
+        name: "ICE-FLOWERS Cloud",
         host: normalizeHost(effectiveHost),
         apiKey,
         kind: "cloud",
@@ -1010,7 +1010,7 @@ function CloudLoginColumn({
     <div className="flex w-full min-w-0 flex-col items-center gap-3">
       {showBranding ? (
         <div className="flex flex-col items-center gap-1">
-          <OpenHandsLogoWhite
+          <ICE-FLOWERSLogoWhite
             width={56}
             height={56}
             className="text-contrast [&_path:not([fill=transparent])]:fill-current"
@@ -1505,7 +1505,7 @@ function AddBackendChooser({
           title={t(I18nKey.BACKEND$CLOUD_TITLE)}
           description={t(I18nKey.BACKEND$CLOUD_OPTION_DESCRIPTION)}
           icon={
-            <OpenHandsLogoWhite
+            <ICE-FLOWERSLogoWhite
               width={32}
               height={32}
               data-testid="add-backend-option-cloud-logo"

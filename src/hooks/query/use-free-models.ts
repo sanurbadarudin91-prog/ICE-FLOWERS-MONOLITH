@@ -15,13 +15,13 @@ import {
 
 /**
  * Provider whose models carry free / default metadata. Both are
- * OpenHands-managed concepts, so they are scoped to the `openhands` provider.
+ * ICE-FLOWERS-managed concepts, so they are scoped to the `openhands` provider.
  */
 const OPENHANDS_PROVIDER = "openhands";
 const CLOUD_MODEL_SEARCH_PAGE_LIMIT = 100;
 const MAX_PAGINATION_DEPTH = 10;
 
-async function fetchAllOpenHandsModels(
+async function fetchAllICE-FLOWERSModels(
   verifiedByProvider: Record<string, string[]>,
   pageId: string | null | undefined,
   seenPageIds: Set<string>,
@@ -29,7 +29,7 @@ async function fetchAllOpenHandsModels(
 ): Promise<LLMModel[]> {
   if (depth >= MAX_PAGINATION_DEPTH) {
     throw new Error(
-      `Too many pagination requests while fetching OpenHands models (depth=${depth})`,
+      `Too many pagination requests while fetching ICE-FLOWERS models (depth=${depth})`,
     );
   }
 
@@ -48,12 +48,12 @@ async function fetchAllOpenHandsModels(
 
   if (seenPageIds.has(page.next_page_id)) {
     throw new Error(
-      `Repeated page id while fetching OpenHands models: ${page.next_page_id}`,
+      `Repeated page id while fetching ICE-FLOWERS models: ${page.next_page_id}`,
     );
   }
   seenPageIds.add(page.next_page_id);
 
-  const rest = await fetchAllOpenHandsModels(
+  const rest = await fetchAllICE-FLOWERSModels(
     verifiedByProvider,
     page.next_page_id,
     seenPageIds,
@@ -69,7 +69,7 @@ async function fetchAllOpenHandsModels(
  * is nothing to ask, and the request would only fail with
  * `NoBackendAvailableError` and raise the global error toast.
  */
-const useOpenHandsModels = (hasBackend: boolean) => {
+const useICE-FLOWERSModels = (hasBackend: boolean) => {
   const { backend, orgId } = useActiveBackend();
   const backendScope = [
     backend.id,
@@ -92,7 +92,7 @@ const useOpenHandsModels = (hasBackend: boolean) => {
         staleTime: VERIFIED_MODELS_STALE_TIME,
         meta: { disableToast: true },
       });
-      return fetchAllOpenHandsModels(verifiedByProvider, null, new Set(), 0);
+      return fetchAllICE-FLOWERSModels(verifiedByProvider, null, new Set(), 0);
     },
     enabled: hasBackend,
     staleTime: VERIFIED_MODELS_STALE_TIME,
@@ -111,7 +111,7 @@ const useOpenHandsModels = (hasBackend: boolean) => {
 export const useHydrateFreeModels = (): void => {
   const { backend, orgId } = useActiveBackend();
   const hasBackend = !isNoBackend(backend);
-  const { data, isError } = useOpenHandsModels(hasBackend);
+  const { data, isError } = useICE-FLOWERSModels(hasBackend);
   const setFlags = useFreeModelsStore((state) => state.setFlags);
   const markDefaultModelReady = useFreeModelsStore(
     (state) => state.markDefaultModelReady,
@@ -155,8 +155,8 @@ export const useFreeModels = (): FreeModelSet =>
   useFreeModelsStore((state) => state.freeModels);
 
 /**
- * DB-driven default OpenHands model id (``openhands/<model>``), used to
- * preselect a model on onboarding and when creating a new OpenHands model.
+ * DB-driven default ICE-FLOWERS model id (``openhands/<model>``), used to
+ * preselect a model on onboarding and when creating a new ICE-FLOWERS model.
  * Returns `null` on backends without default metadata.
  */
 export const useDefaultModel = (): string | null =>

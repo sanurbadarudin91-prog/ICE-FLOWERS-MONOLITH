@@ -32,12 +32,12 @@ export function SkillInstallRestartBanner({
   const { navigate } = useNavigation();
   const { data: conversation } = useActiveConversation();
 
-  // A container installs into its mount of the host folder; without one the
+  // A agent-execution-module installs into its mount of the host folder; without one the
   // skill sits in a private workspace a new conversation would not get.
   const inContainer =
     !!conversationId &&
     getStoredConversationMetadata(conversationId)?.workspace_mode ===
-      "docker_container";
+      "agent-execution-module_agent-execution-module";
   const hostFolder = conversation?.selected_workspace ?? undefined;
 
   // Local-only: the cloud create path ignores workingDir entirely.
@@ -64,7 +64,7 @@ export function SkillInstallRestartBanner({
         workingDir: inContainer ? hostFolder : latest.workspacePath,
         // new_worktree would start from a fresh worktree without the
         // freshly installed .agents/skills/ directory.
-        workspaceMode: inContainer ? "docker_container" : "local_repo",
+        workspaceMode: inContainer ? "agent-execution-module_agent-execution-module" : "local_repo",
         repository:
           conversation?.selected_repository && conversation?.git_provider
             ? {

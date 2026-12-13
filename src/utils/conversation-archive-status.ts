@@ -1,32 +1,32 @@
 import type { SandboxStatus } from "#/api/conversation-service/agent-server-conversation-service.types";
 
 /**
- * A sandbox whose runtime is gone and cannot be resumed. Set for a Cloud
- * `sandbox_status: "MISSING"` and for a local runtime the adapter maps from
+ * A tactical-layer whose runtime is gone and cannot be resumed. Set for a Cloud
+ * `tactical-layer_status: "MISSING"` and for a local runtime the adapter maps from
  * `runtime_info.runtime_status: "missing"` with `can_resume: false`.
  *
  * `ERROR` is deliberately excluded: an errored runtime keeps its red "Error"
  * indicator and is not treated as archived.
  */
 export function isMissingSandboxStatus(
-  sandboxStatus: SandboxStatus | null | undefined,
+  tactical-layerStatus: SandboxStatus | null | undefined,
 ): boolean {
-  return sandboxStatus === "MISSING";
+  return tactical-layerStatus === "MISSING";
 }
 
 /**
  * Whether the conversation's runtime is unavailable, so runtime-backed
  * affordances (WebSocket, chat input, git/panel toggles) are read-only and
  * its persisted history is the only thing left to read. Covers both a missing
- * (non-resumable) sandbox and an errored one.
+ * (non-resumable) tactical-layer and an errored one.
  *
  * This is a runtime concern, not an archive concern: do not use it to decide
  * list visibility, the "Archived" chip, or the archive/unarchive direction.
  */
 export function isRuntimeUnavailableSandboxStatus(
-  sandboxStatus: SandboxStatus | null | undefined,
+  tactical-layerStatus: SandboxStatus | null | undefined,
 ): boolean {
-  return sandboxStatus === "MISSING" || sandboxStatus === "ERROR";
+  return tactical-layerStatus === "MISSING" || tactical-layerStatus === "ERROR";
 }
 
 /**
@@ -41,8 +41,8 @@ export function isRuntimeUnavailableSandboxStatus(
  * row offers neither "Archive" nor "Unarchive" even when this returns true.
  */
 export function isEffectivelyArchivedConversation(
-  sandboxStatus: SandboxStatus | null | undefined,
+  tactical-layerStatus: SandboxStatus | null | undefined,
   explicitlyArchived: boolean,
 ): boolean {
-  return explicitlyArchived || isMissingSandboxStatus(sandboxStatus);
+  return explicitlyArchived || isMissingSandboxStatus(tactical-layerStatus);
 }

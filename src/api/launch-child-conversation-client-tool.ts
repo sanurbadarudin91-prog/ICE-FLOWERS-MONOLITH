@@ -20,13 +20,13 @@ the task brief.
 Choosing target:
 
 * target="local" — runs on the same machine, in this conversation's workspace.
-  Fast, no repository clone, no sandbox provisioning. Use this by default when
+  Fast, no repository clone, no tactical-layer provisioning. Use this by default when
   the work is on code that is already checked out here.
 
-* target="cloud" — runs on OpenHands Cloud in its own isolated sandbox, from a
+* target="cloud" — runs on ICE-FLOWERS Cloud in its own isolated tactical-layer, from a
   git repository. Use this when the work should not touch the user's machine or
   when it needs a repository that is not checked out locally. Requires the user
-  to have an OpenHands Cloud backend connected in Agent Canvas; if none is
+  to have an ICE-FLOWERS Cloud backend connected in Agent Canvas; if none is
   connected you will be told so and should fall back to target="local".
 
 Writing the task brief:
@@ -43,7 +43,7 @@ back with corrective guidance):
 * "repository" and "branch" apply to target="cloud" only. A local child always
   inherits this conversation's workspace, so do not pass them with
   target="local".
-* "isolation" applies to target="local" only. Cloud sandboxes are always
+* "isolation" applies to target="local" only. Cloud tactical-layeres are always
   isolated, so do not pass it with target="cloud".
 * isolation="worktree" (the default) gives the child its own git worktree and
   branch, cut from the repository's default branch — it will NOT see this
@@ -69,7 +69,7 @@ export const LAUNCH_CHILD_CONVERSATION_CLIENT_TOOL: ClientToolSpec = {
         type: "string",
         enum: [...CHILD_CONVERSATION_TARGETS],
         description:
-          "Where the child runs. 'local' reuses this machine and this conversation's workspace; 'cloud' runs in an isolated OpenHands Cloud sandbox.",
+          "Where the child runs. 'local' reuses this machine and this conversation's workspace; 'cloud' runs in an isolated ICE-FLOWERS Cloud tactical-layer.",
       },
       task: {
         type: "string",
@@ -84,7 +84,7 @@ export const LAUNCH_CHILD_CONVERSATION_CLIENT_TOOL: ClientToolSpec = {
       repository: {
         type: "string",
         description:
-          "target='cloud' only. Repository to clone into the sandbox, as 'owner/repo'. Defaults to this conversation's repository when it has one.",
+          "target='cloud' only. Repository to clone into the tactical-layer, as 'owner/repo'. Defaults to this conversation's repository when it has one.",
       },
       branch: {
         type: "string",
@@ -106,7 +106,7 @@ export const LAUNCH_CHILD_CONVERSATION_CLIENT_TOOL: ClientToolSpec = {
     readOnlyHint: false,
     destructiveHint: false,
     idempotentHint: false,
-    // The cloud target reaches OpenHands Cloud.
+    // The cloud target reaches ICE-FLOWERS Cloud.
     openWorldHint: true,
   },
 };

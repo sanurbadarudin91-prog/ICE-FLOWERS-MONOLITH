@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 import { I18nKey } from "#/i18n/declaration";
 import CircleErrorIcon from "#/icons/circle-error.svg?react";
 
-/** Error sandbox pill beside the conversation title (archived uses the status column icon only). */
+/** Error tactical-layer pill beside the conversation title (archived uses the status column icon only). */
 export function ConversationStatusBadges() {
   const { t } = useTranslation("openhands");
 

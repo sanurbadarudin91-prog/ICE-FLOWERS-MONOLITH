@@ -20,15 +20,15 @@ export function isExecutionActive(
 }
 
 /**
- * Whether the conversation's runtime can be stopped. A cloud sandbox keeps
+ * Whether the conversation's runtime can be stopped. A cloud tactical-layer keeps
  * running after the agent is interrupted, so it stays stoppable while RUNNING.
- * Local conversations have no sandbox status and follow the agent's state.
+ * Local conversations have no tactical-layer status and follow the agent's state.
  */
 export function canStopRuntime(
   executionStatus: ExecutionStatus | null | undefined,
-  sandboxStatus?: SandboxStatus | null,
+  tactical-layerStatus?: SandboxStatus | null,
 ): boolean {
-  return isExecutionActive(executionStatus) || sandboxStatus === "RUNNING";
+  return isExecutionActive(executionStatus) || tactical-layerStatus === "RUNNING";
 }
 
 export function isExecutionPaused(

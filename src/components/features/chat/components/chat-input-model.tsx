@@ -62,8 +62,8 @@ export function ChatInputModelMenuContent({
     if (modelId !== model.selectedModelId) {
       // Neither the "Agent default" row (`null`) nor an ACP model pick sets a
       // home route-at-start suppression flag: local ACP launches never carry
-      // the route-at-start suffix (`profileHasRouter` is OpenHands-only), so
-      // setting a flag here would only leak into a later OpenHands launch.
+      // the route-at-start suffix (`profileHasRouter` is ICE-FLOWERS-only), so
+      // setting a flag here would only leak into a later ICE-FLOWERS launch.
       switchAcpModel.mutate({
         conversationId: model.switchConversationId,
         model: modelId,

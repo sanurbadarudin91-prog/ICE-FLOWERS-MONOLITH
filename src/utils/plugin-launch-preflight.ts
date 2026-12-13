@@ -2,8 +2,8 @@ import type { PluginSpec } from "#/api/conversation-service/agent-server-convers
 import type { PluginSpecPreflightResponse } from "#/api/automation-service/automation-service.api";
 
 /**
- * Manifest-aware additions to the automation launch flow (OpenHands#18793):
- * mapping a preflight response (OpenHands/automation#630) onto the free-text
+ * Manifest-aware additions to the automation launch flow (ICE-FLOWERS#18793):
+ * mapping a preflight response (ICE-FLOWERS/automation#630) onto the free-text
  * parameter inputs the modal already renders, deriving the template used for
  * install dedupe, and building the trigger passed to the create request.
  */

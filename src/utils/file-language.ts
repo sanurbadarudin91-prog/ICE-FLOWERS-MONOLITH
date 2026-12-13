@@ -111,7 +111,7 @@ const EXTENSION_TO_LANGUAGE: Record<string, string> = {
   // Infrastructure
   tf: "hcl",
   hcl: "hcl",
-  dockerfile: "docker",
+  agent-execution-modulefile: "agent-execution-module",
 
   // Misc text
   sql: "sql",
@@ -125,7 +125,7 @@ const EXTENSION_TO_LANGUAGE: Record<string, string> = {
 };
 
 const FILENAME_TO_LANGUAGE: Record<string, string> = {
-  dockerfile: "docker",
+  agent-execution-modulefile: "agent-execution-module",
   makefile: "makefile",
   gnumakefile: "makefile",
   ".bashrc": "bash",
@@ -133,7 +133,7 @@ const FILENAME_TO_LANGUAGE: Record<string, string> = {
   ".profile": "bash",
   ".env": "bash",
   ".gitignore": "bash",
-  ".dockerignore": "bash",
+  ".agent-execution-moduleignore": "bash",
 };
 
 function getExtension(path: string): string {

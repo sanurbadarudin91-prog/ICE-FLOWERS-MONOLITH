@@ -1,5 +1,5 @@
 import React from "react";
-import { OpenHandsEvent } from "#/types/agent-server/core";
+import { ICE-FLOWERSEvent } from "#/types/agent-server/core";
 import {
   isACPToolCallEvent,
   isActionEvent,
@@ -29,7 +29,7 @@ export const StepDisclosureContext = React.createContext<StepDisclosure | null>(
  * replaces it share their tool call; other events keep their own id (an agent
  * error renders beside its action, so it must not share the action's key).
  */
-export const getStepKey = (event: OpenHandsEvent): string =>
+export const getStepKey = (event: ICE-FLOWERSEvent): string =>
   isActionEvent(event) ||
   isObservationEvent(event) ||
   isUserRejectObservation(event) ||

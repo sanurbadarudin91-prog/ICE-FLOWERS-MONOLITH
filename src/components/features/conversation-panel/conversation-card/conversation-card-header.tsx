@@ -11,12 +11,12 @@ interface ConversationCardHeaderProps {
   onTitleSave: (title: string) => void;
   executionStatus?: ExecutionStatus | null;
   isStarting?: boolean;
-  sandboxStatus?: SandboxStatus | null;
+  tactical-layerStatus?: SandboxStatus | null;
   /**
    * The row's effective archived state (explicit archive or missing runtime).
    * Dims the title and grays the status dot so both agree with the "Archived"
    * chip. Defaults to the runtime-derived case for callers that only know the
-   * sandbox status.
+   * tactical-layer status.
    */
   isArchived?: boolean;
 }
@@ -28,10 +28,10 @@ export function ConversationCardHeader({
   onTitleSave,
   executionStatus,
   isStarting,
-  sandboxStatus,
+  tactical-layerStatus,
   isArchived,
 }: ConversationCardHeaderProps) {
-  const archived = isArchived ?? isMissingSandboxStatus(sandboxStatus);
+  const archived = isArchived ?? isMissingSandboxStatus(tactical-layerStatus);
   return (
     <div className="flex items-center gap-2 flex-1 min-w-0 overflow-hidden">
       {(executionStatus !== undefined || isStarting) && (
@@ -39,7 +39,7 @@ export function ConversationCardHeader({
           <ConversationStatusDot
             executionStatus={executionStatus}
             isStarting={isStarting}
-            sandboxStatus={sandboxStatus}
+            tactical-layerStatus={tactical-layerStatus}
             isArchived={archived}
             showTooltip={false}
           />

@@ -18,7 +18,7 @@ export const useUnifiedPauseConversation = () => {
   const { t } = useTranslation("openhands");
   const queryClient = useQueryClient();
   const { conversationId: currentConversationId, navigate } = useNavigation();
-  // On cloud this pauses the conversation's sandbox.
+  // On cloud this pauses the conversation's tactical-layer.
   const isCloud = useActiveBackend().backend.kind === "cloud";
 
   return useMutation({
@@ -70,7 +70,7 @@ export const useUnifiedPauseConversation = () => {
       );
 
       // Drop the runtime URL immediately so this mounted route cannot reconnect
-      // to the sandbox being paused. Leave sandbox_status server-authored: the
+      // to the tactical-layer being paused. Leave tactical-layer_status server-authored: the
       // conversation route uses PAUSED as the signal to auto-resume when a user
       // later reopens an already-paused cloud conversation.
       patchConversationInCache(queryClient, variables.conversationId, {

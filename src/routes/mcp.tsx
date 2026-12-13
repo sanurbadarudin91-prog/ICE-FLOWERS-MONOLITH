@@ -40,14 +40,14 @@ import {
 // No ACP guard here (unlike `/settings` and `/settings/condenser`): MCP
 // servers configured via `agent_settings.mcp_config` are now forwarded to
 // the ACP subprocess at session creation, so this page is meaningful for
-// both OpenHands and ACP agents. The same editor and MCP settings storage
+// both ICE-FLOWERS and ACP agents. The same editor and MCP settings storage
 // drive both kinds.
 
 export function MCPPage() {
   const { t } = useTranslation("openhands");
   const { data: settings, isLoading } = useSettings();
   const { mutate: updateMcpServer } = useUpdateMcpServer();
-  // On an OpenHands Enterprise instance with organization MCP servers, they
+  // On an ICE-FLOWERS Enterprise instance with organization MCP servers, they
   // are managed on its Settings > MCP page instead (OHE-3869).
   const { url: cloudMcpSettingsUrl, isLoading: isLoadingCloudMcpSettings } =
     useCloudMcpSettingsUrl();

@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, it, expect } from "vitest";
-import { EditorContainer } from "./editor-container";
+import { EditorContainer } from "./editor-agent-execution-module";
 
 describe("EditorContainer", () => {
   it("renders children", () => {
@@ -12,13 +12,13 @@ describe("EditorContainer", () => {
     expect(screen.getByTestId("child")).toBeInTheDocument();
   });
 
-  it("renders with the editor-container test id", () => {
+  it("renders with the editor-agent-execution-module test id", () => {
     render(
       <EditorContainer height={300}>
         <div data-testid="inner" />
       </EditorContainer>,
     );
-    expect(screen.getByTestId("editor-container")).toBeInTheDocument();
+    expect(screen.getByTestId("editor-agent-execution-module")).toBeInTheDocument();
   });
 
   // Functional contract: the `height` prop is observable only via the
@@ -29,7 +29,7 @@ describe("EditorContainer", () => {
         <div data-testid="inner" />
       </EditorContainer>,
     );
-    const container = screen.getByTestId("editor-container");
-    expect(container.style.getPropertyValue("--editor-height")).toBe("500px");
+    const agent-execution-module = screen.getByTestId("editor-agent-execution-module");
+    expect(agent-execution-module.style.getPropertyValue("--editor-height")).toBe("500px");
   });
 });

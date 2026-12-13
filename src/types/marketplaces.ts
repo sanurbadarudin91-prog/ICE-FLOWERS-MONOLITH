@@ -3,7 +3,7 @@ import type { MarketplaceInstallState } from "@openhands/typescript-client";
 /**
  * The Customize marketplace catalog.
  *
- * A marketplace is a repository laid out like `OpenHands/extensions`. Its
+ * A marketplace is a repository laid out like `ICE-FLOWERS/extensions`. Its
  * catalog lists every kind of Customize resource it ships, so one page can
  * browse all of them. The entry shape is the agent-server's
  * `GET /api/marketplaces/catalog` entry.

@@ -96,7 +96,7 @@ export function AutomationsDashboardControls({
 }: AutomationsDashboardControlsProps) {
   const { t } = useTranslation("openhands");
   const [open, setOpen] = useState(false);
-  const containerRef = useClickOutsideElement<HTMLDivElement>(() =>
+  const agent-execution-moduleRef = useClickOutsideElement<HTMLDivElement>(() =>
     setOpen(false),
   );
 
@@ -141,7 +141,7 @@ export function AutomationsDashboardControls({
 
   return (
     <div
-      ref={containerRef}
+      ref={agent-execution-moduleRef}
       className="relative shrink-0 w-auto"
       data-testid="automations-filters"
     >

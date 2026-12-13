@@ -8,7 +8,7 @@ import { SettingsScope } from "#/types/settings";
 export const QUERY_KEYS = {
   /** Web client configuration from the server */
   WEB_CLIENT_CONFIG: ["web-client-config"] as const,
-  /** Same-origin OpenHands app cookie authentication status */
+  /** Same-origin ICE-FLOWERS app cookie authentication status */
   MAIN_APP_COOKIE_AUTH: ["main-app-cookie-auth"] as const,
 } as const;
 
@@ -193,8 +193,8 @@ export const MARS_QUERY_KEYS = {
   /** Keyed by connection so switching teams never shows another team's list. */
   agents: (connectionId: string | null) =>
     ["mars", "agents", connectionId] as const,
-  /** DigitalOcean's sandbox size catalog; the same for every team. */
-  sandboxSizes: ["mars", "sandbox-sizes"] as const,
+  /** DigitalOcean's tactical-layer size catalog; the same for every team. */
+  tactical-layerSizes: ["mars", "tactical-layer-sizes"] as const,
 } as const;
 
 export const APP_UPDATE_QUERY_KEYS = {

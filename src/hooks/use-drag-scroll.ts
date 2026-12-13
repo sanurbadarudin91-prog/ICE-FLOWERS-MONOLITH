@@ -10,7 +10,7 @@ import {
 const DRAG_COMMIT_PX = 2;
 
 /**
- * Mouse drag-to-scroll for a horizontal `overflow-x-auto` container. Touch
+ * Mouse drag-to-scroll for a horizontal `overflow-x-auto` agent-execution-module. Touch
  * input keeps the browser's native panning; only primary-button mouse drags
  * are handled. After a committed drag, the click that follows mouseup is
  * suppressed so child buttons are not activated by the drag release.

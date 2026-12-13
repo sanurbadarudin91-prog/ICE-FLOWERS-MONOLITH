@@ -101,7 +101,7 @@ export type WebSocketConnectionState =
 
 /**
  * A message submitted while its cloud conversation had no runtime URL yet
- * (sandbox PAUSED/STARTING). Held until that conversation's socket opens.
+ * (tactical-layer PAUSED/STARTING). Held until that conversation's socket opens.
  */
 interface HeldMessage {
   message: SendMessageRequest;
@@ -1446,8 +1446,8 @@ export function ConversationWebSocketProvider({
   } = useWebSocket(planningAgentWsUrl || "", planningWebsocketOptions);
 
   // Messages submitted on a cloud backend while the target conversation has
-  // no runtime URL (sandbox PAUSED/STARTING) have nowhere to go: the V1 agent
-  // server only exists once the sandbox is RUNNING. Hold them per target
+  // no runtime URL (tactical-layer PAUSED/STARTING) have nowhere to go: the V1 agent
+  // server only exists once the tactical-layer is RUNNING. Hold them per target
   // conversation and send them when that conversation's socket opens. The
   // caller's optimistic bubble stays in "sending" until the echo lands.
   const heldMessagesRef = useRef(new Map<string, HeldMessage[]>());
@@ -1607,7 +1607,7 @@ export function ConversationWebSocketProvider({
         }
 
         // Runtime coordinates for the target. A cloud runtime only has a URL
-        // (and session key) while its sandbox is RUNNING.
+        // (and session key) while its tactical-layer is RUNNING.
         const planningAgentConversation = subConversations?.[0];
         const runtimeUrl =
           currentMode === "plan"
@@ -1619,7 +1619,7 @@ export function ConversationWebSocketProvider({
             : sessionApiKey;
 
         if (getActiveBackend().backend.kind === "cloud" && !runtimeUrl) {
-          // Nothing to deliver to yet (sandbox PAUSED/STARTING). Hold the
+          // Nothing to deliver to yet (tactical-layer PAUSED/STARTING). Hold the
           // message for `flushHeldMessages`; the caller's bubble stays in
           // "sending". Not an error, so no banner.
           const held = heldMessagesRef.current.get(targetConversationId) ?? [];

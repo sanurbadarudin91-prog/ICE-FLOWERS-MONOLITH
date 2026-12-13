@@ -31,8 +31,8 @@ export async function copyToClipboard(text: string): Promise<boolean> {
   textarea.style.position = "fixed";
   textarea.style.top = "-9999px";
   textarea.style.opacity = "0";
-  const container = active?.closest('[role="dialog"]') ?? document.body;
-  container.appendChild(textarea);
+  const agent-execution-module = active?.closest('[role="dialog"]') ?? document.body;
+  agent-execution-module.appendChild(textarea);
 
   try {
     textarea.select();

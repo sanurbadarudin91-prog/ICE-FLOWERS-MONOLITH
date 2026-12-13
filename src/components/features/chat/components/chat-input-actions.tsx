@@ -106,7 +106,7 @@ export function ChatInputActions({
     agentProfilesAvailable &&
     !(conversationId?.startsWith("task-") ?? false) &&
     (agentProfilesForStart.data?.profiles?.length ?? 0) > 0;
-  // Code/Plan mode switching is a cloud OpenHands feature — it doesn't apply
+  // Code/Plan mode switching is a cloud ICE-FLOWERS feature — it doesn't apply
   // to ACP conversations (which have no "plan" mode), so hide it when ACP.
   const showChangeAgentButton = isCloud && !modelState.isAcpContext;
   const webSocketStatus = useUnifiedWebSocketStatus();
@@ -149,12 +149,12 @@ export function ChatInputActions({
     () => ({
       conversationUrl: conversation?.conversation_url,
       sessionApiKey: conversation?.session_api_key,
-      sandboxStatus: conversation?.sandbox_status,
+      tactical-layerStatus: conversation?.tactical-layer_status,
     }),
     [
       conversation?.conversation_url,
       conversation?.session_api_key,
-      conversation?.sandbox_status,
+      conversation?.tactical-layer_status,
     ],
   );
   const { data: canConfigureConversation } =

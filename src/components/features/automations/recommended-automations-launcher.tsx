@@ -150,7 +150,7 @@ export function RecommendedAutomationsLauncher({
     useState(false);
   const isRail = variant === "rail";
   // Backends without an automation service (remote agent-servers such as a
-  // DigitalOcean sandbox) 404 the list, which would surface as an error toast.
+  // DigitalOcean tactical-layer) 404 the list, which would surface as an error toast.
   const { data: automationHealth } = useAutomationHealth();
   const { data: automationsData, isLoading: isAutomationsLoading } =
     useAutomations({ enabled: isRail && automationHealth?.status === "ok" });

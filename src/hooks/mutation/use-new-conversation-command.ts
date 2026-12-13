@@ -31,7 +31,7 @@ export const useNewConversationCommand = () => {
         throw new Error("No active conversation");
       }
 
-      // /new reuses the parent conversation's sandbox (matches OpenHands
+      // /new reuses the parent conversation's tactical-layer (matches ICE-FLOWERS
       // cloud behavior); it is NOT a sub-conversation, so parent_conversation_id
       // and agent_type stay undefined.
       const startTask = await launchConversation(
@@ -42,7 +42,7 @@ export const useNewConversationCommand = () => {
           isCloud: backend.kind === "cloud",
         },
         {
-          sandboxId: conversation.sandbox_id ?? undefined,
+          tactical-layerId: conversation.tactical-layer_id ?? undefined,
           // Cloud only; a local launch reads the toggle itself and gates it
           // on the launched profile's router. The active meta-profile gates
           // the suffix: no router attached means no route-at-start

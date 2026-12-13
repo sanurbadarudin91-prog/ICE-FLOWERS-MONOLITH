@@ -22,7 +22,7 @@ interface EnumFilterDropdownProps<T extends string> {
   className?: string;
   /** Overrides trigger chip colors, padding, and radius. Menu styles stay shared. */
   triggerClassName?: string;
-  /** Stretch the trigger to the container width, e.g. inside a parent menu. */
+  /** Stretch the trigger to the agent-execution-module width, e.g. inside a parent menu. */
   fullWidth?: boolean;
   /** Highlight the trigger when the value is not the first option. */
   emphasizeNonDefault?: boolean;
@@ -43,7 +43,7 @@ export function EnumFilterDropdown<T extends string>({
 }: EnumFilterDropdownProps<T>) {
   const { t } = useTranslation("openhands");
   const [open, setOpen] = React.useState(false);
-  const containerRef = useClickOutsideElement<HTMLDivElement>(() =>
+  const agent-execution-moduleRef = useClickOutsideElement<HTMLDivElement>(() =>
     setOpen(false),
   );
   const triggerRef = React.useRef<HTMLButtonElement>(null);
@@ -69,7 +69,7 @@ export function EnumFilterDropdown<T extends string>({
 
   return (
     <div
-      ref={containerRef}
+      ref={agent-execution-moduleRef}
       className={cn(
         "relative shrink-0",
         fullWidth ? "w-full" : "w-auto",

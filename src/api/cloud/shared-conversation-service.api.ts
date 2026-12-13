@@ -1,11 +1,11 @@
 import type { SharedConversation } from "@openhands/typescript-client";
-import type { OpenHandsEvent } from "#/types/agent-server/core";
+import type { ICE-FLOWERSEvent } from "#/types/agent-server/core";
 import { getActiveBackend } from "../backend-registry/active-store";
 import type { Backend } from "../backend-registry/types";
 import { callCloudProxy } from "./proxy";
 
 export interface SharedEventPage {
-  items: OpenHandsEvent[];
+  items: ICE-FLOWERSEvent[];
   next_page_id: string | null;
 }
 

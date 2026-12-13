@@ -49,7 +49,7 @@ const ManageBackendsModal = React.lazy(() =>
   })),
 );
 
-/** Listing sessions is a harness-api read; it never wakes a sandbox. */
+/** Listing sessions is a harness-api read; it never wakes a tactical-layer. */
 const SESSIONS_REFETCH_MS = 30_000;
 
 const ICON_BUTTON_CLASS =
@@ -124,7 +124,7 @@ function SessionConversations({
           >
             <ConversationStatusDot
               executionStatus={conversation.execution_status}
-              sandboxStatus={conversation.sandbox_status}
+              tactical-layerStatus={conversation.tactical-layer_status}
               showTooltip={false}
             />
             <span className="min-w-0 flex-1 truncate">

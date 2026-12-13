@@ -51,7 +51,7 @@ interface DigitalOceanNewAgentFormProps {
   onCancel: () => void;
 }
 
-/** Name and sandbox size for a new OpenHands agent on DigitalOcean. */
+/** Name and tactical-layer size for a new ICE-FLOWERS agent on DigitalOcean. */
 export function DigitalOceanNewAgentForm({
   isCreating,
   error,

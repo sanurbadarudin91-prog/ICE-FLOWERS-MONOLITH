@@ -9,7 +9,7 @@ import type {
 } from "#/constants/acp-providers";
 
 /**
- * Lifecycle state of a cloud sandbox. Mirrors OpenHands' V1SandboxStatus.
+ * Lifecycle state of a cloud tactical-layer. Mirrors ICE-FLOWERS' V1SandboxStatus.
  * Local agent-server conversations do not carry this field (null).
  */
 export type SandboxStatus =
@@ -72,17 +72,17 @@ export interface ConversationTitleGeneration {
 
 /**
  * Where a conversation started from an existing one keeps its files: a
- * folder of its own in that conversation's sandbox, or that conversation's
+ * folder of its own in that conversation's tactical-layer, or that conversation's
  * folder.
  */
 export type SandboxWorkspace = "new" | "same";
 
 export interface AppConversationStartRequest {
   generate_title_on_submit?: boolean;
-  // Re-provision an EXISTING conversation (waking a recycled sandbox) instead
+  // Re-provision an EXISTING conversation (waking a recycled tactical-layer) instead
   // of minting a new one. The backend keys the rebuilt conversation on this id
   // and, for ACP, resumes it from the durable event store with a bootstrap
-  // prompt (OpenHands#14640). Omit/null to create a fresh conversation.
+  // prompt (ICE-FLOWERS#14640). Omit/null to create a fresh conversation.
   conversation_id?: string | null;
   initial_message?: SendMessageRequest | null;
   // Appended to the started agent's system message by the app-server.
@@ -102,16 +102,16 @@ export interface AppConversationStartRequest {
   pr_number?: number[];
   parent_conversation_id?: string | null;
   agent_type?: "default" | "plan";
-  sandbox_id?: string | null;
+  tactical-layer_id?: string | null;
   // Cloud only: start a top-level conversation from this existing one, in its
-  // sandbox and with its repositories. `sandbox_workspace` is sent with it.
+  // tactical-layer and with its repositories. `tactical-layer_workspace` is sent with it.
   source_conversation_id?: string;
-  sandbox_workspace?: SandboxWorkspace;
+  tactical-layer_workspace?: SandboxWorkspace;
   plugins?: PluginSpec[] | null; // Plugins to load when starting the conversation
   client_tools?: ClientToolSpec[] | null; // Browser/client-handled tools registered with the runtime
   tags?: Record<string, string> | null; // Conversation tags to persist at start
   // One-off launch from a saved AgentProfile, resolved server-side (#3727).
-  // Accepted by the cloud app-server (OpenHands #15060) on
+  // Accepted by the cloud app-server (ICE-FLOWERS #15060) on
   // POST /api/v1/app-conversations; the local path uses the encrypted
   // agent_settings builder instead, which threads its own agentProfileId.
   agent_profile_id?: string | null;
@@ -177,11 +177,11 @@ export interface AppConversationStartTask {
   detail: string | null;
   app_conversation_id: string | null;
   /**
-   * Whether the sandbox this task started came from a warm pool rather than
-   * being newly created. Null or absent when the task reused a sandbox or the
+   * Whether the tactical-layer this task started came from a warm pool rather than
+   * being newly created. Null or absent when the task reused a tactical-layer or the
    * backend does not report it.
    */
-  sandbox_from_warm_pool?: boolean | null;
+  tactical-layer_from_warm_pool?: boolean | null;
   agent_server_url: string | null;
   request: AppConversationStartRequest;
   created_at: string;
@@ -232,7 +232,7 @@ export interface AppConversation {
    * ``"gemini-cli"``). Populated from ``info.tags.acpserver`` — see
    * ``ACP_SERVER_TAG_KEY`` in ``agent-server-adapter.ts`` for the wire
    * format and the rationale behind the snake_case-incompatible
-   * ``acpserver`` form. ``null`` for OpenHands conversations and for ACP
+   * ``acpserver`` form. ``null`` for ICE-FLOWERS conversations and for ACP
    * conversations whose tag wasn't stamped (e.g. created via an older
    * client or via the raw API). Consumers resolve the display name via
    * ``getAcpProviderDisplayName(acp_server)`` and fall back to a generic
@@ -274,13 +274,13 @@ export interface AppConversation {
   updated_at: string;
   execution_status: ExecutionStatus | null;
   /**
-   * Cloud-only sandbox lifecycle status. Mirrors OpenHands' V1SandboxStatus.
+   * Cloud-only tactical-layer lifecycle status. Mirrors ICE-FLOWERS' V1SandboxStatus.
    * Absent / null for local agent-server conversations.
    */
-  sandbox_status?: SandboxStatus | null;
+  tactical-layer_status?: SandboxStatus | null;
   conversation_url: string | null;
   session_api_key: string | null;
-  sandbox_id: string | null;
+  tactical-layer_id: string | null;
   workspace?: ConversationWorkspace | null;
   /**
    * The local workspace the user explicitly attached when creating this

@@ -10,11 +10,11 @@ import { isMissingSandboxStatus } from "#/utils/conversation-archive-status";
 interface ConversationStatusDotProps {
   executionStatus: ExecutionStatus | null | undefined;
   /**
-   * Cloud-only sandbox lifecycle status. When provided, MISSING and ERROR
-   * override the execution-status visual so the dot reflects the sandbox
+   * Cloud-only tactical-layer lifecycle status. When provided, MISSING and ERROR
+   * override the execution-status visual so the dot reflects the tactical-layer
    * state rather than the last agent execution state.
    */
-  sandboxStatus?: SandboxStatus | null;
+  tactical-layerStatus?: SandboxStatus | null;
   /**
    * Wrap the dot in a tooltip showing the human-readable status label.
    * Disable this when the dot is already nested inside a larger tooltip
@@ -26,10 +26,10 @@ interface ConversationStatusDotProps {
   /**
    * The row's effective archived state (explicit archive or a missing
    * runtime). When true the dot shows the archive presentation even if the
-   * sandbox/execution state would otherwise render as working, finished, or
+   * tactical-layer/execution state would otherwise render as working, finished, or
    * errored, so the dot never disagrees with the "Archived" chip. Leave
    * undefined for the runtime-derived archived case, which is inferred from
-   * `sandboxStatus`.
+   * `tactical-layerStatus`.
    */
   isArchived?: boolean;
 }
@@ -139,7 +139,7 @@ function renderIndicator(visual: Visual) {
 
 export function ConversationStatusDot({
   executionStatus,
-  sandboxStatus,
+  tactical-layerStatus,
   showTooltip = true,
   isStarting = false,
   isArchived,
@@ -147,13 +147,13 @@ export function ConversationStatusDot({
   const { t } = useTranslation("openhands");
 
   // An archived row (explicit archive or missing runtime) downloads to a gray
-  // archive icon so it matches the "Archived" chip. A missing sandbox is
-  // inferred here for callers that only pass `sandboxStatus`; an unarchived
+  // archive icon so it matches the "Archived" chip. A missing tactical-layer is
+  // inferred here for callers that only pass `tactical-layerStatus`; an unarchived
   // `ERROR` row keeps its red "Error" dot.
-  const archived = isArchived ?? isMissingSandboxStatus(sandboxStatus);
+  const archived = isArchived ?? isMissingSandboxStatus(tactical-layerStatus);
   const executionVisual = visualFor(executionStatus);
   const effectiveVisual: Visual =
-    sandboxStatus === "ERROR" && !archived
+    tactical-layerStatus === "ERROR" && !archived
       ? "error"
       : archived
         ? "paused"

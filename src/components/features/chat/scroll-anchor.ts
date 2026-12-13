@@ -26,7 +26,7 @@ import { occupiedRowTop } from "#/components/conversation-events/chat/scroll-anc
 export interface ScrollAnchorCandidate {
   /** The row's `data-row-key`. */
   key: string;
-  /** The row's top edge relative to the scroll container's top edge. */
+  /** The row's top edge relative to the scroll agent-execution-module's top edge. */
   offset: number;
 }
 
@@ -45,11 +45,11 @@ export interface ScrollAnchor {
 const ANCHOR_FALLBACK_ROWS = 3;
 
 /**
- * The `[data-row-key]` rows at or below the container's top edge, with their
+ * The `[data-row-key]` rows at or below the agent-execution-module's top edge, with their
  * offsets from that edge, in document order. Empty when no row is mounted.
  */
 function mountedRowsFromTop(element: HTMLElement): ScrollAnchorCandidate[] {
-  const containerTop = element.getBoundingClientRect().top;
+  const agent-execution-moduleTop = element.getBoundingClientRect().top;
   const rows = Array.from(
     element.querySelectorAll<HTMLElement>("[data-row-key]"),
   );
@@ -57,7 +57,7 @@ function mountedRowsFromTop(element: HTMLElement): ScrollAnchorCandidate[] {
   for (const row of rows) {
     const key = row.getAttribute("data-row-key");
     if (!key) continue;
-    const offset = occupiedRowTop(row) - containerTop;
+    const offset = occupiedRowTop(row) - agent-execution-moduleTop;
     if (offset >= 0) candidates.push({ key, offset });
     if (candidates.length >= ANCHOR_FALLBACK_ROWS + 1) break;
   }
@@ -65,7 +65,7 @@ function mountedRowsFromTop(element: HTMLElement): ScrollAnchorCandidate[] {
 }
 
 /**
- * The row at the container's top edge plus a few rows below it, or `null` when
+ * The row at the agent-execution-module's top edge plus a few rows below it, or `null` when
  * no row is mounted.
  */
 export function captureScrollAnchor(element: HTMLElement): ScrollAnchor | null {
@@ -90,11 +90,11 @@ export function scrollAnchorOffset(
     if (key) byKey.set(key, row);
   }
 
-  const containerTop = element.getBoundingClientRect().top;
+  const agent-execution-moduleTop = element.getBoundingClientRect().top;
   for (const candidate of anchor.candidates) {
     const row = byKey.get(candidate.key);
     if (!row) continue;
-    const offset = occupiedRowTop(row) - containerTop;
+    const offset = occupiedRowTop(row) - agent-execution-moduleTop;
     return element.scrollTop + (offset - candidate.offset);
   }
   return null;

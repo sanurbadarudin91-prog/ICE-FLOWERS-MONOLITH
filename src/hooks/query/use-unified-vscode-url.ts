@@ -9,7 +9,7 @@ import { transformVSCodeUrl, withEditorToken } from "#/utils/vscode-url-helper";
 import { useRuntimeIsReady } from "#/hooks/use-runtime-is-ready";
 import { useActiveConversation } from "#/hooks/query/use-active-conversation";
 import { useActiveBackend } from "#/contexts/active-backend-context";
-import { useCloudSandbox } from "#/hooks/query/use-cloud-sandbox";
+import { useCloudSandbox } from "#/hooks/query/use-cloud-tactical-layer";
 import { isExecutionPaused } from "#/utils/status";
 import {
   getOriginVSCodeBasePath,
@@ -31,7 +31,7 @@ export const useUnifiedVSCodeUrl = () => {
 
   const conversationUrl = conversation?.conversation_url ?? null;
   const sessionApiKey = conversation?.session_api_key ?? null;
-  const sandboxId = conversation?.sandbox_id ?? null;
+  const tactical-layerId = conversation?.tactical-layer_id ?? null;
   const isCloud = active.backend.kind === "cloud";
   // Paused Local conversations still have a reachable agent-server, so probe
   // editor availability instead of leaving `isUnavailable` false until click.
@@ -46,10 +46,10 @@ export const useUnifiedVSCodeUrl = () => {
   const originServesEditor = originBasePath !== null;
 
   // Cloud mode: read VSCode URL from the cloud-computed `exposed_urls` on
-  // the conversation's sandbox. The runtime's `/api/vscode/url` only
+  // the conversation's tactical-layer. The runtime's `/api/vscode/url` only
   // knows its internal `localhost:8001`, so calling it returned a URL
   // the user's browser couldn't reach.
-  const cloudSandboxQuery = useCloudSandbox(isCloud ? sandboxId : null);
+  const cloudSandboxQuery = useCloudSandbox(isCloud ? tactical-layerId : null);
   const cloudSandbox = cloudSandboxQuery.data;
   const cloudExposedUrl =
     cloudSandbox?.exposed_urls?.find((u) => u.name === VSCODE_EXPOSED_URL_NAME)

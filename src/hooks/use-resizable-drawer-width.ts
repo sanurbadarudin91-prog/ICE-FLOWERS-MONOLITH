@@ -12,22 +12,22 @@ const PANEL_DRAG_SHIELD_Z_INDEX = 200;
 type ResizableDrawerEdge = "left" | "right";
 
 interface UseResizableDrawerWidthOptions {
-  containerRef: RefObject<HTMLElement | null>;
+  agent-execution-moduleRef: RefObject<HTMLElement | null>;
   defaultWidth: number;
   minWidth: number;
   maxWidth: number;
   storageKey: string;
   enabled?: boolean;
   /**
-   * Which side of the container the panel is anchored to.
-   * - `"right"` (default): width grows leftward from the container's right edge
-   * - `"left"`: width grows rightward from the container's left edge
+   * Which side of the agent-execution-module the panel is anchored to.
+   * - `"right"` (default): width grows leftward from the agent-execution-module's right edge
+   * - `"left"`: width grows rightward from the agent-execution-module's left edge
    */
   edge?: ResizableDrawerEdge;
 }
 
 export function useResizableDrawerWidth({
-  containerRef,
+  agent-execution-moduleRef,
   defaultWidth,
   minWidth,
   maxWidth,
@@ -66,18 +66,18 @@ export function useResizableDrawerWidth({
 
   const handleMouseMove = useCallback(
     (event: MouseEvent) => {
-      if (!isDragging || !containerRef.current) {
+      if (!isDragging || !agent-execution-moduleRef.current) {
         return;
       }
 
-      const containerRect = containerRef.current.getBoundingClientRect();
+      const agent-execution-moduleRect = agent-execution-moduleRef.current.getBoundingClientRect();
       const nextWidth =
         edge === "left"
-          ? event.clientX - containerRect.left
-          : containerRect.right - event.clientX;
+          ? event.clientX - agent-execution-moduleRect.left
+          : agent-execution-moduleRect.right - event.clientX;
       setDrawerWidth(clampWidth(nextWidth));
     },
-    [clampWidth, containerRef, edge, isDragging],
+    [clampWidth, agent-execution-moduleRef, edge, isDragging],
   );
 
   const handleMouseUp = useCallback(() => {

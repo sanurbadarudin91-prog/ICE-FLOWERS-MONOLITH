@@ -348,7 +348,7 @@ export default function AutomationDetail() {
   const templateOverview = automation.description
     ? null
     : getAutomationTemplateOverview(automation);
-  // `keep_alive` only matters on cloud, where each run gets its own sandbox.
+  // `keep_alive` only matters on cloud, where each run gets its own tactical-layer.
   // An automation service that does not return it would reject it in a PATCH.
   // Changing it is an edit, so it follows canEdit.
   const canToggleKeepAlive =

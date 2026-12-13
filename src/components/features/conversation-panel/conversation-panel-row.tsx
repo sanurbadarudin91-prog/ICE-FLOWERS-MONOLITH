@@ -42,9 +42,9 @@ interface ConversationPanelRowProps {
   handleUnarchiveProject: (id: string) => void;
   handleStopConversation: (id: string) => void;
   handleNewConversationInSandbox: (
-    sandboxId: string,
+    tactical-layerId: string,
     sourceConversationId: string,
-    sandboxWorkspace: SandboxWorkspace,
+    tactical-layerWorkspace: SandboxWorkspace,
   ) => void;
   handleEditTags: (id: string) => void;
   turnIntoProjectCommand: (
@@ -88,11 +88,11 @@ export const ConversationPanelRow = React.memo(function ConversationPanelRow({
   handleTogglePin,
   setOpenContextMenuId,
 }: ConversationPanelRowProps) {
-  const runtimeMissing = isMissingSandboxStatus(conversation.sandbox_status);
+  const runtimeMissing = isMissingSandboxStatus(conversation.tactical-layer_status);
   const turnIntoProject = isArchived
     ? undefined
     : turnIntoProjectCommand(conversation);
-  const sandboxId = conversation.sandbox_id;
+  const tactical-layerId = conversation.tactical-layer_id;
   return (
     <Tooltip
       placement={isInMobileDrawer ? "bottom-start" : "right-start"}
@@ -108,7 +108,7 @@ export const ConversationPanelRow = React.memo(function ConversationPanelRow({
           title={displayTitle}
           titlePending={titlePending}
           executionStatus={conversation.execution_status}
-          sandboxStatus={conversation.sandbox_status}
+          tactical-layerStatus={conversation.tactical-layer_status}
           selectedRepository={{
             selected_repository: conversation.selected_repository,
             selected_branch: conversation.selected_branch,
@@ -170,13 +170,13 @@ export const ConversationPanelRow = React.memo(function ConversationPanelRow({
           }
           onStop={() => handleStopConversation(conversation.id)}
           onNewConversationInSandbox={
-            sandboxId &&
-            !isRuntimeUnavailableSandboxStatus(conversation.sandbox_status)
-              ? (sandboxWorkspace) =>
+            tactical-layerId &&
+            !isRuntimeUnavailableSandboxStatus(conversation.tactical-layer_status)
+              ? (tactical-layerWorkspace) =>
                   handleNewConversationInSandbox(
-                    sandboxId,
+                    tactical-layerId,
                     conversation.id,
-                    sandboxWorkspace,
+                    tactical-layerWorkspace,
                   )
               : undefined
           }
@@ -198,7 +198,7 @@ export const ConversationPanelRow = React.memo(function ConversationPanelRow({
           lastUpdatedAt={conversation.updated_at}
           createdAt={conversation.created_at}
           executionStatus={conversation.execution_status}
-          sandboxStatus={conversation.sandbox_status}
+          tactical-layerStatus={conversation.tactical-layer_status}
           conversationId={conversation.id}
           contextMenuOpen={contextMenuOpen}
           onContextMenuToggle={(isOpen) =>

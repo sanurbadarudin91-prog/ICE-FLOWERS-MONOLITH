@@ -141,7 +141,7 @@ export interface AutomationHealthResponse {
 
 /**
  * Request body of POST /api/automation/v1/plugin-spec
- * (CreatePluginSpecAutomationRequest in OpenHands/automation). `trigger` and
+ * (CreatePluginSpecAutomationRequest in ICE-FLOWERS/automation). `trigger` and
  * `timeout` are optional: the service falls back to the manifest's
  * `suggested_trigger` when no trigger is given. `template` dedupes repeated
  * installs: the service returns an existing automation (HTTP 200) when one
@@ -158,7 +158,7 @@ export interface CreatePluginSpecAutomationRequest {
   trigger?: unknown;
   timeout?: number;
   enabled?: boolean;
-  /** Factory to create the automation in (OpenHands/automation#751). */
+  /** Factory to create the automation in (ICE-FLOWERS/automation#751). */
   factory_id?: string;
   template?: {
     id: string;
@@ -169,7 +169,7 @@ export interface CreatePluginSpecAutomationRequest {
 
 /**
  * Response of GET /api/automation/v1/plugin-spec/preflight
- * (PluginSpecPreflightResponse in OpenHands/automation#630): the parsed
+ * (PluginSpecPreflightResponse in ICE-FLOWERS/automation#630): the parsed
  * manifest plus the trigger an install would default to, with no side
  * effects. Absent on older backends — callers must degrade gracefully.
  */
@@ -759,7 +759,7 @@ class AutomationService {
 
   static async createAutomation(
     spec: AutomationSpec,
-    /** Create the automation in this factory (OpenHands/automation#751). */
+    /** Create the automation in this factory (ICE-FLOWERS/automation#751). */
     factoryId?: string,
   ): Promise<Automation> {
     const active = getActiveBackend();
@@ -988,7 +988,7 @@ class AutomationService {
    * block. The automation service fetches the plugin, validates `config`
    * against the manifest's `config_schema`, resolves the declared
    * agent/LLM profile, and falls back to the manifest's suggested trigger.
-   * Backend: POST /api/automation/v1/plugin-spec (OpenHands/automation#580)
+   * Backend: POST /api/automation/v1/plugin-spec (ICE-FLOWERS/automation#580)
    *
    * When a `template` id is supplied and an automation with that template is
    * already installed, the service returns the existing automation (HTTP 200)
@@ -1026,7 +1026,7 @@ class AutomationService {
   /**
    * Read-only preflight for a plugin spec: the parsed manifest (config
    * schema, runtime profile requirements, suggested trigger) with no side
-   * effects. Absent on backends predating OpenHands/automation#630 — callers
+   * effects. Absent on backends predating ICE-FLOWERS/automation#630 — callers
    * must treat any failure as "preflight unavailable" and degrade gracefully.
    * Backend: GET /api/automation/v1/plugin-spec/preflight
    */
@@ -1209,7 +1209,7 @@ class AutomationService {
   /**
    * Ask what this deployment supports, before a setup form renders.
    *
-   * The setup endpoints answer a contract authored in `OpenHands/extensions`,
+   * The setup endpoints answer a contract authored in `ICE-FLOWERS/extensions`,
    * so their bodies are camelCase where the rest of this service is snake_case.
    */
   static async getCapabilities(): Promise<DeploymentCapabilities> {
@@ -1319,7 +1319,7 @@ class AutomationService {
 
   /**
    * Whether the active deployment advertises server-backed automation drafts
-   * (the `automationDrafts` feature from `OpenHands/automation` PR #417). The
+   * (the `automationDrafts` feature from `ICE-FLOWERS/automation` PR #417). The
    * persisted-draft form flow gates on this so older deployments keep working
    * with the client-only draft store.
    */
@@ -1474,7 +1474,7 @@ class AutomationService {
     return data;
   }
 
-  // --- Server-backed automation drafts (PR OpenHands/automation#417) ---
+  // --- Server-backed automation drafts (PR ICE-FLOWERS/automation#417) ---
   //
   // Draft rows are the source of truth while the user is in the setup form. A
   // draft is materialized into a disabled automation only when it validates and

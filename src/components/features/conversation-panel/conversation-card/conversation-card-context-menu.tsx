@@ -44,7 +44,7 @@ interface ConversationCardContextMenuProps {
   onStop?: (event: React.MouseEvent<HTMLButtonElement>) => void;
   onNewConversationInSandbox?: (
     event: React.MouseEvent<HTMLButtonElement>,
-    sandboxWorkspace: SandboxWorkspace,
+    tactical-layerWorkspace: SandboxWorkspace,
   ) => void;
   onEdit?: (event: React.MouseEvent<HTMLButtonElement>) => void;
   onEditTags?: (event: React.MouseEvent<HTMLButtonElement>) => void;

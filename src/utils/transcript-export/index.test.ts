@@ -123,7 +123,7 @@ const terminalObservation = (
       exit_code: 0,
       pid: 123,
       username: "openhands",
-      hostname: "sandbox",
+      hostname: "tactical-layer",
       working_dir: "/workspace/project",
       py_interpreter_path: null,
       prefix: "",

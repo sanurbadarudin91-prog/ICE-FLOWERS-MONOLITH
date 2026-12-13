@@ -30,7 +30,7 @@ export type SetupFieldType =
 
 /**
  * The provider whose repositories a `repo-picker` lists. The hosted services
- * and the two integrations an OpenHands Enterprise instance connects to a
+ * and the two integrations an ICE-FLOWERS Enterprise instance connects to a
  * self-managed Bitbucket Data Center or to Azure DevOps.
  */
 export type SetupGitProvider =

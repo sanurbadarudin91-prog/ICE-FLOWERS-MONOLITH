@@ -27,7 +27,7 @@ export interface WorkspaceSession {
  *
  * Local-only. The cookie flow is useless on cloud: the POST would be a
  * server-side hop through `callCloudProxy` (so the `Set-Cookie` never
- * reaches the browser jar), and the runtime sandbox is cross-origin with
+ * reaches the browser jar), and the runtime tactical-layer is cross-origin with
  * the GUI (so `fetch(staticUrl, { credentials: "include" })` couldn't
  * attach the cookie anyway). On cloud, `useWorkspaceFileContent` fetches
  * bytes through `callCloudProxy` directly and renders binary kinds as

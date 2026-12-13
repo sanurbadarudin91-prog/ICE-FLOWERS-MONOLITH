@@ -52,7 +52,7 @@ export function ManagedAgentsSessionRow({
   const isConnecting = connectStage !== null;
   const canConnect = isConnectableSession(session);
   // Anything not already over can be stopped, including a failed or stuck
-  // provisioning session whose sandbox still needs tearing down.
+  // provisioning session whose tactical-layer still needs tearing down.
   const canStop = phase !== "ended";
   const stopButton = canStop ? (
     <button

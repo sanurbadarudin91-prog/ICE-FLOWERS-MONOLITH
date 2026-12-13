@@ -30,7 +30,7 @@ export interface EventSourceGuide {
 }
 
 // The references are the Data Center templates' triggers
-// (OpenHands/extensions `automations/catalog/*-data-center-*`), with their
+// (ICE-FLOWERS/extensions `automations/catalog/*-data-center-*`), with their
 // form values replaced by the examples the templates' forms show. Bitbucket
 // Data Center's is the code review template's trigger from extensions 0.39.0:
 // it names the repository by project key and slug, which a chat request can

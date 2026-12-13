@@ -55,7 +55,7 @@ const TURN_INTO_PROJECT_MUTATION_KEY = ["turn-into-project"];
 /**
  * The host folder the conversation works in, for the coordinator to share:
  * the folder the user picked, else the folder the runtime made for it. A
- * container's or an isolated server's path is not a host folder, so those
+ * agent-execution-module's or an isolated server's path is not a host folder, so those
  * start in a new folder like any new conversation.
  */
 export async function sourceFolder(
@@ -66,7 +66,7 @@ export async function sourceFolder(
   if (!runtimeDir) return undefined;
   const inContainer =
     getStoredConversationMetadata(conversation.id)?.workspace_mode ===
-    "docker_container";
+    "agent-execution-module_agent-execution-module";
   if (inContainer) return undefined;
   if (usesIsolatedWorkspace(await getConversationServerInfo())) {
     return undefined;
@@ -102,8 +102,8 @@ export function turnIntoProjectMessage(
     `${conversationMention(conversation.title, conversation.id)}.] Read ` +
     `that conversation with read_conversation. If you need more of its ` +
     `history than that returns, look the conversation up on this server by ` +
-    `its id, ${hex}, for example with the OpenHands SDK skill, or with ` +
-    `the OpenHands API if you are running in a cloud sandbox. A ` +
+    `its id, ${hex}, for example with the ICE-FLOWERS SDK skill, or with ` +
+    `the ICE-FLOWERS API if you are running in a cloud tactical-layer. A ` +
     `suggestion for your first step: save what is useful there to project ` +
     `memory, such as the user's goal, preferences and decisions, so later ` +
     `conversations in the project start with it.`
@@ -198,11 +198,11 @@ export type TurnIntoProjectAction = "turn" | "open";
 
 /** A conversation a menu offers the command for. */
 export type TurnIntoProjectTarget = TurnIntoProjectSource &
-  Partial<Pick<AppConversation, "sandbox_status">>;
+  Partial<Pick<AppConversation, "tactical-layer_status">>;
 
 const isArchived = (conversation: TurnIntoProjectTarget) =>
   isEffectivelyArchivedConversation(
-    conversation.sandbox_status,
+    conversation.tactical-layer_status,
     hasConversationTagFlag(conversation.tags, ARCHIVED_CONVERSATION_TAG_KEY),
   );
 

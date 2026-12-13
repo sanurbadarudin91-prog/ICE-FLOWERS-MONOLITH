@@ -35,8 +35,8 @@ export const INVALID_BACKEND_API_KEY_ERROR = "Invalid API key";
 export interface AgentServerInfo extends BaseServerInfo {
   sdk_version?: string;
   runtime_services?: unknown;
-  execution_runtime?: "local" | "docker";
-  available_conversation_runtimes?: ("local" | "docker")[];
+  execution_runtime?: "local" | "agent-execution-module";
+  available_conversation_runtimes?: ("local" | "agent-execution-module")[];
 }
 
 let cachedAgentServerInfo: AgentServerInfo | null = null;

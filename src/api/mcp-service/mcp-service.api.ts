@@ -159,7 +159,7 @@ function getMcpProbeOptions(): { host: string; apiKey?: string } {
  * The agent-server base URL as this browser reaches it. The agent-server
  * sends the OAuth provider's redirect to its own route under it; without it,
  * the redirect goes to a loopback port on the agent-server host, which a
- * browser outside that container or machine cannot reach.
+ * browser outside that agent-execution-module or machine cannot reach.
  */
 function getMcpOAuthCallbackBaseUrl(host: string): string | undefined {
   try {
@@ -237,7 +237,7 @@ class McpService {
     server: MCPServerConfig,
   ): Promise<ExtendedMCPTestResponse> {
     if (getActiveBackend().backend.kind === "cloud") {
-      // A stdio server spawns inside the cloud sandbox, which isn't reachable
+      // A stdio server spawns inside the cloud tactical-layer, which isn't reachable
       // from the browser before the user starts a conversation, so it cannot
       // be probed from the settings page. Short-circuit with a synthetic
       // success so saving/installing proceeds; any real failure surfaces

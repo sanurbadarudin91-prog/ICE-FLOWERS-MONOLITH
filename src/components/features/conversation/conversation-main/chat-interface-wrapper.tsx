@@ -40,17 +40,17 @@ export function ChatInterfaceWrapper({
   const isOverviewPanelShown = useConversationStore(
     (state) => state.isOverviewPanelShown,
   );
-  const containerRef = useRef<HTMLDivElement>(null);
+  const agent-execution-moduleRef = useRef<HTMLDivElement>(null);
   const wantsOverviewPanel = !isMobile && isOverviewPanelShown;
   const hasOverviewColumnSpace = useConversationOverviewColumnSpace(
-    containerRef,
+    agent-execution-moduleRef,
     wantsOverviewPanel,
   );
   const showOverviewPanel = wantsOverviewPanel && hasOverviewColumnSpace;
 
   return (
     <div
-      ref={containerRef}
+      ref={agent-execution-moduleRef}
       className="flex h-full min-h-0 w-full overflow-hidden"
     >
       <div className="flex min-h-0 min-w-0 flex-1 justify-center overflow-hidden">

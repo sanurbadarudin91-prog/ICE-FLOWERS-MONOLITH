@@ -10,9 +10,9 @@ import {
 } from "#/hooks/query/use-conversation-history";
 import { isTaskConversationId } from "#/utils/conversation-local-storage";
 import { seedModelSwitchesFromHistory } from "#/hooks/chat/record-model-switch-message";
-import type { OpenHandsEvent } from "#/types/agent-server/core";
+import type { ICE-FLOWERSEvent } from "#/types/agent-server/core";
 
-const getEventTimestamp = (event: OpenHandsEvent): string | undefined =>
+const getEventTimestamp = (event: ICE-FLOWERSEvent): string | undefined =>
   "timestamp" in event ? event.timestamp : undefined;
 
 interface UseLoadOlderEventsResult {
@@ -39,7 +39,7 @@ interface UseLoadOlderEventsResult {
  * Prefer the server cursor so equal-timestamp boundary rows are included.
  * Cursorless backends retain the legacy timestamp fallback. The Cloud
  * EventService path also retains its empty-page fallback when pagination
- * params are unsupported (OpenHands/OpenHands#14399).
+ * params are unsupported (ICE-FLOWERS/ICE-FLOWERS#14399).
  */
 export const useLoadOlderEvents = (
   conversationId?: string | null,

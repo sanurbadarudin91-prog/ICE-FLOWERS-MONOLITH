@@ -18,9 +18,9 @@ export const CONVERSATION_OVERVIEW_COLUMN_WIDTH_PX =
   CONVERSATION_OVERVIEW_PANEL_WIDTH_PX +
   CONVERSATION_OVERVIEW_COLUMN_HORIZONTAL_PADDING_PX;
 
-export function hasEnoughOverviewLayoutSpace(containerWidth: number): boolean {
+export function hasEnoughOverviewLayoutSpace(agent-execution-moduleWidth: number): boolean {
   return (
-    containerWidth >=
+    agent-execution-moduleWidth >=
     CONVERSATION_OVERVIEW_COLUMN_WIDTH_PX +
       CONVERSATION_OVERVIEW_COLUMN_MIN_GAP_PX +
       CONVERSATION_OVERVIEW_MIN_THREAD_WIDTH_PX

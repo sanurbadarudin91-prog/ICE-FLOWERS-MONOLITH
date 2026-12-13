@@ -9,7 +9,7 @@ import type {
   MessageEvent,
   Observation,
   ObservationEvent,
-  OpenHandsEvent,
+  ICE-FLOWERSEvent,
 } from "#/types/agent-server/core";
 import { SecurityRisk } from "#/types/agent-server/core";
 import type { SkillReadyEvent } from "./create-skill-ready-event";
@@ -157,7 +157,7 @@ const getTranslationProps = (title: React.ReactNode): TranslationTitleProps => {
 };
 
 const expectTranslatedTitle = (
-  event: OpenHandsEvent | SkillReadyEvent,
+  event: ICE-FLOWERSEvent | SkillReadyEvent,
   key: string,
   values: Record<string, unknown> = {},
   correspondingAction?: ActionEvent,
@@ -913,7 +913,7 @@ describe("unknown and incomplete events", () => {
       timestamp: TIMESTAMP,
       source: "agent",
       action: { kind: "SwitchLLMAction" },
-    } as unknown as OpenHandsEvent;
+    } as unknown as ICE-FLOWERSEvent;
 
     expect(getEventContent(event)).toEqual({
       title: "SWITCHLLM",
@@ -937,7 +937,7 @@ describe("unknown and incomplete events", () => {
       timestamp: TIMESTAMP,
       source: "user",
       action: { kind: "SwitchLLMAction" },
-    } as unknown as OpenHandsEvent;
+    } as unknown as ICE-FLOWERSEvent;
 
     expect(getEventContent(event)).toEqual({
       title: "translated:EVENT$UNKNOWN_EVENT",
@@ -958,7 +958,7 @@ describe("unknown and incomplete events", () => {
       timestamp: TIMESTAMP,
       source: "agent",
       ...fields,
-    } as unknown as OpenHandsEvent;
+    } as unknown as ICE-FLOWERSEvent;
 
     expect(getEventContent(event)).toEqual({
       title: "translated:EVENT$UNKNOWN_EVENT",

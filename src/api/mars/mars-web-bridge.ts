@@ -153,7 +153,7 @@ export function createMarsWebBridge(
     listAgentConfigs: call("listAgentConfigs"),
     listConfigSessions: call("listConfigSessions"),
     listSandboxSizes: call("listSandboxSizes"),
-    createOpenHandsAgent: call("createOpenHandsAgent"),
+    createICE-FLOWERSAgent: call("createICE-FLOWERSAgent"),
     createSession: call("createSession"),
     pauseSession: call("pauseSession"),
     resumeSession: call("resumeSession"),

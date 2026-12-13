@@ -158,7 +158,7 @@ export const getFileExtension = (fileName: string): string => {
  * (`/api/v1/git/installations/search` → `/api/v1/git/repositories/search?installation_id=…`)
  * for the given provider/backend combo.
  *
- * Mirrors OpenHands' cloud frontend (parameterized by `app_mode`):
+ * Mirrors ICE-FLOWERS' cloud frontend (parameterized by `app_mode`):
  *   - bitbucket / bitbucket_data_center → always installation-based
  *   - github / azure_devops → installation-based ONLY when the active backend
  *     is cloud (Azure DevOps organizations are its installations)
@@ -191,7 +191,7 @@ export const getGitProviderBaseUrl = (
 ): string => {
   // If custom host provided, use it (with https:// prefix if needed). Azure
   // DevOps is the exception: its connection `host` holds the organization, not
-  // an instance, and OpenHands serves dev.azure.com only.
+  // an instance, and ICE-FLOWERS serves dev.azure.com only.
   if (host && host.trim() !== "" && gitProvider !== "azure_devops") {
     return host.startsWith("http") ? host : `https://${host}`;
   }

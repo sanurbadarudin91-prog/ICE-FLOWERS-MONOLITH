@@ -137,10 +137,10 @@ export async function batchGetCloudConversations(
 /**
  * Create a v1 app-conversation on the cloud backend.
  *
- * Mirrors OpenHands' cloud flow: POST /api/v1/app-conversations with the
+ * Mirrors ICE-FLOWERS' cloud flow: POST /api/v1/app-conversations with the
  * `AppConversationStartRequest` payload, returning a
  * `AppConversationStartTask`. The task is initially WORKING; the caller
- * polls `getCloudAppConversationStartTask` (3s cadence per OpenHands)
+ * polls `getCloudAppConversationStartTask` (3s cadence per ICE-FLOWERS)
  * until status is READY (then `app_conversation_id`, `agent_server_url`,
  * and `session_api_key` are populated) or ERROR.
  *
@@ -207,7 +207,7 @@ export async function deleteCloudConversation(
 
 /**
  * Toggle the public-sharing flag on a cloud v1 app-conversation. Mirrors
- * OpenHands' `AgentServerConversationService.updateConversationPublicFlag`:
+ * ICE-FLOWERS' `AgentServerConversationService.updateConversationPublicFlag`:
  * `PATCH /api/v1/app-conversations/{id}` with `{ public }`, returning
  * the updated conversation.
  */
@@ -292,41 +292,41 @@ export async function updateCloudConversationRepository(
 }
 
 /**
- * Pause the cloud sandbox backing a v1 app-conversation. Mirrors
- * OpenHands' `SandboxService.pauseSandbox`:
- * `POST /api/v1/sandboxes/{sandboxId}/pause` on the cloud backend, which stops
+ * Pause the cloud tactical-layer backing a v1 app-conversation. Mirrors
+ * ICE-FLOWERS' `SandboxService.pauseSandbox`:
+ * `POST /api/v1/tactical-layeres/{tactical-layerId}/pause` on the cloud backend, which stops
  * the runtime owning the conversation.
  */
-export async function pauseCloudSandbox(sandboxId: string): Promise<void> {
+export async function pauseCloudSandbox(tactical-layerId: string): Promise<void> {
   const backend = getActiveCloudBackend();
   await callCloudProxy<unknown>({
     backend,
     method: "POST",
-    path: `/api/v1/sandboxes/${sandboxId}/pause`,
+    path: `/api/v1/tactical-layeres/${tactical-layerId}/pause`,
   });
 }
 
 /**
- * Resume a paused cloud sandbox. Mirrors OpenHands' `SandboxService.resumeSandbox`
- * by calling `POST /api/v1/sandboxes/{sandboxId}/resume` on the SaaS.
+ * Resume a paused cloud tactical-layer. Mirrors ICE-FLOWERS' `SandboxService.resumeSandbox`
+ * by calling `POST /api/v1/tactical-layeres/{tactical-layerId}/resume` on the SaaS.
  *
- * This is the correct endpoint for waking a PAUSED sandbox. It is a
+ * This is the correct endpoint for waking a PAUSED tactical-layer. It is a
  * lightweight unpause — NOT the same as creating a new start task via
  * `POST /api/v1/app-conversations`, which provisions a fresh conversation
- * and is subject to the 120-second sandbox-start timeout.
+ * and is subject to the 120-second tactical-layer-start timeout.
  */
-export async function resumeCloudSandbox(sandboxId: string): Promise<void> {
+export async function resumeCloudSandbox(tactical-layerId: string): Promise<void> {
   const backend = getActiveCloudBackend();
   await callCloudProxy<unknown>({
     backend,
     method: "POST",
-    path: `/api/v1/sandboxes/${sandboxId}/resume`,
+    path: `/api/v1/tactical-layeres/${tactical-layerId}/resume`,
   });
 }
 
 /**
- * Read a file from a cloud conversation's sandbox workspace. Mirrors
- * OpenHands' `AgentServerConversationService.readConversationFile` — hits
+ * Read a file from a cloud conversation's tactical-layer workspace. Mirrors
+ * ICE-FLOWERS' `AgentServerConversationService.readConversationFile` — hits
  * `GET /api/v1/app-conversations/{id}/file?file_path=...` on the cloud backend
  * and returns the file content as a string.
  */
@@ -346,7 +346,7 @@ export async function readCloudConversationFile(
 }
 
 /**
- * List every file in a cloud conversation's sandbox workspace. Hits
+ * List every file in a cloud conversation's tactical-layer workspace. Hits
  * `GET /api/v1/app-conversations/{id}/files?path=...` on the cloud backend,
  * which resolves the conversation's runtime and runs a bounded `find`
  * server-side (see enterprise `list_conversation_files`). Unlike the
@@ -369,7 +369,7 @@ export async function listCloudConversationFiles(
 }
 
 /**
- * Fetch a single v1 app-conversation start task. Mirrors OpenHands'
+ * Fetch a single v1 app-conversation start task. Mirrors ICE-FLOWERS'
  * `AgentServerConversationService.getStartTask` — uses the batch search endpoint
  * with a single id and unwraps the first result.
  */

@@ -38,26 +38,26 @@ afterEach(() => {
 
 describe("mountCanvasExtensionAppView", () => {
   it("mounts a server-provided HTTPS view in an isolated frame", async () => {
-    const container = document.createElement("div");
-    document.body.append(container);
+    const agent-execution-module = document.createElement("div");
+    document.body.append(agent-execution-module);
 
     mountCanvasExtensionAppView({
-      container,
+      agent-execution-module,
       labels,
       createSession: vi.fn().mockResolvedValue(session),
     });
 
-    expect(container).toHaveTextContent(labels.loading);
-    const frame = await vi.waitUntil(() => container.querySelector("iframe"));
+    expect(agent-execution-module).toHaveTextContent(labels.loading);
+    const frame = await vi.waitUntil(() => agent-execution-module.querySelector("iframe"));
     expect(frame).toHaveAttribute("src", session.url);
-    expect(frame).toHaveAttribute("sandbox", session.iframeSandbox);
+    expect(frame).toHaveAttribute("tactical-layer", session.iframeSandbox);
     expect(frame).toHaveAttribute(
-      "sandbox",
+      "tactical-layer",
       expect.stringContaining("allow-same-origin"),
     );
 
     fireEvent.load(frame);
-    expect(container).not.toHaveTextContent(labels.loading);
+    expect(agent-execution-module).not.toHaveTextContent(labels.loading);
   });
 
   it.each([
@@ -69,30 +69,30 @@ describe("mountCanvasExtensionAppView", () => {
   ])(
     "rejects an unsafe bootstrap URL and revokes its session: %s",
     async (url) => {
-      const container = document.createElement("div");
+      const agent-execution-module = document.createElement("div");
       const revokeSession = vi.fn().mockResolvedValue(undefined);
 
       mountCanvasExtensionAppView({
-        container,
+        agent-execution-module,
         labels,
         createSession: vi.fn().mockResolvedValue({ ...session, url }),
         revokeSession,
       });
 
       await vi.waitFor(() =>
-        expect(container).toHaveTextContent(labels.unavailable),
+        expect(agent-execution-module).toHaveTextContent(labels.unavailable),
       );
       expect(revokeSession).toHaveBeenCalledTimes(1);
-      expect(container.querySelector("iframe")).toBeNull();
-      expect(container.querySelector("a")).toBeNull();
+      expect(agent-execution-module.querySelector("iframe")).toBeNull();
+      expect(agent-execution-module.querySelector("a")).toBeNull();
     },
   );
 
-  it("rejects sandbox permissions outside the bridge isolation contract", async () => {
-    const container = document.createElement("div");
+  it("rejects tactical-layer permissions outside the bridge isolation contract", async () => {
+    const agent-execution-module = document.createElement("div");
 
     mountCanvasExtensionAppView({
-      container,
+      agent-execution-module,
       labels,
       createSession: vi.fn().mockResolvedValue({
         ...session,
@@ -101,30 +101,30 @@ describe("mountCanvasExtensionAppView", () => {
     });
 
     await vi.waitFor(() =>
-      expect(container).toHaveTextContent(labels.unavailable),
+      expect(agent-execution-module).toHaveTextContent(labels.unavailable),
     );
-    expect(container.querySelector("iframe")).toBeNull();
+    expect(agent-execution-module.querySelector("iframe")).toBeNull();
   });
 
   it("shows an error with retry and opens only the validated URL", async () => {
-    const container = document.createElement("div");
+    const agent-execution-module = document.createElement("div");
     const createSession = vi
       .fn<() => Promise<CanvasExtensionAppViewSession>>()
       .mockRejectedValueOnce(new Error("backend not ready"))
       .mockResolvedValueOnce(session);
     const open = vi.spyOn(window, "open").mockImplementation(() => null);
 
-    mountCanvasExtensionAppView({ container, labels, createSession });
+    mountCanvasExtensionAppView({ agent-execution-module, labels, createSession });
 
     await vi.waitFor(() =>
-      expect(container).toHaveTextContent(labels.unavailable),
+      expect(agent-execution-module).toHaveTextContent(labels.unavailable),
     );
-    expect(container).not.toHaveTextContent("backend not ready");
-    fireEvent.click(container.querySelector("button")!);
-    const frame = await vi.waitUntil(() => container.querySelector("iframe"));
+    expect(agent-execution-module).not.toHaveTextContent("backend not ready");
+    fireEvent.click(agent-execution-module.querySelector("button")!);
+    const frame = await vi.waitUntil(() => agent-execution-module.querySelector("iframe"));
     fireEvent.error(frame);
 
-    const link = await vi.waitUntil(() => container.querySelector("a"));
+    const link = await vi.waitUntil(() => agent-execution-module.querySelector("a"));
     fireEvent.click(link);
     expect(open).toHaveBeenCalledWith(
       session.url,
@@ -136,27 +136,27 @@ describe("mountCanvasExtensionAppView", () => {
 
   it("shows retry and new-tab fallback when an iframe never loads", async () => {
     vi.useFakeTimers();
-    const container = document.createElement("div");
+    const agent-execution-module = document.createElement("div");
 
     mountCanvasExtensionAppView({
-      container,
+      agent-execution-module,
       labels,
       createSession: vi.fn().mockResolvedValue(session),
     });
 
     await vi.advanceTimersByTimeAsync(0);
-    expect(container.querySelector("iframe")).not.toBeNull();
-    expect(container).toHaveTextContent(labels.loading);
+    expect(agent-execution-module.querySelector("iframe")).not.toBeNull();
+    expect(agent-execution-module).toHaveTextContent(labels.loading);
 
     await vi.advanceTimersToNextTimerAsync();
-    expect(container).toHaveTextContent(labels.unavailable);
-    expect(container.querySelector("button")).toHaveTextContent(labels.retry);
-    expect(container.querySelector("a")).toHaveAttribute("href", session.url);
-    expect(container.querySelector("iframe")).toBeNull();
+    expect(agent-execution-module).toHaveTextContent(labels.unavailable);
+    expect(agent-execution-module.querySelector("button")).toHaveTextContent(labels.retry);
+    expect(agent-execution-module.querySelector("a")).toHaveAttribute("href", session.url);
+    expect(agent-execution-module.querySelector("iframe")).toBeNull();
   });
 
   it("waits for an aborted session request before starting its retry", async () => {
-    const container = document.createElement("div");
+    const agent-execution-module = document.createElement("div");
     const firstSession = deferred<CanvasExtensionAppViewSession>();
     const createSession = vi
       .fn<
@@ -173,7 +173,7 @@ describe("mountCanvasExtensionAppView", () => {
       .mockResolvedValueOnce(session);
 
     const mounted = mountCanvasExtensionAppView({
-      container,
+      agent-execution-module,
       labels,
       createSession,
     });
@@ -188,12 +188,12 @@ describe("mountCanvasExtensionAppView", () => {
   });
 
   it("aborts a pending mount and revokes a late session on disposal", async () => {
-    const container = document.createElement("div");
+    const agent-execution-module = document.createElement("div");
     const pending = deferred<CanvasExtensionAppViewSession>();
     const revokeSession = vi.fn().mockResolvedValue(undefined);
     let signal: AbortSignal | undefined;
     const mounted = mountCanvasExtensionAppView({
-      container,
+      agent-execution-module,
       labels,
       createSession: ({ signal: nextSignal }) => {
         signal = nextSignal;
@@ -204,55 +204,55 @@ describe("mountCanvasExtensionAppView", () => {
 
     mounted.dispose();
     expect(signal?.aborted).toBe(true);
-    expect(container).toBeEmptyDOMElement();
+    expect(agent-execution-module).toBeEmptyDOMElement();
 
     pending.resolve(session);
     await vi.waitFor(() => expect(revokeSession).toHaveBeenCalledTimes(1));
-    expect(container).toBeEmptyDOMElement();
+    expect(agent-execution-module).toBeEmptyDOMElement();
   });
 
   it("revokes the current session before replacing or disposing its view", async () => {
-    const container = document.createElement("div");
+    const agent-execution-module = document.createElement("div");
     const revokeSession = vi.fn().mockResolvedValue(undefined);
     const mounted = mountCanvasExtensionAppView({
-      container,
+      agent-execution-module,
       labels,
       createSession: vi.fn().mockResolvedValue(session),
       revokeSession,
     });
 
     const firstFrame = await vi.waitUntil(() =>
-      container.querySelector("iframe"),
+      agent-execution-module.querySelector("iframe"),
     );
     fireEvent.error(firstFrame);
-    fireEvent.click(container.querySelector("button")!);
+    fireEvent.click(agent-execution-module.querySelector("button")!);
 
     await vi.waitFor(() => expect(revokeSession).toHaveBeenCalledTimes(1));
-    await vi.waitUntil(() => container.querySelector("iframe") !== firstFrame);
+    await vi.waitUntil(() => agent-execution-module.querySelector("iframe") !== firstFrame);
     mounted.dispose();
     await vi.waitFor(() => expect(revokeSession).toHaveBeenCalledTimes(2));
-    expect(container).toBeEmptyDOMElement();
+    expect(agent-execution-module).toBeEmptyDOMElement();
   });
 
   it("does not remount when disposed while retry is revoking", async () => {
-    const container = document.createElement("div");
+    const agent-execution-module = document.createElement("div");
     const revocation = deferred<void>();
     const createSession = vi.fn().mockResolvedValue(session);
     const mounted = mountCanvasExtensionAppView({
-      container,
+      agent-execution-module,
       labels,
       createSession,
       revokeSession: () => revocation.promise,
     });
 
-    const frame = await vi.waitUntil(() => container.querySelector("iframe"));
+    const frame = await vi.waitUntil(() => agent-execution-module.querySelector("iframe"));
     fireEvent.error(frame);
-    fireEvent.click(container.querySelector("button")!);
+    fireEvent.click(agent-execution-module.querySelector("button")!);
     mounted.dispose();
     revocation.resolve();
 
     await Promise.resolve();
     expect(createSession).toHaveBeenCalledTimes(1);
-    expect(container).toBeEmptyDOMElement();
+    expect(agent-execution-module).toBeEmptyDOMElement();
   });
 });

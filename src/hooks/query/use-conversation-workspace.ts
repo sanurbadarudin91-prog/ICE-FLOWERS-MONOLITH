@@ -28,7 +28,7 @@ export function useConversationWorkspace() {
     backend.kind === "local" && usesIsolatedWorkspace(query.data);
   return {
     isolated,
-    dockerSelectable:
+    agent-execution-moduleSelectable:
       backend.kind === "local" && supportsDockerConversations(query.data),
     serverInfoLoading: query.isLoading,
     unsupportedMessage: isolated

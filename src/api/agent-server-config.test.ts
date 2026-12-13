@@ -110,7 +110,7 @@ describe("buildConversationWorkingDirForBackend", () => {
     expect(
       buildConversationWorkingDirForBackend(
         "abc-123",
-        "https://sandbox.example.dev",
+        "https://tactical-layer.example.dev",
       ),
     ).toBe(`${DEFAULT_WORKING_DIR}/abc123`);
   });

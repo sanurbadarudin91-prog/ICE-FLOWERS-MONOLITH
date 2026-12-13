@@ -5,7 +5,7 @@ import type { AcpAuthStatus } from "#/hooks/query/use-acp-auth-status";
  *
  * - ``"signed-in"`` — the host-login probe confirmed a session (native backend).
  * - ``"checking"`` — the first probe is still in flight.
- * - ``"configured"`` — the probe can't confirm a login (e.g. a container with no
+ * - ``"configured"`` — the probe can't confirm a login (e.g. a agent-execution-module with no
  *   interactive CLI, or a cloud backend where the probe doesn't run), but a
  *   credential for the provider exists in the active backend's secret store.
  * - ``"none"`` — no confirmed login and no stored credential; show nothing.

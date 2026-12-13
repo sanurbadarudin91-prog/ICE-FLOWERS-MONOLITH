@@ -8,7 +8,7 @@ import {
   resolveLlmAuthType,
 } from "#/constants/llm-subscription";
 import type { SettingsSchema } from "#/types/settings";
-import { isOpenHandsProviderModel } from "#/utils/format-model-name";
+import { isICE-FLOWERSProviderModel } from "#/utils/format-model-name";
 import {
   normalizeFieldValue,
   type SettingsFormValues,
@@ -142,15 +142,15 @@ export function buildProfileLlmConfig({
     // connections exist; otherwise the field stays untouched below.
     if (supportsConnections) llmConfig.provider_connection_id = null;
 
-    // On cloud the OpenHands provider is backed by a server-minted LLM key,
+    // On cloud the ICE-FLOWERS provider is backed by a server-minted LLM key,
     // so the profile must not carry an inline api_key / base_url — let the
     // backend attach its own credential when the profile is saved.
-    const isCloudOpenHandsProvider =
+    const isCloudICE-FLOWERSProvider =
       isCloud &&
-      isOpenHandsProviderModel(
+      isICE-FLOWERSProviderModel(
         typeof llmConfig.model === "string" ? llmConfig.model : "",
       );
-    if (isCloudOpenHandsProvider) {
+    if (isCloudICE-FLOWERSProvider) {
       delete llmConfig.api_key;
       delete llmConfig.base_url;
     } else {

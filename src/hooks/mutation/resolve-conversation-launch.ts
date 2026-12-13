@@ -178,7 +178,7 @@ export async function resolveConversationLaunch(
 }
 
 /**
- * Cloud launches its own default instead of an OpenHands profile whose LLM
+ * Cloud launches its own default instead of an ICE-FLOWERS profile whose LLM
  * profile is gone, unless the profile restricts secrets, which only a profile
  * launch enforces.
  */

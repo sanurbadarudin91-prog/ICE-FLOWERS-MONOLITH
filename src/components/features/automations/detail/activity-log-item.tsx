@@ -65,7 +65,7 @@ export function ActivityLogItem({ run, automation }: ActivityLogItemProps) {
   const hasBashCommand = !!run.bash_command_id;
   // Only surface "Conversation not created" when the run has reached a
   // terminal status without a conversation — i.e. the conversation truly
-  // will not be created (e.g. sandbox provisioning failed). While
+  // will not be created (e.g. tactical-layer provisioning failed). While
   // PENDING/RUNNING the conversation may still be in the process of being
   // created, and the status badge already communicates the in-progress
   // state.
@@ -191,7 +191,7 @@ export function ActivityLogItem({ run, automation }: ActivityLogItemProps) {
       {hasBashCommand && (
         <RunLogsModal
           conversationId={run.conversation_id}
-          sandboxId={run.sandbox_id ?? null}
+          tactical-layerId={run.tactical-layer_id ?? null}
           bashCommandId={run.bash_command_id}
           isOpen={logsOpen}
           onClose={() => setLogsOpen(false)}

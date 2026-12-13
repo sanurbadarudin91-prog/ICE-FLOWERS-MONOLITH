@@ -193,13 +193,13 @@ const MOCK_AGENT_SETTINGS_SCHEMA: NonNullable<
           required: false,
         },
         // Rendered as a full-width row (see FIELD_FULL_WIDTH_KEYS) below the
-        // two critical-prominence toggles so the input + OpenHands Cloud help
+        // two critical-prominence toggles so the input + ICE-FLOWERS Cloud help
         // link have room to breathe.
         {
           key: "verification.critic_api_key",
           label: "Critic API Key",
           description:
-            "If OpenHands is selected as your active LLM provider, leave this empty; the critic reuses the OpenHands Provider LLM Key.",
+            "If ICE-FLOWERS is selected as your active LLM provider, leave this empty; the critic reuses the ICE-FLOWERS Provider LLM Key.",
           section: "verification",
           section_label: "Verification",
           value_type: "string",
@@ -407,7 +407,7 @@ const MOCK_CONVERSATION_SETTINGS_SCHEMA: NonNullable<
           key: "security_analyzer",
           label: "Security analyzer",
           description:
-            "Choose how OpenHands should analyze actions before asking for confirmation.",
+            "Choose how ICE-FLOWERS should analyze actions before asking for confirmation.",
 
           section: "verification",
           section_label: "Verification",
@@ -439,7 +439,7 @@ const MOCK_CONVERSATION_SETTINGS_SCHEMA: NonNullable<
           choices: [
             { label: "local", value: "local" },
             { label: "worktree", value: "worktree" },
-            { label: "docker", value: "docker" },
+            { label: "agent-execution-module", value: "agent-execution-module" },
           ],
           depends_on: [],
           prominence: "major",
@@ -493,43 +493,43 @@ const MOCK_CONVERSATION_SETTINGS_SCHEMA: NonNullable<
           required: false,
         },
         {
-          key: "container_memory",
+          key: "agent-execution-module_memory",
           label: "Container memory limit",
-          description: "Memory limit for a Docker conversation's container.",
+          description: "Memory limit for a Docker conversation's agent-execution-module.",
           section: "runtime",
           section_label: "Runtime",
           value_type: "string",
           default: null,
           choices: [],
-          depends_on: ["default_runtime=docker"],
+          depends_on: ["default_runtime=agent-execution-module"],
           prominence: "major",
           secret: false,
           required: false,
         },
         {
-          key: "container_cpus",
+          key: "agent-execution-module_cpus",
           label: "Container CPU limit",
-          description: "CPUs a Docker conversation's container may use.",
+          description: "CPUs a Docker conversation's agent-execution-module may use.",
           section: "runtime",
           section_label: "Runtime",
           value_type: "number",
           default: null,
           choices: [],
-          depends_on: ["default_runtime=docker"],
+          depends_on: ["default_runtime=agent-execution-module"],
           prominence: "major",
           secret: false,
           required: false,
         },
         {
-          key: "container_browser",
-          label: "Browser in containers",
-          description: "Run a browser in Docker conversation containers.",
+          key: "agent-execution-module_browser",
+          label: "Browser in agent-execution-modules",
+          description: "Run a browser in Docker conversation agent-execution-modules.",
           section: "runtime",
           section_label: "Runtime",
           value_type: "boolean",
           default: true,
           choices: [],
-          depends_on: ["default_runtime=docker"],
+          depends_on: ["default_runtime=agent-execution-module"],
           prominence: "major",
           secret: false,
           required: false,
@@ -711,7 +711,7 @@ const MOCK_VERIFIED_MODELS = new Set([
   "openhands/glm-5.2",
 ]);
 
-// DB-driven free / default flags for the OpenHands provider. Mirrors the
+// DB-driven free / default flags for the ICE-FLOWERS provider. Mirrors the
 // enterprise verified-models seed used to render the "Free" badge and preselect
 // the default model.
 const MOCK_FREE_MODELS = new Set(["openhands/glm-5.2"]);

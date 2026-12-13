@@ -89,8 +89,8 @@ export function useChatInputProfileState(): ChatInputProfileState {
       if (conversation?.selected_workspace) {
         variables.workingDir = conversation.selected_workspace;
         variables.workspaceMode = metadata?.workspace_mode ?? "local_repo";
-      } else if (metadata?.workspace_mode === "docker_container") {
-        variables.workspaceMode = "docker_container";
+      } else if (metadata?.workspace_mode === "agent-execution-module_agent-execution-module") {
+        variables.workspaceMode = "agent-execution-module_agent-execution-module";
       }
       if (metadata?.plugins?.length) {
         variables.plugins = metadata.plugins;

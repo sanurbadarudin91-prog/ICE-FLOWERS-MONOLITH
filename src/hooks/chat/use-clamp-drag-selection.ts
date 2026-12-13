@@ -31,11 +31,11 @@ import React from "react";
  * every frame keeps the painted selection inside the feed.
  */
 export function useClampDragSelection(
-  containerRef: React.RefObject<HTMLElement | null>,
+  agent-execution-moduleRef: React.RefObject<HTMLElement | null>,
 ) {
   React.useEffect(() => {
-    const container = containerRef.current;
-    if (!container) return undefined;
+    const agent-execution-module = agent-execution-moduleRef.current;
+    if (!agent-execution-module) return undefined;
 
     let dragging = false;
     let pointerY: number | null = null;
@@ -62,14 +62,14 @@ export function useClampDragSelection(
       }
       const { anchorNode, focusNode } = selection;
       // Only drags that started inside the feed are clamped.
-      if (!anchorNode || !container.contains(anchorNode)) return;
+      if (!anchorNode || !agent-execution-module.contains(anchorNode)) return;
 
       if (!dragAnchor) {
         dragAnchor = { node: anchorNode, offset: selection.anchorOffset };
       }
-      if (focusNode && container.contains(focusNode)) return;
+      if (focusNode && agent-execution-module.contains(focusNode)) return;
 
-      const bounds = container.getBoundingClientRect();
+      const bounds = agent-execution-module.getBoundingClientRect();
       const above = pointerY < bounds.top;
       const below = pointerY >= bounds.bottom;
       // A sideways escape keeps the pointer between the vertical bounds; leave
@@ -81,7 +81,7 @@ export function useClampDragSelection(
       // anchor — the browser keeps it inside the feed (the check above) — so the
       // clamp still holds the selection inside instead of giving up and letting
       // it reach the pane header or the composer.
-      if (!container.contains(dragAnchor.node)) {
+      if (!agent-execution-module.contains(dragAnchor.node)) {
         dragAnchor = { node: anchorNode, offset: selection.anchorOffset };
       }
 
@@ -91,9 +91,9 @@ export function useClampDragSelection(
       try {
         selection.collapse(dragAnchor.node, dragAnchor.offset);
         if (below) {
-          selection.extend(container, container.childNodes.length);
+          selection.extend(agent-execution-module, agent-execution-module.childNodes.length);
         } else {
-          selection.extend(container, 0);
+          selection.extend(agent-execution-module, 0);
         }
       } finally {
         clamping = false;
@@ -114,7 +114,7 @@ export function useClampDragSelection(
 
     const onMouseDown = (event: MouseEvent) => {
       if (event.button !== 0) return;
-      if (!container.contains(event.target as Node)) return;
+      if (!agent-execution-module.contains(event.target as Node)) return;
       dragging = true;
       pointerY = event.clientY;
       dragAnchor = null;
@@ -151,5 +151,5 @@ export function useClampDragSelection(
       document.removeEventListener("selectionchange", onSelectionChange);
       window.removeEventListener("blur", end);
     };
-  }, [containerRef]);
+  }, [agent-execution-moduleRef]);
 }

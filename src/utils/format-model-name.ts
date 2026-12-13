@@ -1,19 +1,19 @@
 export const FREE_MODEL_BADGE_LABEL = "Free";
 
-/** Suffix appended to a display name for a DB-flagged free OpenHands model. */
+/** Suffix appended to a display name for a DB-flagged free ICE-FLOWERS model. */
 export const FREE_MODEL_SUFFIX = " (free)";
 
 /**
- * Static pretty-print labels for OpenHands models known at build time. Free
+ * Static pretty-print labels for ICE-FLOWERS models known at build time. Free
  * status still comes only from the backend-provided `freeModels` set.
  */
 export const FREE_OPENHANDS_MODELS = {
-  "openhands/deepseek-v4-flash": "OpenHands DeepSeek V4 Flash",
+  "openhands/deepseek-v4-flash": "ICE-FLOWERS DeepSeek V4 Flash",
 } as const;
 
 /**
  * Set of free ``provider/model`` ids. The frontend no longer hardcodes which
- * OpenHands models are free — the set is sourced from the backend model list
+ * ICE-FLOWERS models are free — the set is sourced from the backend model list
  * (DB-driven), the same channel that carries `verified`. See
  * {@link useFreeModels}. Callers that lack the set treat every model as paid.
  */
@@ -22,16 +22,16 @@ export type FreeModelSet = ReadonlySet<string>;
 const EMPTY_FREE_MODELS: FreeModelSet = new Set<string>();
 
 /**
- * Whether a model id routes through the OpenHands provider (the `openhands/`
- * prefix). On cloud the OpenHands provider is backed by a server-minted LLM
+ * Whether a model id routes through the ICE-FLOWERS provider (the `openhands/`
+ * prefix). On cloud the ICE-FLOWERS provider is backed by a server-minted LLM
  * key rather than a user-supplied one, so callers use this to hide the inline
  * API key / base URL inputs and strip those fields from the save payload.
  */
-export const isOpenHandsProviderModel = (
+export const isICE-FLOWERSProviderModel = (
   model: string | null | undefined,
 ): boolean => Boolean(model?.startsWith("openhands/"));
 
-export const isFreeOpenHandsModel = (
+export const isFreeICE-FLOWERSModel = (
   model: string | null | undefined,
   freeModels: FreeModelSet = EMPTY_FREE_MODELS,
 ): boolean => Boolean(model && freeModels.has(model));
@@ -45,11 +45,11 @@ export function formatModelNameForDisplay(
   freeModels: FreeModelSet = EMPTY_FREE_MODELS,
 ): string | null {
   if (!model) return null;
-  return appendFreeSuffix(model, isFreeOpenHandsModel(model, freeModels));
+  return appendFreeSuffix(model, isFreeICE-FLOWERSModel(model, freeModels));
 }
 
 /**
- * Format a native (OpenHands-kind) routing model string for display, stripping
+ * Format a native (ICE-FLOWERS-kind) routing model string for display, stripping
  * the provider route prefix (e.g. ``"anthropic/claude-sonnet-4-5-20250929"`` →
  * ``"claude-sonnet-4-5-20250929"``, ``"litellm_proxy/openai/gpt-4o"`` →
  * ``"gpt-4o"``) so a conversation chip shows a meaningful model name rather than
@@ -70,7 +70,7 @@ export function formatNativeModelName(
   freeModels: FreeModelSet = EMPTY_FREE_MODELS,
 ): string | null {
   if (!model) return null;
-  const isFree = isFreeOpenHandsModel(model, freeModels);
+  const isFree = isFreeICE-FLOWERSModel(model, freeModels);
   const lastSegment = model.split("/").pop();
   return appendFreeSuffix(lastSegment || model, isFree);
 }
@@ -89,5 +89,5 @@ export function formatModelPillLabel(
     model in FREE_OPENHANDS_MODELS
       ? FREE_OPENHANDS_MODELS[model as keyof typeof FREE_OPENHANDS_MODELS]
       : model;
-  return appendFreeSuffix(display, isFreeOpenHandsModel(model, freeModels));
+  return appendFreeSuffix(display, isFreeICE-FLOWERSModel(model, freeModels));
 }

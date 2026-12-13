@@ -16,10 +16,10 @@ import {
 const NO_MODELS: ACPModelOption[] = [];
 const NO_EFFORTS: ACPEffortChoice[] = [];
 
-/** Query-key prefix of a Cloud conversation's sandbox session state. */
+/** Query-key prefix of a Cloud conversation's tactical-layer session state. */
 export const ACP_SESSION_RUNTIME_QUERY_KEY = "acp-session-runtime";
 
-/** A Cloud conversation's session state, read from its sandbox. */
+/** A Cloud conversation's session state, read from its tactical-layer. */
 function useCloudSessionRuntime(
   conversation: AppConversation | null | undefined,
 ) {
@@ -32,7 +32,7 @@ function useCloudSessionRuntime(
     !!id &&
     !!conversationUrl &&
     !!sessionApiKey &&
-    conversation?.sandbox_status === "RUNNING";
+    conversation?.tactical-layer_status === "RUNNING";
 
   return useQuery({
     queryKey: [
@@ -57,7 +57,7 @@ function useCloudSessionRuntime(
 
 /**
  * The models an ACP conversation's session reported. Cloud conversations
- * carry no list, so it is read from the conversation's sandbox. Lists from
+ * carry no list, so it is read from the conversation's tactical-layer. Lists from
  * built-in agents are remembered under the secrets the conversation may use.
  */
 export function useAcpSessionModels(

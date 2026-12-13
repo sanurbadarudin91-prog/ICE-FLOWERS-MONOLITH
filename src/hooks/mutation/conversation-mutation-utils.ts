@@ -26,7 +26,7 @@ const fetchConversationData = async (
 ): Promise<{
   conversationUrl: string | null;
   sessionApiKey: string | null;
-  sandboxId: string | null;
+  tactical-layerId: string | null;
 }> => {
   const conversations =
     await AgentServerConversationService.batchGetAppConversations([
@@ -41,14 +41,14 @@ const fetchConversationData = async (
   return {
     conversationUrl: appConversation.conversation_url,
     sessionApiKey: appConversation.session_api_key,
-    sandboxId: appConversation.sandbox_id,
+    tactical-layerId: appConversation.tactical-layer_id,
   };
 };
 
 /**
  * Stop the agent's current run without touching its runtime. Uses /interrupt
  * rather than /pause so in-flight LLM requests are cancelled immediately. On
- * cloud the sandbox keeps running, so Resume can continue the same session.
+ * cloud the tactical-layer keeps running, so Resume can continue the same session.
  */
 export const interruptConversation = async (conversationId: string) => {
   const { conversationUrl, sessionApiKey } =
@@ -60,18 +60,18 @@ export const interruptConversation = async (conversationId: string) => {
 
 /**
  * Stop a conversation's runtime.
- * - Cloud mode: Pauses the sandbox.
+ * - Cloud mode: Pauses the tactical-layer.
  * - Local mode: Interrupts the agent (the local agent server keeps running).
  */
 export const pauseConversation = async (conversationId: string) => {
   if (getActiveBackend().backend.kind === "cloud") {
-    const { sandboxId } = await fetchConversationData(conversationId);
-    if (!sandboxId) {
+    const { tactical-layerId } = await fetchConversationData(conversationId);
+    if (!tactical-layerId) {
       throw new Error(
-        `Cannot stop runtime: cloud conversation ${conversationId} has no sandbox_id.`,
+        `Cannot stop runtime: cloud conversation ${conversationId} has no tactical-layer_id.`,
       );
     }
-    await pauseCloudSandbox(sandboxId);
+    await pauseCloudSandbox(tactical-layerId);
     return { success: true };
   }
 
@@ -155,20 +155,20 @@ export const updateConversationSecrets = async (
 
 /**
  * Resume a conversation.
- * - Cloud mode with a paused/starting sandbox: the runtime has no URL until the
- *   sandbox is RUNNING, so there is nothing to call; wake the sandbox instead
+ * - Cloud mode with a paused/starting tactical-layer: the runtime has no URL until the
+ *   tactical-layer is RUNNING, so there is nothing to call; wake the tactical-layer instead
  *   (mirrors `pauseConversation`). The status poll picks up the transition.
  * - Otherwise: resume the agent through the conversation's runtime.
  */
 export const resumeConversation = async (conversationId: string) => {
   const { backend, orgId } = getActiveBackend();
-  const { conversationUrl, sessionApiKey, sandboxId } =
+  const { conversationUrl, sessionApiKey, tactical-layerId } =
     await fetchConversationData(conversationId);
 
   if (!conversationUrl && backend.kind === "cloud") {
-    if (!sandboxId) {
+    if (!tactical-layerId) {
       throw new Error(
-        `Cannot resume: cloud conversation ${conversationId} has no sandbox_id.`,
+        `Cannot resume: cloud conversation ${conversationId} has no tactical-layer_id.`,
       );
     }
     const key = sessionActivityKey(backend.id, orgId, conversationId);
@@ -183,7 +183,7 @@ export const resumeConversation = async (conversationId: string) => {
           : undefined,
       );
     try {
-      await resumeCloudSandbox(sandboxId);
+      await resumeCloudSandbox(tactical-layerId);
     } catch (error) {
       useSessionActivityStore.getState().observe(key, "ERROR");
       throw error;
@@ -200,7 +200,7 @@ export const resumeConversation = async (conversationId: string) => {
  * Patch arbitrary fields on a cached AppConversation in both the single-item
  * and paginated list query caches.  Prefer this over the narrower
  * `updateConversationExecutionStatusInCache` when you need to update more than
- * one field atomically (e.g. `execution_status` + `sandbox_status` together).
+ * one field atomically (e.g. `execution_status` + `tactical-layer_status` together).
  */
 export const patchConversationInCache = (
   queryClient: QueryClient,

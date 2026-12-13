@@ -2,7 +2,7 @@ import { Info } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { I18nKey } from "#/i18n/declaration";
 
-export function FreeOpenHandsModelsNote({
+export function FreeICE-FLOWERSModelsNote({
   modelIds,
 }: {
   modelIds: Iterable<string>;

@@ -186,7 +186,7 @@ export function FolderBrowserModal({
   const subdirs = listing?.items ?? [];
   const parent = currentPath ? getParentPath(currentPath) : null;
 
-  // Signal that we're inside a container environment without the host
+  // Signal that we're inside a agent-execution-module environment without the host
   // home mounted: the agent server reports `/home/openhands` as home and
   // returns no favorites (the only contents are hidden credential dirs).
   // In that case there's nothing useful for the user to browse, so we

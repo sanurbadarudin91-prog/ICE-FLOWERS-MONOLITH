@@ -31,7 +31,7 @@ import {
 } from "./marketplace-catalog-view";
 
 /**
- * The OpenHands extensions catalog bundled with Canvas. Each kind keeps its
+ * The ICE-FLOWERS extensions catalog bundled with Canvas. Each kind keeps its
  * own install and management flow: an MCP server opens the MCP install form
  * here, plugins and Apps install in one click, and skills and templates open
  * their pages on that entry.

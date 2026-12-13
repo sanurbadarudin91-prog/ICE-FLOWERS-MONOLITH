@@ -40,27 +40,27 @@ const renderCommand = (
 const canFitTerminal = (
   terminalInstance: Terminal | null,
   fitAddonInstance: FitAddon | null,
-  containerElement: HTMLDivElement | null,
+  agent-execution-moduleElement: HTMLDivElement | null,
 ): boolean => {
   // Check terminal and fitAddon exist
   if (!terminalInstance || !fitAddonInstance) {
     return false;
   }
 
-  // Check container element exists
-  if (!containerElement) {
+  // Check agent-execution-module element exists
+  if (!agent-execution-moduleElement) {
     return false;
   }
 
   // Check element is visible (not display: none)
   // When display is none, offsetParent is null (except for fixed/body elements)
-  const computedStyle = window.getComputedStyle(containerElement);
+  const computedStyle = window.getComputedStyle(agent-execution-moduleElement);
   if (computedStyle.display === "none") {
     return false;
   }
 
   // Check element has dimensions
-  const { clientWidth, clientHeight } = containerElement;
+  const { clientWidth, clientHeight } = agent-execution-moduleElement;
   if (clientWidth === 0 || clientHeight === 0) {
     return false;
   }

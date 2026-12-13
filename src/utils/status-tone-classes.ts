@@ -1,6 +1,6 @@
 /**
  * Theme-aware status colors for the light palettes. Call sites retain their
- * established `dark:` classes so OpenHands Neutral remains visually stable.
+ * established `dark:` classes so ICE-FLOWERS Neutral remains visually stable.
  * The unprefixed semantic classes repair Light+ and Solarized Light without
  * turning this accessibility follow-up into a dark-theme redesign.
  */

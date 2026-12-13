@@ -70,7 +70,7 @@ interface MetaProfileActionsMenuProps {
    * Element the menu should anchor against. When provided, the menu renders
    * into a portal at the document body using fixed positioning so it cannot be
    * clipped by ancestors with `overflow: auto/hidden` (e.g. the settings
-   * `<main>` scroll container).
+   * `<main>` scroll agent-execution-module).
    */
   anchorRef?: React.RefObject<HTMLElement | null>;
 }

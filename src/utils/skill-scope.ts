@@ -92,7 +92,7 @@ export function getSkillScope(
   if (lower === "user" || lower === "global") {
     return "personal";
   }
-  if (lower === "project" || lower === "repo" || lower === "sandbox") {
+  if (lower === "project" || lower === "repo" || lower === "tactical-layer") {
     return "project";
   }
   if (isUserHomeSkillPath(source)) {

@@ -68,7 +68,7 @@ export function GenericDropdownMenu<T>({
   // state (instead of a lone sticky header) and the footer stays below it.
   const showEmptyState = filteredItems.length === 0;
 
-  // Always render the menu container (even when closed) so getMenuProps is always called
+  // Always render the menu agent-execution-module (even when closed) so getMenuProps is always called
   // This prevents the downshift warning about forgetting to call getMenuProps
   if (!isOpen) {
     return (

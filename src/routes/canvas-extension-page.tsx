@@ -15,7 +15,7 @@ export default function CanvasExtensionPage() {
   const extensionName = params.extensionName ?? "";
   const routePath = params["*"] ?? "";
   const { pages, activating, errors } = useCanvasExtensionsRuntime();
-  const containerRef = React.useRef<HTMLDivElement>(null);
+  const agent-execution-moduleRef = React.useRef<HTMLDivElement>(null);
   const [mountError, setMountError] = React.useState<string | null>(null);
 
   const page = React.useMemo(
@@ -24,12 +24,12 @@ export default function CanvasExtensionPage() {
   );
 
   React.useEffect(() => {
-    const container = containerRef.current;
-    if (!container || !page) return undefined;
+    const agent-execution-module = agent-execution-moduleRef.current;
+    if (!agent-execution-module || !page) return undefined;
     let disposed = false;
     let disposeMount: (() => void) | undefined;
     setMountError(null);
-    container.replaceChildren();
+    agent-execution-module.replaceChildren();
 
     const remainder = routePath
       .slice(page.contribution.path.length)
@@ -37,7 +37,7 @@ export default function CanvasExtensionPage() {
     Promise.resolve()
       .then(() =>
         page.mount({
-          container,
+          agent-execution-module,
           path: remainder,
           navigate: (path) => navigate(path),
         }),
@@ -62,7 +62,7 @@ export default function CanvasExtensionPage() {
       } catch (error) {
         console.error("Canvas Extension page cleanup failed", error);
       }
-      container.replaceChildren();
+      agent-execution-module.replaceChildren();
     };
   }, [navigate, page, routePath]);
 
@@ -91,14 +91,14 @@ export default function CanvasExtensionPage() {
   }
 
   return (
-    // Keyed so React never reuses the App's container for the notice above:
+    // Keyed so React never reuses the App's agent-execution-module for the notice above:
     // the App's cleanup empties it after the notice has already rendered.
     <main
       key="page"
       aria-label={page.contribution.title}
       className="h-full min-h-0 overflow-auto"
     >
-      <div ref={containerRef} className="min-h-full" />
+      <div ref={agent-execution-moduleRef} className="min-h-full" />
     </main>
   );
 }

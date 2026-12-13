@@ -55,7 +55,7 @@ export function SettingsSwitch({
 
   const label =
     children || isBeta ? (
-      // min-w-0 lets the label shrink to its container, so `truncate`
+      // min-w-0 lets the label shrink to its agent-execution-module, so `truncate`
       // children show an ellipsis instead of overflowing nearby controls.
       <div className="flex min-w-0 items-center gap-1">
         <span className="min-w-0 text-sm">{children}</span>

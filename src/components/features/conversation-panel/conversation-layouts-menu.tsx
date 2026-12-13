@@ -171,10 +171,10 @@ export function ConversationLayoutsMenu({
       return;
     }
     if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
-    const container = menuContentRef.current;
-    if (!container) return;
+    const agent-execution-module = menuContentRef.current;
+    if (!agent-execution-module) return;
     const items = Array.from(
-      container.querySelectorAll<HTMLButtonElement>(
+      agent-execution-module.querySelectorAll<HTMLButtonElement>(
         '[role="menuitem"], [role="menuitemradio"], [role="menuitemcheckbox"]',
       ),
     ).filter((el) => !el.disabled);

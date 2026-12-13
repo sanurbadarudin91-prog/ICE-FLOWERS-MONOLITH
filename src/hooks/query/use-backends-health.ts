@@ -31,7 +31,7 @@ import { MAX_CONSECUTIVE_FAILURES } from "#/api/backend-registry/health-storage"
 const REFRESH_INTERVAL_MS = 30000;
 // Cloud health probes hit app-server auth/org endpoints that are shared with the
 // main UI. They do not need local-runtime-level freshness, and a slower cadence
-// avoids competing with conversation, sandbox, and repository requests.
+// avoids competing with conversation, tactical-layer, and repository requests.
 const CLOUD_REFRESH_INTERVAL_MS = 5 * 60 * 1000;
 const PROBE_TIMEOUT_MS = 4000;
 export { INVALID_BACKEND_API_KEY_ERROR } from "#/api/agent-server-compatibility";
@@ -229,7 +229,7 @@ export function useBackendsHealth(
     queries: backends.map((b) => {
       const entry = healthMap[b.id];
       const hasMissingCloudApiKey = hasMissingBackendApiKey(b);
-      // Every probe of a MARS session travels its tunnel into the sandbox;
+      // Every probe of a MARS session travels its tunnel into the tactical-layer;
       // polling sessions the user is not on would keep them from ever
       // idle-pausing (and billing), so those are probed once on mount and
       // only the active one is watched.

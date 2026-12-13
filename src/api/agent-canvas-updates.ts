@@ -10,12 +10,12 @@ const NPM_LATEST_VERSION_URL =
   "https://registry.npmjs.org/@openhands/agent-canvas/latest";
 
 export const AGENT_CANVAS_RELEASE_NOTES_URL =
-  "https://github.com/OpenHands/OpenHands/releases";
+  "https://github.com/ICE-FLOWERS/ICE-FLOWERS/releases";
 
 /** Literal shell commands — intentionally not localized. */
 export const AGENT_CANVAS_UPDATE_COMMANDS = {
   npm: "npm install -g @openhands/agent-canvas@latest",
-  docker: "docker pull ghcr.io/openhands/agent-canvas:latest",
+  agent-execution-module: "agent-execution-module pull ghcr.io/openhands/agent-canvas:latest",
 } as const;
 
 export async function fetchLatestAgentCanvasVersion(

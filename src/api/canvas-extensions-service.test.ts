@@ -264,7 +264,7 @@ describe("CanvasExtensionsService", () => {
     createAppBackendSession.mockResolvedValue({
       ingress_url: "https://apps.example.test/app-backends/demo-extension/",
       expires_at: "2026-09-23T16:00:00Z",
-      iframe_sandbox:
+      iframe_tactical-layer:
         "allow-forms allow-modals allow-popups allow-same-origin allow-scripts",
     });
 
@@ -305,7 +305,7 @@ describe("CanvasExtensionsService", () => {
     createAppBackendSession.mockResolvedValue({
       ingress_url: "https://apps.example.test/app-backends/demo-extension/",
       expires_at: "2026-09-23T16:00:00Z",
-      iframe_sandbox: "allow-scripts",
+      iframe_tactical-layer: "allow-scripts",
     });
     const viewClient = await CanvasExtensionsService.createAppBackendViewClient(
       extension.name,
@@ -329,7 +329,7 @@ describe("CanvasExtensionsService", () => {
     createAppBackendSession.mockResolvedValue({
       ingress_url: "https://attacker.example/app-backends/demo-extension/",
       expires_at: "2026-09-23T16:00:00Z",
-      iframe_sandbox: "allow-scripts",
+      iframe_tactical-layer: "allow-scripts",
     });
     const viewClient = await CanvasExtensionsService.createAppBackendViewClient(
       extension.name,

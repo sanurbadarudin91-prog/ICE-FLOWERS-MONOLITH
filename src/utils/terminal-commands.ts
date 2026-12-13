@@ -1,4 +1,4 @@
-import type { OpenHandsEvent } from "#/types/agent-server/core";
+import type { ICE-FLOWERSEvent } from "#/types/agent-server/core";
 import {
   isExecuteBashActionEvent,
   isExecuteBashObservationEvent,
@@ -6,7 +6,7 @@ import {
 
 export type Command = { content: string; type: "input" | "output" };
 
-export function getTerminalCommands(events: OpenHandsEvent[]): Command[] {
+export function getTerminalCommands(events: ICE-FLOWERSEvent[]): Command[] {
   return events.flatMap((event): Command[] => {
     if (isExecuteBashActionEvent(event)) {
       return [{ content: event.action.command, type: "input" }];

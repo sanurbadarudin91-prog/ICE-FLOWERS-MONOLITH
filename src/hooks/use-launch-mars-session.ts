@@ -100,14 +100,14 @@ export function useLaunchMarsSession() {
   );
 
   /**
-   * Create an OpenHands agent and wait for the list to include it, so the
+   * Create an ICE-FLOWERS agent and wait for the list to include it, so the
    * caller can launch its first session from a row that is already visible.
    */
   const createAgent = React.useCallback(
     async (input: NewMarsAgentInput) => {
       setIsCreatingAgent(true);
       try {
-        const config = await requireMarsBridge().createOpenHandsAgent(input);
+        const config = await requireMarsBridge().createICE-FLOWERSAgent(input);
         await queryClient.invalidateQueries({
           queryKey: MARS_QUERY_KEYS.allAgents,
         });

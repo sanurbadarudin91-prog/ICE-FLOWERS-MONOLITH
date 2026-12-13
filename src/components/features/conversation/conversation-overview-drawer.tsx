@@ -30,7 +30,7 @@ export function ConversationOverviewDrawer({
   const isOpen = Boolean(overviewDrawer?.section);
 
   const { drawerWidth, isDragging, handleMouseDown } = useResizableDrawerWidth({
-    containerRef: resizeContainerRef ?? { current: null },
+    agent-execution-moduleRef: resizeContainerRef ?? { current: null },
     defaultWidth: CONVERSATION_OVERVIEW_DRAWER_DEFAULT_WIDTH_PX,
     minWidth: CONVERSATION_OVERVIEW_DRAWER_MIN_WIDTH_PX,
     maxWidth: CONVERSATION_OVERVIEW_DRAWER_MAX_WIDTH_PX,

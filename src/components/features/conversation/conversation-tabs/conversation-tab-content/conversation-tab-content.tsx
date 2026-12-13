@@ -1,7 +1,7 @@
 import { lazy, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { TabWrapper } from "./tab-wrapper";
-import { TabContainer } from "./tab-container";
+import { TabContainer } from "./tab-agent-execution-module";
 import { TabContentArea } from "./tab-content-area";
 import { ConversationTabContentCrossfade } from "./conversation-tab-content-crossfade";
 import { useConversationStore } from "#/stores/conversation-store";

@@ -182,7 +182,7 @@ function buildModelSuggestions(
 
 /**
  * Variant-specific AgentProfile fields derived from the form state. The
- * OpenHands branch omits `llm_profile_ref` — the profile editor supplies it.
+ * ICE-FLOWERS branch omits `llm_profile_ref` — the profile editor supplies it.
  */
 export type AgentProfileFieldsDraft =
   | {
@@ -258,7 +258,7 @@ export interface AgentProfileFieldsInput {
  * ACP: a built-in provider on its default command stores **no** explicit
  * command (``acp_command: null`` — the profile resolver falls back to the
  * provider default); a customized or ``custom`` command is stored verbatim as a
- * shell string. OpenHands: reuses the schema-driven ``tool_concurrency_limit``
+ * shell string. ICE-FLOWERS: reuses the schema-driven ``tool_concurrency_limit``
  * coercion, which **throws** on invalid input (callers catch at save time). A
  * blank concurrency field always emits an explicit value (the schema default
  * when the coercion is empty) rather than omitting the key — the profile
@@ -401,7 +401,7 @@ interface AgentSettingsScreenProps {
   isDefaultProfile?: boolean;
   /** Required profile name, rendered beside the always-visible LLM selector. */
   profileNameField?: React.ReactNode;
-  /** Shown under the agent type for an OpenHands agent. */
+  /** Shown under the agent type for an ICE-FLOWERS agent. */
   llmPicker?: React.ReactNode;
   onRouterEditingChange?: (editing: boolean) => void;
 }
@@ -429,7 +429,7 @@ export function AgentSettingsScreen({
     [schema],
   );
 
-  // --- Parallel tool calls (OpenHands path) ---
+  // --- Parallel tool calls (ICE-FLOWERS path) ---
   // Surfaced only when the backend schema exposes the field, so older
   // agent-servers that predate ``tool_concurrency_limit`` hide it cleanly.
   const toolConcurrencyField = fields?.find(
@@ -444,7 +444,7 @@ export function AgentSettingsScreen({
     initialToolConcurrency,
   );
 
-  // --- Tools (OpenHands only) ---
+  // --- Tools (ICE-FLOWERS only) ---
   const initialTools = React.useMemo(
     () => readProfileTools(agentSettingsOverride?.[TOOLS_KEY]),
     [agentSettingsOverride],
@@ -498,7 +498,7 @@ export function AgentSettingsScreen({
     [toolPickerCatalog, selectedTools],
   );
 
-  // --- System prompt (OpenHands path) ---
+  // --- System prompt (ICE-FLOWERS path) ---
   const instructionsSupported = agentProfileSupportsInstructions();
   const initialSystemPrompt = React.useMemo(
     () => readSystemPromptSeed(agentSettingsOverride),
@@ -554,7 +554,7 @@ export function AgentSettingsScreen({
         .filter((name) => selectedMcpServers.includes(name)),
     [mcpCatalog, selectedMcpServers],
   );
-  // --- Skills (OpenHands; the selection a profile launch loads) ---
+  // --- Skills (ICE-FLOWERS; the selection a profile launch loads) ---
   const skillsSupported = agentProfileSupportsSkills();
   const {
     data: skillCatalog,
@@ -845,7 +845,7 @@ export function AgentSettingsScreen({
     setSelectedSecrets(initialSecretRefs.selected);
   }, [initialSecretRefs]);
 
-  // --- Condenser and verification (OpenHands; stored on the profile) ---
+  // --- Condenser and verification (ICE-FLOWERS; stored on the profile) ---
   const [behaviorControls, setBehaviorControls] = useState<
     Partial<Record<ProfileBehaviorSection, SdkSectionSaveControl>>
   >({});
@@ -932,7 +932,7 @@ export function AgentSettingsScreen({
     if (!control.isDirty && storedBehavior[section]) return undefined;
     return fromBehaviorFormValues(schema, section, control.values);
   };
-  // --- Model Router (OpenHands; stored on the profile) ---
+  // --- Model Router (ICE-FLOWERS; stored on the profile) ---
   const routerSupported = agentProfileSupportsRouter();
   const { data: metaProfilesData } = useMetaProfiles({
     enabled: routerSupported,
@@ -1055,7 +1055,7 @@ export function AgentSettingsScreen({
   ]);
 
   const isAcp = agentType === "acp";
-  // An OpenHands `default` shares its MCP servers, secrets and skills with the global pages.
+  // An ICE-FLOWERS `default` shares its MCP servers, secrets and skills with the global pages.
   const sharesGlobalPages = isDefaultProfile && !isAcp;
   // Switching `default`'s agent type moves its MCP servers onto or off the
   // MCP page's switches.

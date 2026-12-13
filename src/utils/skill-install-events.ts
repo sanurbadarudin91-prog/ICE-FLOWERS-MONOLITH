@@ -1,4 +1,4 @@
-import { OpenHandsEvent } from "#/types/agent-server/core";
+import { ICE-FLOWERSEvent } from "#/types/agent-server/core";
 import { isExecuteBashObservationEvent } from "#/types/agent-server/type-guards";
 
 export interface DetectedSkillInstall {
@@ -27,7 +27,7 @@ const INSTALL_SUCCESS_PATTERN =
  * event id and moves the entry to the end.
  */
 export function detectSkillInstalls(
-  events: OpenHandsEvent[],
+  events: ICE-FLOWERSEvent[],
 ): DetectedSkillInstall[] {
   const byKey = new Map<string, DetectedSkillInstall>();
 

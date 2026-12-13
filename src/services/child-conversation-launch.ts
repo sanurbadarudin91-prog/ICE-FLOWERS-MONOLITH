@@ -40,7 +40,7 @@ import {
   displaySuccessToastWithLink,
 } from "#/utils/custom-toast-handlers";
 
-/** Cadence and ceiling for waiting on a Cloud sandbox to expose its id. */
+/** Cadence and ceiling for waiting on a Cloud tactical-layer to expose its id. */
 const CLOUD_START_POLL_INTERVAL_MS = 3_000;
 const CLOUD_START_POLL_TIMEOUT_MS = 180_000;
 
@@ -155,7 +155,7 @@ function validateLaunchParams(
       ok: false,
       failure: failure(
         '`repository`/`branch` were passed with target="local".',
-        'A local child always runs in this conversation\'s workspace. Drop `repository` and `branch`, or use target="cloud" to run against a repository in a Cloud sandbox.',
+        'A local child always runs in this conversation\'s workspace. Drop `repository` and `branch`, or use target="cloud" to run against a repository in a Cloud tactical-layer.',
       ),
     };
   }
@@ -165,7 +165,7 @@ function validateLaunchParams(
       ok: false,
       failure: failure(
         '`isolation` was passed with target="cloud".',
-        'Cloud children always run in their own isolated sandbox. Drop `isolation`, or use target="local" to choose between "worktree" and "shared".',
+        'Cloud children always run in their own isolated tactical-layer. Drop `isolation`, or use target="local" to choose between "worktree" and "shared".',
       ),
     };
   }
@@ -351,7 +351,7 @@ const delay = (ms: number) =>
 /**
  * Wait for the Cloud start task to expose its conversation id.
  *
- * The Cloud API provisions a sandbox asynchronously and only fills in
+ * The Cloud API provisions a tactical-layer asynchronously and only fills in
  * `app_conversation_id` once the task reaches READY, so without this the agent
  * would get a result with no conversation to open. Bounded: on timeout the
  * caller reports the still-provisioning task instead of hanging.
@@ -384,8 +384,8 @@ async function launchCloudChild(
   const backend = pickCloudBackendForLaunch();
   if (!backend) {
     return failure(
-      "No OpenHands Cloud backend is connected in Agent Canvas.",
-      'Ask the user to connect OpenHands Cloud from the backend picker, then call this tool again — or relaunch now with target="local".',
+      "No ICE-FLOWERS Cloud backend is connected in Agent Canvas.",
+      'Ask the user to connect ICE-FLOWERS Cloud from the backend picker, then call this tool again — or relaunch now with target="local".',
     );
   }
 
@@ -444,7 +444,7 @@ async function launchCloudChild(
   if (settled.status === "ERROR") {
     return failure(
       settled.detail || "The Cloud conversation failed to start.",
-      'The Cloud sandbox could not be provisioned. Report this to the user; you can retry, or fall back to target="local".',
+      'The Cloud tactical-layer could not be provisioned. Report this to the user; you can retry, or fall back to target="local".',
     );
   }
 
@@ -463,7 +463,7 @@ async function launchCloudChild(
     // Cloud children of a local parent carry no server-side link; see above.
     parent_link: false,
     parent_link_note:
-      "This conversation runs on the local agent server, so OpenHands Cloud has no parent to link the child to.",
+      "This conversation runs on the local agent server, so ICE-FLOWERS Cloud has no parent to link the child to.",
   };
 }
 

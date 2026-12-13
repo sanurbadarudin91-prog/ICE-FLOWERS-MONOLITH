@@ -5,7 +5,7 @@ import { ModalBackdrop } from "#/components/shared/modals/modal-backdrop";
 import { ModalBody } from "#/components/shared/modals/modal-body";
 import { useDeviceFlow, type DeviceFlowStatus } from "#/hooks/use-device-flow";
 import { getLockedCloudHost } from "#/api/agent-server-config";
-import { isOpenHandsCloudHost } from "#/api/device-flow-client";
+import { isICE-FLOWERSCloudHost } from "#/api/device-flow-client";
 import type { CloudConnectionSource } from "#/services/cloud-funnel-analytics";
 import { I18nKey } from "#/i18n/declaration";
 import { cn } from "#/utils/utils";
@@ -50,7 +50,7 @@ interface DeviceFlowAuthProps {
 /**
  * Device Flow authentication UI component.
  *
- * Shows a "Connect to OpenHands" button that initiates OAuth 2.0 Device Flow
+ * Shows a "Connect to ICE-FLOWERS" button that initiates OAuth 2.0 Device Flow
  * authentication. Displays status during the auth process and auto-opens
  * the browser for user authorization.
  */
@@ -72,9 +72,9 @@ function withLocalSignupSource(
   host: string,
 ): string | null {
   if (!url || !isValidVerificationUrl(url)) return url;
-  if (getLockedCloudHost() || !isOpenHandsCloudHost(host)) return url;
+  if (getLockedCloudHost() || !isICE-FLOWERSCloudHost(host)) return url;
   const verificationUrl = new URL(url);
-  if (!isOpenHandsCloudHost(verificationUrl.origin)) return url;
+  if (!isICE-FLOWERSCloudHost(verificationUrl.origin)) return url;
   verificationUrl.searchParams.set("signup_entry_source", "local_canvas");
   return verificationUrl.toString();
 }

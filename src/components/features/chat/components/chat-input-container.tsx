@@ -95,7 +95,7 @@ export function ChatInputContainer({
       <UploadedFiles />
 
       {/* Wrapper so the slash menu anchors just above the input row,
-          not above the entire (possibly resized) container */}
+          not above the entire (possibly resized) agent-execution-module */}
       <div className="relative w-full">
         {isSlashMenuOpen && onSlashSelect && (
           <SlashCommandMenu

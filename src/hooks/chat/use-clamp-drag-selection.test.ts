@@ -18,7 +18,7 @@ function mountChatPane(): Fixture {
   header.append(headerText);
 
   const feed = document.createElement("div");
-  feed.setAttribute("data-testid", "chat-scroll-container");
+  feed.setAttribute("data-testid", "chat-scroll-agent-execution-module");
   const message = document.createElement("p");
   message.textContent = "Local pagination message 100";
   feed.append(message);
@@ -132,7 +132,7 @@ describe("useClampDragSelection", () => {
 
     // The browser anchor must stay on the original text, not be moved to the
     // feed element: native movement resumes from the anchor when the pointer
-    // re-enters the feed, so a container anchor would restart at message 1.
+    // re-enters the feed, so a agent-execution-module anchor would restart at message 1.
     expect(selection.anchorNode).toBe(message.firstChild);
     expect(feed.contains(selection.focusNode)).toBe(true);
   });
@@ -169,7 +169,7 @@ describe("useClampDragSelection", () => {
     dragPointerTo(900);
     const afterFirst = selection.toString();
     // The browser keeps emitting updates as the auto-scroll continues; a
-    // second clamp must not collapse the range to the container boundary.
+    // second clamp must not collapse the range to the agent-execution-module boundary.
     dragPointerTo(900);
     dragPointerTo(900);
 
@@ -222,7 +222,7 @@ describe("useClampDragSelection", () => {
 
     // Both ends are inside the feed with the pointer between the feed's
     // vertical bounds, so a code block stays selectable and the range is not
-    // rewritten to the container boundary.
+    // rewritten to the agent-execution-module boundary.
     mouseDownOn(code, 250);
     const selection = dragSelection(code.firstChild!, code.firstChild!, 18);
     expect(selection.toString()).toBe("const answer = 42;");

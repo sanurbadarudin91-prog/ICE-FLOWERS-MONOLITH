@@ -14,7 +14,7 @@ inks that stay readable as text; there is no blue in the interface. Code,
 diffs and terminal output follow the same inks: reserved words in bold ink,
 comments faded, literals in the spot and status inks. Select it in Settings →
 Application → Color Theme. It uses the existing `setColorTheme` and browser
-preference; OpenHands-Neutral remains the default. Paper stays light
+preference; ICE-FLOWERS-Neutral remains the default. Paper stays light
 regardless of the operating system's appearance.
 
 Newsreader is used only for `h1`, `h2`, and `.heading`. Dense controls, message

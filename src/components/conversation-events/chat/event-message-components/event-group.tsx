@@ -10,7 +10,7 @@ import { getObservationResult } from "../event-content-helpers/get-observation-r
 import { formatEventTimestamp } from "#/utils/format-event-timestamp";
 import { useTranslation } from "react-i18next";
 import { LoaderCircle } from "lucide-react";
-import { ActionEvent, OpenHandsEvent } from "#/types/agent-server/core";
+import { ActionEvent, ICE-FLOWERSEvent } from "#/types/agent-server/core";
 import {
   isActionEvent,
   isACPToolCallEvent,
@@ -31,7 +31,7 @@ import { buildActionById } from "../event-thought-helpers";
 
 interface EventGroupProps {
   /** The events represented by this group. Used to compute the summary. */
-  events: OpenHandsEvent[];
+  events: ICE-FLOWERSEvent[];
   session?: SessionActivity;
   hasReasoning?: boolean;
   /**
@@ -39,7 +39,7 @@ interface EventGroupProps {
    * the summary counts it as the right kind of step. Falls back to `events`
    * when omitted.
    */
-  allEvents?: OpenHandsEvent[];
+  allEvents?: ICE-FLOWERSEvent[];
   /** Reuse the message list's history index across every visible group. */
   actionById?: ReadonlyMap<string, ActionEvent>;
   /**
@@ -58,7 +58,7 @@ interface EventGroupProps {
 }
 
 /**
- * Collapsible container that wraps a run of consecutive agent action/observation
+ * Collapsible agent-execution-module that wraps a run of consecutive agent action/observation
  * events into a single summary card.
  *
  * Collapsed, while live: the step that is running ("Ran the title tests"), or

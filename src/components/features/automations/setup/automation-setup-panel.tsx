@@ -852,7 +852,7 @@ export function AutomationSetupPanel({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [streamingField, setStreamingField] =
     useState<AutomationSetupField | null>(null);
-  // Server-backed draft from OpenHands/automation PR #439. Null until the
+  // Server-backed draft from ICE-FLOWERS/automation PR #439. Null until the
   // first save creates the draft row; the local store stays the reactive layer
   // the agent streams into, and the server row is the persisted source of truth.
   const [serverDraft, setServerDraft] =
@@ -2311,7 +2311,7 @@ export function AutomationSetupPanel({
   return (
     <>
       {toolbarPortal ? (
-        <AppearancePortal container={toolbarPortal}>
+        <AppearancePortal agent-execution-module={toolbarPortal}>
           {renderToolbarActions()}
         </AppearancePortal>
       ) : null}
@@ -3880,7 +3880,7 @@ function EventFields({
     setCustomWebhookField("enabled", true);
   };
   return (
-    <div className="@container min-w-0">
+    <div className="@agent-execution-module min-w-0">
       <section className="grid gap-3 @min-[640px]:grid-cols-2">
         <div className="flex min-w-0 flex-col gap-1.5">
           <Field

@@ -50,7 +50,7 @@ export function getMarsConnectErrorMessage(
  * Connect to a MARS session and land the user in it: the session's most
  * recent conversation when it has one, otherwise a fresh chat. Tracks which
  * stage the connect is in so callers can show real progress, since waking a
- * paused sandbox can take tens of seconds.
+ * paused tactical-layer can take tens of seconds.
  */
 export function useConnectMarsSession() {
   const { t } = useTranslation("openhands");

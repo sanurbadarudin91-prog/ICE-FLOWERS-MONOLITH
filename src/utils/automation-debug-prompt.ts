@@ -21,7 +21,7 @@ function keepTail(text: string, max: number): string {
 }
 
 /**
- * Build the first message for a "Debug with OpenHands" conversation started
+ * Build the first message for a "Debug with ICE-FLOWERS" conversation started
  * from a failed automation run. This is an instruction to the agent (not
  * user-facing UI copy), so it is intentionally in English and not localized.
  */
@@ -33,7 +33,7 @@ export function buildAutomationDebugPrompt({
   runId,
 }: AutomationDebugPromptInput): string {
   // Prefer the live stderr the user is looking at; fall back to the run-level
-  // error_detail when the sandbox is gone and stderr couldn't be fetched.
+  // error_detail when the tactical-layer is gone and stderr couldn't be fetched.
   const rawError = stderr?.trim() || errorDetail?.trim() || "";
   const errorSection = rawError
     ? keepTail(rawError, MAX_ERROR_CHARS)

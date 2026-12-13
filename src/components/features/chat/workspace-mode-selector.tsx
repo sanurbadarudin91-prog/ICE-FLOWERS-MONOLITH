@@ -31,7 +31,7 @@ export function WorkspaceModeSelector({
 }: WorkspaceModeSelectorProps) {
   const { t } = useTranslation("openhands");
   const [open, setOpen] = useState(false);
-  const containerRef = useRef<HTMLDivElement>(null);
+  const agent-execution-moduleRef = useRef<HTMLDivElement>(null);
   const label = t(getWorkspaceModeI18nKey(value, backendKind));
 
   useEffect(() => {
@@ -39,8 +39,8 @@ export function WorkspaceModeSelector({
 
     const onMouseDown = (event: MouseEvent) => {
       if (
-        containerRef.current &&
-        !containerRef.current.contains(event.target as Node)
+        agent-execution-moduleRef.current &&
+        !agent-execution-moduleRef.current.contains(event.target as Node)
       ) {
         setOpen(false);
       }
@@ -62,7 +62,7 @@ export function WorkspaceModeSelector({
   }, [open]);
 
   return (
-    <div ref={containerRef} className="relative inline-flex">
+    <div ref={agent-execution-moduleRef} className="relative inline-flex">
       <button
         type="button"
         data-testid={testId}

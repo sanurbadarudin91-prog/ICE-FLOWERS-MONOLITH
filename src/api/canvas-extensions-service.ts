@@ -197,7 +197,7 @@ async function createAppBackendViewClient(
       return {
         url: sessionUrl.href,
         expiresAt: session.expires_at,
-        iframeSandbox: session.iframe_sandbox,
+        iframeSandbox: session.iframe_tactical-layer,
       };
     },
     revokeSession,

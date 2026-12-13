@@ -41,7 +41,7 @@ export function ServerStatusContextMenu({
     ignoreOutsideClickRef,
   );
 
-  // The caller decides whether the runtime can be stopped: a cloud sandbox
+  // The caller decides whether the runtime can be stopped: a cloud tactical-layer
   // can still be running after the agent is paused.
   const canStop = Boolean(onStopServer);
   const isPaused = isExecutionPaused(executionStatus);

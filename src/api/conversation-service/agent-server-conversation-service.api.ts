@@ -15,7 +15,7 @@ import {
 } from "@openhands/typescript-client/clients";
 import { randomUUID } from "#/utils/random-uuid";
 import { getEditorToken } from "#/utils/vscode-url-helper";
-import { isOpenHandsProviderModel } from "#/utils/format-model-name";
+import { isICE-FLOWERSProviderModel } from "#/utils/format-model-name";
 import { AgentKind, Provider } from "#/types/settings";
 import type { ConversationRuntimeContext } from "#/api/conversation-file-upload.api";
 import { getAgentServerWorkingDir } from "../agent-server-config";
@@ -144,7 +144,7 @@ const INVALID_CONVERSATION_RESPONSE_MESSAGE =
   "data this UI does not understand. Check the backend URL/session key and " +
   "update the agent server if needed.";
 const CONVERSATION_SANDBOX_STARTING_MESSAGE =
-  "Conversation sandbox is still starting. Wait for it to finish, then try again.";
+  "Conversation tactical-layer is still starting. Wait for it to finish, then try again.";
 function invalidConversationResponse(): Error {
   return new Error(INVALID_CONVERSATION_RESPONSE_MESSAGE);
 }
@@ -212,7 +212,7 @@ function nonBlankString(value: unknown): string | null {
   return typeof value === "string" && value.trim() ? value.trim() : null;
 }
 
-async function addRuntimeOpenHandsCredentialIfNeeded(
+async function addRuntimeICE-FLOWERSCredentialIfNeeded(
   profilesClient: ProfilesClient,
   profileName: string,
   request: SaveProfileRequest,
@@ -220,7 +220,7 @@ async function addRuntimeOpenHandsCredentialIfNeeded(
   if (getActiveBackend().backend.kind !== "cloud") return request;
   const llm = isRecord(request.llm) ? request.llm : null;
   const model = nonBlankString(llm?.model);
-  if (!llm || !isOpenHandsProviderModel(model)) return request;
+  if (!llm || !isICE-FLOWERSProviderModel(model)) return request;
   if (nonBlankString(llm.api_key)) return request;
 
   let profileNames: string[] = [];
@@ -242,7 +242,7 @@ async function addRuntimeOpenHandsCredentialIfNeeded(
         exposeSecrets: "encrypted",
       });
       const config = isRecord(source.config) ? source.config : {};
-      if (!isOpenHandsProviderModel(nonBlankString(config.model))) continue;
+      if (!isICE-FLOWERSProviderModel(nonBlankString(config.model))) continue;
       const apiKey = nonBlankString(config.api_key);
       if (!apiKey) continue;
 
@@ -516,7 +516,7 @@ function requireDirectConversationInfo(item: unknown): DirectConversationInfo {
     updated_at: readTimestamp(item, "updated_at", "updatedAt"),
     execution_status: stringOrNull(item.execution_status),
     max_budget_per_run: numberOrNull(item.max_budget_per_run),
-    sandbox_status: stringOrNull(item.sandbox_status),
+    tactical-layer_status: stringOrNull(item.tactical-layer_status),
     runtime_info: normalizeRuntimeInfo(item.runtime_info),
     metrics: normalizeMetrics(item.metrics),
     stats: normalizeStats(item.stats),
@@ -691,16 +691,16 @@ export interface CreateConversationOptions {
   workspaceMode?: WorkspaceMode;
   parentConversationId?: string;
   agentType?: "default" | "plan";
-  sandboxId?: string;
+  tactical-layerId?: string;
   /**
    * Cloud only: start a top-level conversation from this existing one, in its
-   * sandbox and with its repositories. Needs `sandboxWorkspace`.
+   * tactical-layer and with its repositories. Needs `tactical-layerWorkspace`.
    */
   sourceConversationId?: string;
   /** Cloud only: where a conversation started from another keeps its files. */
-  sandboxWorkspace?: SandboxWorkspace;
+  tactical-layerWorkspace?: SandboxWorkspace;
   // The saved AgentProfile the server builds the agent from (#3727). Required
-  // on local; cloud without one launches the org's default (OpenHands #15060).
+  // on local; cloud without one launches the org's default (ICE-FLOWERS #15060).
   agentProfileId?: string;
   agentProfileKind?: AgentKind;
   /**
@@ -756,7 +756,7 @@ class AgentServerConversationService {
       getActiveBackend().backend.kind === "cloud" &&
       (!runtime?.conversationUrl || !runtime.sessionApiKey)
     ) {
-      throw new Error("Conversation sandbox is still starting.");
+      throw new Error("Conversation tactical-layer is still starting.");
     }
     return new ConversationClient(
       getAgentServerClientOptions(runtime ?? {}),
@@ -814,9 +814,9 @@ class AgentServerConversationService {
       workspaceMode,
       parentConversationId,
       agentType,
-      sandboxId,
+      tactical-layerId,
       sourceConversationId,
-      sandboxWorkspace,
+      tactical-layerWorkspace,
       agentProfileId,
       agentProfileKind,
       agentLlmProfileRef,
@@ -828,7 +828,7 @@ class AgentServerConversationService {
     } = options;
 
     if (getActiveBackend().backend.kind === "cloud") {
-      // Cloud path mirrors OpenHands' frontend: build a flat
+      // Cloud path mirrors ICE-FLOWERS' frontend: build a flat
       // AppConversationStartRequest, POST /api/v1/app-conversations
       // (returns a WORKING task), and let the conversation route's
       // useTaskPolling drive it to READY. NO encrypted-settings
@@ -870,11 +870,11 @@ class AgentServerConversationService {
         plugins: plugins ?? null,
         parent_conversation_id: parentConversationId ?? null,
         agent_type: agentType,
-        sandbox_id: sandboxId ?? null,
-        ...(sourceConversationId && sandboxWorkspace
+        tactical-layer_id: tactical-layerId ?? null,
+        ...(sourceConversationId && tactical-layerWorkspace
           ? {
               source_conversation_id: sourceConversationId,
-              sandbox_workspace: sandboxWorkspace,
+              tactical-layer_workspace: tactical-layerWorkspace,
             }
           : {}),
         agent_profile_id: agentProfileId ?? null,
@@ -935,7 +935,7 @@ class AgentServerConversationService {
     const conversationId = randomUUID();
     const resolvedWorkspaceMode =
       workspaceMode ?? (workingDirOverride ? "local_repo" : "new_worktree");
-    const inContainer = resolvedWorkspaceMode === "docker_container";
+    const inContainer = resolvedWorkspaceMode === "agent-execution-module_agent-execution-module";
     const { workingDir, hooksProjectDir, isolated, runtimeSelectable } =
       await resolveNewConversationWorkspace({
         conversationId,
@@ -947,7 +947,7 @@ class AgentServerConversationService {
     // A server offering both runtimes is told which one; whatever its default
     // is, a host mode then runs on the host. Other servers keep their own.
     const conversationRuntime = inContainer
-      ? "docker"
+      ? "agent-execution-module"
       : runtimeSelectable
         ? "local"
         : undefined;
@@ -1179,7 +1179,7 @@ class AgentServerConversationService {
     sessionApiKey?: string | null,
   ): Promise<GetVSCodeUrlResponse> {
     // Local-only path. Cloud conversations take the VSCode URL from the
-    // cloud-computed `sandbox.exposed_urls` (see `useUnifiedVSCodeUrl` +
+    // cloud-computed `tactical-layer.exposed_urls` (see `useUnifiedVSCodeUrl` +
     // `useCloudSandbox`); the runtime's own `/api/vscode/url` only knows its
     // internal `localhost:8001`, which the user's browser can't reach. Cloud
     // asks the runtime only for the editor token: `getVSCodeEditorToken`.
@@ -1329,9 +1329,9 @@ class AgentServerConversationService {
     filePath?: string,
   ): Promise<string> {
     if (getActiveBackend().backend.kind === "cloud") {
-      // Cloud exposes a per-conversation file endpoint; the sandbox
+      // Cloud exposes a per-conversation file endpoint; the tactical-layer
       // working dir is fixed (`/workspace/project`), so PLAN.md lives at
-      // a known absolute path. Mirrors OpenHands' readConversationFile.
+      // a known absolute path. Mirrors ICE-FLOWERS' readConversationFile.
       const path = requirePathInsideDirectory(
         filePath ?? "/workspace/project/.agents_tmp/PLAN.md",
         "/workspace/project",
@@ -1371,7 +1371,7 @@ class AgentServerConversationService {
     const metadata = getStoredConversationMetadata(conversationId);
     const projectDir = await resolveConversationHooksProjectDir(
       metadata?.selected_workspace,
-      metadata?.workspace_mode === "docker_container",
+      metadata?.workspace_mode === "agent-execution-module_agent-execution-module",
     );
     if (projectDir === null) return emptyHooksResponse();
     return toHooksResponse(await HooksService.fetchWorkspaceHooks(projectDir));
@@ -1778,7 +1778,7 @@ class AgentServerConversationService {
       conversationId,
       runtime,
     );
-    const requestToSave = await addRuntimeOpenHandsCredentialIfNeeded(
+    const requestToSave = await addRuntimeICE-FLOWERSCredentialIfNeeded(
       profilesClient,
       profileName,
       request,

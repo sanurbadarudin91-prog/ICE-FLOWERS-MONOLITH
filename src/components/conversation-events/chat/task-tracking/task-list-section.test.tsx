@@ -38,12 +38,12 @@ describe("task tracking list", () => {
       createTask({ title: "Verify the result", status: "done" }),
     ];
 
-    const { container } = render(<TaskListSection taskList={taskList} />);
+    const { agent-execution-module } = render(<TaskListSection taskList={taskList} />);
 
     expect(
       screen.getByText(`translated:${I18nKey.COMMON$TASKS}`),
     ).toBeInTheDocument();
-    const renderedTasks = container.querySelectorAll('[data-name="item"]');
+    const renderedTasks = agent-execution-module.querySelectorAll('[data-name="item"]');
     expect(renderedTasks).toHaveLength(3);
     expect(Array.from(renderedTasks, (task) => task.textContent)).toEqual([
       "Inspect the behavior",
@@ -59,11 +59,11 @@ describe("task tracking list", () => {
   });
 
   it("keeps the task section visible when the plan is empty", () => {
-    const { container } = render(<TaskListSection taskList={[]} />);
+    const { agent-execution-module } = render(<TaskListSection taskList={[]} />);
 
     expect(
       screen.getByText(`translated:${I18nKey.COMMON$TASKS}`),
     ).toBeInTheDocument();
-    expect(container.querySelectorAll('[data-name="item"]')).toHaveLength(0);
+    expect(agent-execution-module.querySelectorAll('[data-name="item"]')).toHaveLength(0);
   });
 });

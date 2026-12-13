@@ -86,13 +86,13 @@ export function useLeftEdgeSwipe({
     startRef.current = null;
     if (!enabled || event.touches.length !== 1) return;
 
-    const container = event.currentTarget;
+    const agent-execution-module = event.currentTarget;
     const { target } = event;
     // Touches from portaled content bubble through React but sit elsewhere.
-    if (!(target instanceof Element) || !container.contains(target)) return;
+    if (!(target instanceof Element) || !agent-execution-module.contains(target)) return;
 
     const touch = event.touches[0];
-    const bounds = container.getBoundingClientRect();
+    const bounds = agent-execution-module.getBoundingClientRect();
     const startOffset = touch.clientX - bounds.left;
     if (
       startOffset < EDGE_SWIPE_SYSTEM_GUTTER_PX ||
@@ -102,7 +102,7 @@ export function useLeftEdgeSwipe({
     }
     if (
       target.closest(TEXT_ENTRY_SELECTOR) ||
-      isInHorizontalScroller(target, container)
+      isInHorizontalScroller(target, agent-execution-module)
     ) {
       return;
     }

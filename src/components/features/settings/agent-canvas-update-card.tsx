@@ -24,7 +24,7 @@ import {
 } from "#/components/shared/modals/modal-body";
 import { ModalCloseButton } from "#/components/shared/modals/modal-close-button";
 import { useLatestAgentCanvasVersion } from "#/hooks/query/use-latest-agent-canvas-version";
-import DockerIcon from "#/icons/docker.svg?react";
+import DockerIcon from "#/icons/agent-execution-module.svg?react";
 import NpmIcon from "#/icons/npm.svg?react";
 import { I18nKey } from "#/i18n/declaration";
 import { cn } from "#/utils/utils";
@@ -37,9 +37,9 @@ import { displayErrorToast } from "#/utils/custom-toast-handlers";
 
 const COPY_FEEDBACK_MS = 2000;
 
-type UpdateCommandTab = "npm" | "docker";
+type UpdateCommandTab = "npm" | "agent-execution-module";
 
-const UPDATE_COMMAND_TABS: UpdateCommandTab[] = ["npm", "docker"];
+const UPDATE_COMMAND_TABS: UpdateCommandTab[] = ["npm", "agent-execution-module"];
 
 function getUpdateCommandTabLabelKey(tab: UpdateCommandTab): I18nKey {
   return tab === "npm"
@@ -62,7 +62,7 @@ function UpdateCommandTabs() {
   const command =
     selectedTab === "npm"
       ? AGENT_CANVAS_UPDATE_COMMANDS.npm
-      : AGENT_CANVAS_UPDATE_COMMANDS.docker;
+      : AGENT_CANVAS_UPDATE_COMMANDS.agent-execution-module;
 
   useEffect(
     () => () => {
@@ -121,7 +121,7 @@ function UpdateCommandTabs() {
           data-testid={
             selectedTab === "npm"
               ? "agent-canvas-update-command-npm"
-              : "agent-canvas-update-command-docker"
+              : "agent-canvas-update-command-agent-execution-module"
           }
           className="min-w-0 flex-1 overflow-visible whitespace-nowrap font-mono text-sm text-contrast"
         >
@@ -298,7 +298,7 @@ interface AgentCanvasUpdateCardProps {
  * Information-only version/update card for settings and the main sidebar.
  * Opens update details in a modal. Never blocks or toasts; check failures
  * degrade to a quiet inline message. Hidden in locked-to-Cloud deployments —
- * the hosted canvas has no npm/docker install to update.
+ * the hosted canvas has no npm/agent-execution-module install to update.
  */
 export function AgentCanvasUpdateCard({
   hideWhenUpToDate = false,

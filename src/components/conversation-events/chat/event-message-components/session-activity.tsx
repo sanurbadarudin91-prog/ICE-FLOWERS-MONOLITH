@@ -54,8 +54,8 @@ function phaseLabel(
   session: SessionActivity,
   status: AppConversationStartTaskStatus,
 ) {
-  if (status === "WAITING_FOR_SANDBOX" && session.sandboxFromWarmPool != null)
-    return session.sandboxFromWarmPool ? warmSandboxLabels : newSandboxLabels;
+  if (status === "WAITING_FOR_SANDBOX" && session.tactical-layerFromWarmPool != null)
+    return session.tactical-layerFromWarmPool ? warmSandboxLabels : newSandboxLabels;
   return phaseLabels[status];
 }
 

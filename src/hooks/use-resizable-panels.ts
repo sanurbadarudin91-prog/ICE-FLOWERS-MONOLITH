@@ -31,7 +31,7 @@ export function useResizablePanels({
   // min/max bounds (or other tabs) can't push the divider out of range.
   const [leftWidth, setLeftWidth] = useState(() => clampWidth(persistedWidth));
   const [isDragging, setIsDragging] = useState(false);
-  const containerRef = useRef<HTMLDivElement>(null);
+  const agent-execution-moduleRef = useRef<HTMLDivElement>(null);
 
   const handleMouseDown = useCallback((e: React.MouseEvent) => {
     e.preventDefault();
@@ -40,12 +40,12 @@ export function useResizablePanels({
 
   const handleMouseMove = useCallback(
     (e: MouseEvent) => {
-      if (!isDragging || !containerRef.current) return;
+      if (!isDragging || !agent-execution-moduleRef.current) return;
 
-      const containerRect = containerRef.current.getBoundingClientRect();
-      const mouseX = e.clientX - containerRect.left;
-      const containerWidth = containerRect.width;
-      const newLeftWidth = (mouseX / containerWidth) * 100;
+      const agent-execution-moduleRect = agent-execution-moduleRef.current.getBoundingClientRect();
+      const mouseX = e.clientX - agent-execution-moduleRect.left;
+      const agent-execution-moduleWidth = agent-execution-moduleRect.width;
+      const newLeftWidth = (mouseX / agent-execution-moduleWidth) * 100;
 
       const clampedWidth = clampWidth(newLeftWidth);
       setLeftWidth(clampedWidth);
@@ -94,7 +94,7 @@ export function useResizablePanels({
     leftWidth,
     rightWidth,
     isDragging,
-    containerRef,
+    agent-execution-moduleRef,
     handleMouseDown,
   };
 }

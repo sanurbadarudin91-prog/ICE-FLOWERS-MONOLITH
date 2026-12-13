@@ -7,7 +7,7 @@ import AgentProfilesService, {
   WELL_KNOWN_DEFAULT_AGENT_PROFILE_NAME,
 } from "#/api/agent-profiles-service/agent-profiles-service.api";
 import ProfilesService from "#/api/profiles-service/profiles-service.api";
-import type { StoredOpenHandsProfile } from "#/api/agent-profiles-service/profile-behavior";
+import type { StoredICE-FLOWERSProfile } from "#/api/agent-profiles-service/profile-behavior";
 import SettingsService from "#/api/settings-service/settings-service.api";
 import { isNoBackend } from "#/api/backend-registry/active-store";
 import { useActiveBackend } from "#/contexts/active-backend-context";
@@ -43,18 +43,18 @@ const isRecord = (value: unknown): value is Record<string, unknown> =>
  */
 export function buildDefaultProfileMigration(
   settings: Settings,
-): Partial<StoredOpenHandsProfile> {
+): Partial<StoredICE-FLOWERSProfile> {
   const enablement = toSkillEnablement(settings);
   const skills = migrateSkillEnablement(enablement) ?? {
     enabled_skills: resolveEnabledCatalogSkills(enablement),
     disabled_skills: enablement.disabledSkills ?? [],
   };
-  const migrated: Partial<StoredOpenHandsProfile> = {
+  const migrated: Partial<StoredICE-FLOWERSProfile> = {
     public_skills: skills.enabled_skills,
     disabled_skills: skills.disabled_skills,
   };
 
-  // Global settings left on an ACP agent carry no OpenHands behavior.
+  // Global settings left on an ACP agent carry no ICE-FLOWERS behavior.
   const agent: Record<string, unknown> = settings.agent_settings ?? {};
   if (agent.agent_kind === "acp") return migrated;
 
@@ -68,7 +68,7 @@ export function buildDefaultProfileMigration(
         PROFILE_VERIFICATION_FIELDS.filter(
           (key) => key in globalVerification,
         ).map((key) => [key, globalVerification[key]]),
-      ) as unknown as StoredOpenHandsProfile["verification"])
+      ) as unknown as StoredICE-FLOWERSProfile["verification"])
     : undefined;
 
   return {
@@ -76,7 +76,7 @@ export function buildDefaultProfileMigration(
     ...(isRecord(agent.condenser) ? { condenser: agent.condenser } : {}),
     ...(verification ? { verification } : {}),
     ...("tools" in agent
-      ? { tools: (agent.tools ?? null) as StoredOpenHandsProfile["tools"] }
+      ? { tools: (agent.tools ?? null) as StoredICE-FLOWERSProfile["tools"] }
       : {}),
     ...(typeof agent.persona === "string" || agent.persona === null
       ? { persona: agent.persona }
@@ -99,7 +99,7 @@ export function buildDefaultProfileMigration(
 }
 
 /**
- * Copy global agent behavior into an OpenHands `default`, once. It also gets
+ * Copy global agent behavior into an ICE-FLOWERS `default`, once. It also gets
  * every MCP server switched on, every secret, and the active LLM profile. An
  * ACP `default` already launched as stored, so it is left alone.
  */
@@ -111,12 +111,12 @@ async function migrateDefaultAgentProfile(): Promise<true> {
   if (settings.default_profile_migrated) return true;
 
   const { profiles } = await AgentProfilesService.listProfiles();
-  const hasOpenHandsDefault = profiles.some(
+  const hasICE-FLOWERSDefault = profiles.some(
     (profile) =>
       profile.name === WELL_KNOWN_DEFAULT_AGENT_PROFILE_NAME &&
       profile.agent_kind === "openhands",
   );
-  if (hasOpenHandsDefault) {
+  if (hasICE-FLOWERSDefault) {
     const { profile } = await AgentProfilesService.getProfile(
       WELL_KNOWN_DEFAULT_AGENT_PROFILE_NAME,
     );

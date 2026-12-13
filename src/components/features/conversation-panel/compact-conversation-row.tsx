@@ -19,7 +19,7 @@ interface CompactConversationRowProps {
   titlePending?: boolean;
   selectedRepository: RepositorySelection | null;
   executionStatus?: ExecutionStatus | null;
-  sandboxStatus?: SandboxStatus | null;
+  tactical-layerStatus?: SandboxStatus | null;
   lastUpdatedAt: string;
   createdAt?: string;
   workspaceWorkingDir?: string | null;
@@ -35,7 +35,7 @@ interface CompactConversationRowProps {
   showTags?: boolean;
   /**
    * The row's effective archived state. Leave undefined to infer it from
-   * `sandboxStatus` (a missing, non-resumable runtime); the panel passes the
+   * `tactical-layerStatus` (a missing, non-resumable runtime); the panel passes the
    * explicit value so the chip and dot agree with the full card.
    */
   isArchived?: boolean;
@@ -52,7 +52,7 @@ export function CompactConversationRow({
   titlePending,
   selectedRepository,
   executionStatus,
-  sandboxStatus,
+  tactical-layerStatus,
   lastUpdatedAt,
   createdAt,
   workspaceWorkingDir,
@@ -71,14 +71,14 @@ export function CompactConversationRow({
   const { t } = useTranslation("openhands");
   const backendScopedPath = useBackendScopedPath();
   const disableAnimation = import.meta.env.MODE === "test";
-  const effectiveArchived = isArchived ?? isMissingSandboxStatus(sandboxStatus);
+  const effectiveArchived = isArchived ?? isMissingSandboxStatus(tactical-layerStatus);
 
   const preview = (
     <div className="w-65 p-3">
       <div className="flex items-center gap-2 mb-1">
         <ConversationStatusDot
           executionStatus={executionStatus}
-          sandboxStatus={sandboxStatus}
+          tactical-layerStatus={tactical-layerStatus}
           isArchived={effectiveArchived}
           showTooltip={false}
         />
@@ -135,7 +135,7 @@ export function CompactConversationRow({
       >
         <ConversationStatusDot
           executionStatus={executionStatus}
-          sandboxStatus={sandboxStatus}
+          tactical-layerStatus={tactical-layerStatus}
           isArchived={effectiveArchived}
           showTooltip={false}
         />

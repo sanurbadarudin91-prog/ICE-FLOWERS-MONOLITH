@@ -5,7 +5,7 @@ const useIsomorphicLayoutEffect =
   typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 export function useConversationOverviewColumnSpace(
-  containerRef: RefObject<HTMLElement | null>,
+  agent-execution-moduleRef: RefObject<HTMLElement | null>,
   enabled: boolean,
 ): boolean {
   const [hasSpace, setHasSpace] = useState(false);
@@ -16,13 +16,13 @@ export function useConversationOverviewColumnSpace(
       return undefined;
     }
 
-    const container = containerRef.current;
-    if (!container) {
+    const agent-execution-module = agent-execution-moduleRef.current;
+    if (!agent-execution-module) {
       return undefined;
     }
 
     const update = () => {
-      setHasSpace(hasEnoughOverviewLayoutSpace(container.clientWidth));
+      setHasSpace(hasEnoughOverviewLayoutSpace(agent-execution-module.clientWidth));
     };
 
     update();
@@ -32,9 +32,9 @@ export function useConversationOverviewColumnSpace(
     }
 
     const observer = new ResizeObserver(update);
-    observer.observe(container);
+    observer.observe(agent-execution-module);
     return () => observer.disconnect();
-  }, [containerRef, enabled]);
+  }, [agent-execution-moduleRef, enabled]);
 
   return hasSpace;
 }

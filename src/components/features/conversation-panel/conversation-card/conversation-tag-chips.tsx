@@ -98,7 +98,7 @@ function TagChipContent({
  */
 export function ConversationTagChips({ tags }: ConversationTagChipsProps) {
   const { t, i18n } = useTranslation("openhands");
-  const containerRef = React.useRef<HTMLDivElement>(null);
+  const agent-execution-moduleRef = React.useRef<HTMLDivElement>(null);
   const measureRef = React.useRef<HTMLDivElement>(null);
   const triggerRef = React.useRef<HTMLButtonElement>(null);
   const popoverRef = React.useRef<HTMLDivElement>(null);
@@ -110,16 +110,16 @@ export function ConversationTagChips({ tags }: ConversationTagChipsProps) {
   } | null>(null);
 
   const recomputeVisibleCount = React.useCallback(() => {
-    const container = containerRef.current;
+    const agent-execution-module = agent-execution-moduleRef.current;
     const measure = measureRef.current;
-    if (!container || !measure) {
+    if (!agent-execution-module || !measure) {
       return;
     }
 
     const widths = Array.from(measure.children).map(
       (child) => (child as HTMLElement).offsetWidth,
     );
-    setVisibleCount(computeVisibleTagChipCount(widths, container.clientWidth));
+    setVisibleCount(computeVisibleTagChipCount(widths, agent-execution-module.clientWidth));
   }, []);
 
   const measurePopover = React.useCallback(() => {
@@ -161,13 +161,13 @@ export function ConversationTagChips({ tags }: ConversationTagChipsProps) {
   }, [language, recomputeVisibleCount]);
 
   React.useEffect(() => {
-    const container = containerRef.current;
-    if (!container || typeof ResizeObserver === "undefined") {
+    const agent-execution-module = agent-execution-moduleRef.current;
+    if (!agent-execution-module || typeof ResizeObserver === "undefined") {
       return undefined;
     }
 
     const observer = new ResizeObserver(() => recomputeVisibleCount());
-    observer.observe(container);
+    observer.observe(agent-execution-module);
     return () => observer.disconnect();
   }, [recomputeVisibleCount]);
 
@@ -256,7 +256,7 @@ export function ConversationTagChips({ tags }: ConversationTagChipsProps) {
       </div>
 
       <div
-        ref={containerRef}
+        ref={agent-execution-moduleRef}
         data-testid="conversation-card-tag-row"
         className="flex w-full min-w-0 max-w-full flex-nowrap items-center gap-1 overflow-hidden"
       >

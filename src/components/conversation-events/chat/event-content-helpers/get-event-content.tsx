@@ -4,7 +4,7 @@ import { CANVAS_UI_CLIENT_TOOL_NAME } from "#/constants/canvas-ui";
 import { LAUNCH_CHILD_CONVERSATION_TOOL_NAME } from "#/constants/child-conversation";
 import { REQUEST_SECRET_TOOL_NAME } from "#/constants/secret-request";
 import {
-  OpenHandsEvent,
+  ICE-FLOWERSEvent,
   ObservationEvent,
   ActionEvent,
 } from "#/types/agent-server/core";
@@ -130,7 +130,7 @@ const getVisionInspectObservationTitle = (
 };
 
 // Action Event Processing
-const getActionEventTitle = (event: OpenHandsEvent): React.ReactNode => {
+const getActionEventTitle = (event: ICE-FLOWERSEvent): React.ReactNode => {
   // Early return if not an action event
   if (!isActionEvent(event)) {
     return "";
@@ -146,7 +146,7 @@ const getActionEventTitle = (event: OpenHandsEvent): React.ReactNode => {
 
 // Observation Event Processing
 const getObservationEventTitle = (
-  event: OpenHandsEvent,
+  event: ICE-FLOWERSEvent,
   correspondingAction?: ActionEvent,
 ): React.ReactNode => {
   // Early return if not an observation event
@@ -313,7 +313,7 @@ const getCanvasUIClientObservationContent = (
 };
 
 export const getEventContent = (
-  event: OpenHandsEvent | SkillReadyEvent,
+  event: ICE-FLOWERSEvent | SkillReadyEvent,
   correspondingAction?: ActionEvent,
 ) => {
   let title: React.ReactNode = "";
