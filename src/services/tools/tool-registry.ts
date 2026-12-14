@@ -1,6 +1,7 @@
 // src/services/tools/tool-registry.ts
 import { webSearchTool } from "./search";
 import { securityScanTool } from "./security-scanner";
+import { autonomousMissionTool } from "./autonomous-mission";
 
 // Manifest semua tool yang tersedia
 export const TOOL_REGISTRY = {
@@ -12,5 +13,8 @@ export const TOOL_REGISTRY = {
     description: "Memindai file atau link untuk deteksi malware/phishing.",
     execute: securityScanTool,
   },
-  // Nanti tambah tool hacking lain di sini, AI otomatis tau cara makenya
+  autonomous_mission: {
+    description: "Menganalisa misi dan mengeksekusi rangkaian tools secara otonom untuk mencapai tujuan.",
+    execute: autonomousMissionTool,
+  }
 };
