@@ -2,6 +2,7 @@
 import { webSearchTool } from "./search";
 import { securityScanTool } from "./security-scanner";
 import { autonomousMissionTool } from "./autonomous-mission";
+import { selfProvisionTool } from "./self-provision";
 
 // Manifest semua tool yang tersedia
 export const TOOL_REGISTRY = {
@@ -16,5 +17,9 @@ export const TOOL_REGISTRY = {
   autonomous_mission: {
     description: "Menganalisa misi dan mengeksekusi rangkaian tools secara otonom untuk mencapai tujuan.",
     execute: autonomousMissionTool,
+  },
+  self_provision: {
+    description: "Menambahkan alat/integrasi baru secara otonom ke sistem.",
+    execute: selfProvisionTool,
   }
 };
