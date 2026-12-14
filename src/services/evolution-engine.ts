@@ -21,6 +21,11 @@ export class EvolutionEngine {
     // Integrasi ke LLM untuk meminta saran peningkatan skill/perubahan taktis
   }
 
+  public async learnFromExperience(experience: any) {
+    console.log("[EVOLUTION] Menyerap pengalaman baru:", experience);
+    // Logika pembelajaran (update vector db / system prompt)
+  }
+
   /**
    * Menginstal skill baru hasil evolusi AI secara aman
    */
