@@ -1,0 +1,7 @@
+{
+  "servers": [
+    { "command": "npx", "args": ["-y", "@modelcontextprotocol/server-github"] },
+    { "command": "node", "args": ["./src/mcp-servers/tradingview-bridge.js"] },
+    { "command": "node", "args": ["./src/mcp-servers/wa-ig-bridge.js"] }
+  ]
+}
