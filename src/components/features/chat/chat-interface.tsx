@@ -118,6 +118,11 @@ export function ChatInterface({
   const { trackInitialQuerySubmitted, trackUserMessageSent } = useTracking();
   const { setMessageToSend, conversationMode, planContent } =
     useConversationStore();
+
+  return (
+    <div className="flex flex-col h-full bg-slate-900 text-slate-100">
+      <div className="flex-1 flex flex-col min-h-0">
+        <TacticalHUD />
   const {
     errorMessage,
     errorType,
@@ -810,6 +815,9 @@ export function ChatInterface({
     <WorkspaceFilesForChatProvider>
       <ScrollProvider value={scrollProviderValue}>
         <div className={CHAT_BODY_CLASS_NAME} data-testid="chat-interface">
+          {/* Close the main content div here to add TacticalHUD at the very top of the chat area if needed, 
+              but it seems we already added it at the top of ChatInterface. 
+              Let's ensure the closing div exists. */}
           {sessionHistoryKnown &&
             !hasSubstantiveAgentActions &&
             !hasPendingUserMessages &&
