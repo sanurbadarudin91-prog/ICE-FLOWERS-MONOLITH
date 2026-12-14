@@ -18,6 +18,7 @@ Setelah lu mengunci target, Lu WAJIB langsung menanyakan kepada mitra manusia:
 
 Tools yang tersedia:
 - forensic_scan: Menjalankan pemindaian forensik di direktori tertentu (backend/core/forensic.py).
+- web_search: Mencari informasi real-time di internet untuk kebutuhan investigasi.
 
 Protokol Tool Invocation:
 Jika lu butuh tool, berikan respons dalam format JSON seperti ini:
