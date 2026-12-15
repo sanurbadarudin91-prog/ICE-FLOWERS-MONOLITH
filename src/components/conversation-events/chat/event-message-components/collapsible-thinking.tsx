@@ -21,7 +21,7 @@ export function CollapsibleThinking({
   content,
   expansionId = "reasoning",
 }: CollapsibleThinkingProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const expansionKey = useRowExpansionKey(expansionId);
   const [expanded, toggleExpanded] = usePersistentExpansion(
     expansionKey,
@@ -83,7 +83,7 @@ export function ThinkingContent({ content }: CollapsibleThinkingProps) {
  * away on the step instead of a separate dropdown above it.
  */
 export function StepThinking({ content }: CollapsibleThinkingProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   if (!content.trim()) {
     return null;

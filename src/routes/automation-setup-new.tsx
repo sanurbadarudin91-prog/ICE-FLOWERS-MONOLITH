@@ -36,7 +36,7 @@ const BLANK_DRAFT: AutomationSetupDraft = { prompt: "", kind: "prompt" };
  * the conversation and reveals the agent.
  */
 export default function AutomationSetupNew() {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const [searchParams] = useSearchParams();
   const factoryContext = useFactoryContext();
   const automationId = searchParams.get("automationId")?.trim() ?? "";

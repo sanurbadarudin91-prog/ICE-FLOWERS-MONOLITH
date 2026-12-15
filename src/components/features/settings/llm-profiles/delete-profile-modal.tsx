@@ -23,7 +23,7 @@ export function DeleteProfileModal({
   onClose,
   onDeleted,
 }: DeleteProfileModalProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const deleteProfile = useDeleteLlmProfile();
   const cancelButtonRef = useRef<HTMLButtonElement>(null);
 

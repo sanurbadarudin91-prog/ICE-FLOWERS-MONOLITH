@@ -2,7 +2,7 @@ import {
   AgentServerClient,
   CanvasExtensionsClient,
   CloudClient,
-} from "@openhands/typescript-client/clients";
+} from "@ice-flowers/typescript-client/clients";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import CanvasExtensionsService, {
   CanvasExtensionsUnsupportedError,
@@ -15,7 +15,7 @@ import {
 import type { Backend } from "#/api/backend-registry/types";
 import type { InstalledCanvasExtensionInfo } from "#/types/canvas-extension";
 
-vi.mock("@openhands/typescript-client/clients", () => ({
+vi.mock("@ice-flowers/typescript-client/clients", () => ({
   AgentServerClient: vi.fn(),
   CanvasExtensionsClient: vi.fn(),
   CloudClient: vi.fn(),

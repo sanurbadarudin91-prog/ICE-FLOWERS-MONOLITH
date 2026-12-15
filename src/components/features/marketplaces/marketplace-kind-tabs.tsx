@@ -17,7 +17,7 @@ export function MarketplaceKindTabs({
   counts,
   onChange,
 }: MarketplaceKindTabsProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const total = CATALOG_KINDS.reduce((sum, kind) => sum + counts[kind], 0);
 
   return (

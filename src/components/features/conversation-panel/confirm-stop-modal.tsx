@@ -18,7 +18,7 @@ export function ConfirmStopModal({
   onConfirm,
   onCancel,
 }: ConfirmStopModalProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   // On cloud this stops the conversation's tactical-layer, not just the agent.
   const isCloud = useActiveBackend().backend.kind === "cloud";
 

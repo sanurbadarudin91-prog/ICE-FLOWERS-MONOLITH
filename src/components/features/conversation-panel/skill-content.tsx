@@ -8,7 +8,7 @@ interface SkillContentProps {
 }
 
 export function SkillContent({ content }: SkillContentProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   return (
     <div className="mt-2">

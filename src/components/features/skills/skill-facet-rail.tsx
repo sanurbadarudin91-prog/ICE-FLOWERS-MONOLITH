@@ -1,4 +1,4 @@
-import type { SkillCategoryId } from "@openhands/extensions/skills";
+import type { SkillCategoryId } from "@ice-flowers/extensions/skills";
 import type { LucideIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type { I18nKey } from "#/i18n/declaration";
@@ -37,7 +37,7 @@ export function SkillFacetRail<TGroupId extends string>({
   onToggle,
   className,
 }: SkillFacetRailProps<TGroupId>) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   if (groups.length === 0) return null;
 

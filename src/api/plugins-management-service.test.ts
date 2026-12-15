@@ -1,4 +1,4 @@
-import { PluginsClient } from "@openhands/typescript-client/clients";
+import { PluginsClient } from "@ice-flowers/typescript-client/clients";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   __resetActiveStoreForTests,
@@ -8,7 +8,7 @@ import {
 import type { Backend } from "#/api/backend-registry/types";
 import PluginsManagementService from "#/api/plugins-management-service";
 
-vi.mock("@openhands/typescript-client/clients", () => ({
+vi.mock("@ice-flowers/typescript-client/clients", () => ({
   PluginsClient: vi.fn(),
 }));
 
@@ -59,7 +59,7 @@ const installedPlugin = {
   resolved_ref: null,
   repo_path: "plugins/demo-plugin",
   installed_at: "2026-06-01T00:00:00Z",
-  install_path: "/home/.openhands/plugins/installed/demo-plugin",
+  install_path: "/home/.ice-flowers/plugins/installed/demo-plugin",
 };
 
 describe("PluginsManagementService", () => {

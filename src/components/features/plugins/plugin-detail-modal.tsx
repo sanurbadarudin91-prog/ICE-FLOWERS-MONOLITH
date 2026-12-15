@@ -34,7 +34,7 @@ export function PluginDetailModal({
   onClose,
   onStartConversation,
 }: PluginDetailModalProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const actionsDisabled = isDisabled || isBusy;
 
   return (

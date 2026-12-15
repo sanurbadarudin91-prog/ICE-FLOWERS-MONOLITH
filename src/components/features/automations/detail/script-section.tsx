@@ -60,7 +60,7 @@ function ScriptFile({
   entry: TarEntry;
   isEntrypoint: boolean;
 }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const [isOpen, setIsOpen] = useState(false);
   const isBinary = entry.text === null;
 
@@ -111,7 +111,7 @@ function ScriptFile({
  * download. Each file opens to its source on demand.
  */
 export function ScriptBody({ automation }: ScriptBodyProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const {
     data: allEntries,
     isPending,

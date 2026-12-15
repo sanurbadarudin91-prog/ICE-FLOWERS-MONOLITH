@@ -39,7 +39,7 @@ const CUTOFF_HEADER = "# exclude-newer: ";
 /**
  * What the default launch commands ask uvx to install.
  *
- * @returns {string[]} requirement specifiers, e.g. "openhands-sdk==1.2.3"
+ * @returns {string[]} requirement specifiers, e.g. "ice-flowers-sdk==1.2.3"
  */
 export function launchRequirements() {
   // An empty uv version: the commands are only read here, never run.

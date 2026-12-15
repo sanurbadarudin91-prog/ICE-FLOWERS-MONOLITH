@@ -108,7 +108,7 @@ export function DiffView({
   oldText: string;
   newText: string;
 }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const rows = computeLineDiff(oldText, newText);
   const truncated = rows.length > MAX_ROWS;
   const shown = truncated ? rows.slice(0, MAX_ROWS) : rows;

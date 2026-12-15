@@ -1,5 +1,5 @@
 const AUTOMATION_SETUP_HANDOFFS_STORAGE_KEY =
-  "openhands-automation-setup-handoffs";
+  "ice-flowers-automation-setup-handoffs";
 
 function readHandoffs(): Record<string, true> {
   if (typeof window === "undefined") return {};

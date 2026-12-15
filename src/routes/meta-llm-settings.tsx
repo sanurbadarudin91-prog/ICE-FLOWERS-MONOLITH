@@ -15,7 +15,7 @@ import { I18nKey } from "#/i18n/declaration";
  * Note: This is a route file, only the router should import the default export.
  */
 export default function MetaLlmSettingsRoute() {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { backend, orgId } = useActiveBackend();
 
   if (backend.kind === "local") return <Navigate to="/agents" replace />;

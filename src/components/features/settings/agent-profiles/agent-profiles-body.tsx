@@ -36,7 +36,7 @@ export function AgentProfilesBody({
   onDelete,
   isActivating,
 }: AgentProfilesBodyProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   if (isLoading) {
     return (

@@ -5,7 +5,7 @@ import { CreateInstructions } from "./create-instructions";
 import { RecommendedAutomationsLauncher } from "./recommended-automations-launcher";
 
 export function EmptyState() {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   return (
     <div

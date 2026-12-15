@@ -57,7 +57,7 @@ export const useSecretRequestStore = create<
       },
     }),
     {
-      name: "openhands-pending-secret-requests",
+      name: "ice-flowers-pending-secret-requests",
       storage: createJSONStorage(() => localStorage),
     },
   ),

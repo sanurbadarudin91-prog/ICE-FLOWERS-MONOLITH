@@ -115,7 +115,7 @@ const getSchemaUnavailableMessage = (
   }
 
   if (error.response?.status === 404) {
-    return `${fallbackMessage} This backend does not expose /api/settings/* schema endpoints. Upgrade to a recent openhands-agent-server release.`;
+    return `${fallbackMessage} This backend does not expose /api/settings/* schema endpoints. Upgrade to a recent ice-flowers-agent-server release.`;
   }
 
   return fallbackMessage;
@@ -256,7 +256,7 @@ export function SdkSectionPage({
   onSaveControlChange?: (control: SdkSectionSaveControl) => void;
   testId?: string;
 }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { mutate: saveSettings, isPending } = useSaveSettings(scope);
   const { data: settings, isLoading, isFetching } = useSettings(scope);
   const agentSchemaQuery = useAgentSettingsSchema(
@@ -319,7 +319,7 @@ export function SdkSectionPage({
         const sectionSet = new Set(src.sectionKeys);
         // The agent schema can carry more than one section per key — e.g. the
         // combined AgentSettings schema emits an "llm" section for both the
-        // "openhands" and "acp" variants. Only the first (openhands) is used,
+        // "ice-flowers" and "acp" variants. Only the first (ice-flowers) is used,
         // so keep the first section per key; otherwise every field renders
         // twice and React sees duplicate section keys.
         const seenKeys = new Set<string>();

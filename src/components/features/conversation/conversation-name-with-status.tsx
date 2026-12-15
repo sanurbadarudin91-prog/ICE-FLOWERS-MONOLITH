@@ -26,7 +26,7 @@ import {
 import { I18nKey } from "#/i18n/declaration";
 
 export function ConversationNameWithStatus() {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { conversationId } = useConversationId();
   const launchError = useConversationLaunchStore((state) =>
     conversationId ? state.launches[conversationId]?.error : undefined,

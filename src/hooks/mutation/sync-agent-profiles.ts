@@ -1,5 +1,5 @@
 import type { QueryClient } from "@tanstack/react-query";
-import { HttpError } from "@openhands/typescript-client";
+import { HttpError } from "@ice-flowers/typescript-client";
 import AgentProfilesService, {
   WELL_KNOWN_DEFAULT_AGENT_PROFILE_NAME,
   type AgentProfile,
@@ -163,7 +163,7 @@ export function updateEveryAgentProfile(
 export const routerDetached =
   (name: string): ProfileChange =>
   (profile) =>
-    profile.agent_kind === "openhands" &&
+    profile.agent_kind === "ice-flowers" &&
     (profile as { meta_profile_ref?: string | null }).meta_profile_ref === name
       ? ({
           meta_profile_ref: null,
@@ -194,7 +194,7 @@ export const mcpServerRemoved =
 export const withSkillSelection =
   (selection: SkillEnablement): ProfileChange =>
   (profile) => {
-    if (profile.agent_kind !== "openhands") return null;
+    if (profile.agent_kind !== "ice-flowers") return null;
     return sameSkillSelection(profileSkillEnablement(profile), selection)
       ? null
       : toProfileSkillFields(selection);
@@ -222,7 +222,7 @@ function addAvailableLlmRef(
 export const llmProfileMovedOff =
   (from: string, to: string): ProfileChange =>
   (profile) => {
-    if (profile.agent_kind !== "openhands") return null;
+    if (profile.agent_kind !== "ice-flowers") return null;
     const changes: Partial<typeof profile> = {};
     if (profile.llm_profile_ref === from) changes.llm_profile_ref = to;
     const available = replaceAvailableLlmRef(
@@ -237,7 +237,7 @@ export const llmProfileMovedOff =
 export const llmProfileMirrored =
   (name: string): ProfileChange =>
   (profile) => {
-    if (profile.agent_kind !== "openhands") return null;
+    if (profile.agent_kind !== "ice-flowers") return null;
     const changes: Partial<typeof profile> = {};
     if (profile.llm_profile_ref !== name) changes.llm_profile_ref = name;
     const available = addAvailableLlmRef(
@@ -278,7 +278,7 @@ export async function applyDefaultAgentProfileToGlobal(
   const settings = await getSettingsQueryFn();
   const writes: Promise<unknown>[] = [];
 
-  if (input.agent_kind === "openhands" && input.llm_profile_ref) {
+  if (input.agent_kind === "ice-flowers" && input.llm_profile_ref) {
     const { active_profile: active } = await ProfilesService.listProfiles();
     if (active !== input.llm_profile_ref) {
       writes.push(ProfilesService.activateProfile(input.llm_profile_ref));

@@ -2,7 +2,7 @@ import {
   AgentServerClient,
   CanvasExtensionsClient,
   type AgentServerCanvasBackendStatusResponse,
-} from "@openhands/typescript-client/clients";
+} from "@ice-flowers/typescript-client/clients";
 import { getAgentServerClientOptions } from "#/api/agent-server-client-options";
 import { isSdkHttpStatusError } from "#/api/agent-server-compatibility";
 import { activeOrgForBackend } from "#/api/cloud/client";

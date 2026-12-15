@@ -10,7 +10,7 @@ interface ModelBreakdownProps {
 
 /** Per-model rows under Total Cost, so the total can be attributed. */
 export function ModelBreakdown({ entries }: ModelBreakdownProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   if (entries.length === 0) {
     return null;

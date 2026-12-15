@@ -6,13 +6,13 @@ import {
   type MCPConfig,
   type ModelRouterStatus,
   type VSCodeStatusResponse,
-} from "@openhands/typescript-client";
+} from "@ice-flowers/typescript-client";
 import {
   ConversationClient,
   FileClient,
   ProfilesClient,
   VSCodeClient,
-} from "@openhands/typescript-client/clients";
+} from "@ice-flowers/typescript-client/clients";
 import { randomUUID } from "#/utils/random-uuid";
 import { getEditorToken } from "#/utils/vscode-url-helper";
 import { isICE-FLOWERSProviderModel } from "#/utils/format-model-name";
@@ -1081,12 +1081,12 @@ class AgentServerConversationService {
         parentConversationId,
         executionRuntime,
         // Pin the planner to the parent's own current model. Only meaningful
-        // for "openhands"-kind parents: an ACP parent's active_profile is a
+        // for "ice-flowers"-kind parents: an ACP parent's active_profile is a
         // stale launch-time snapshot (/model is a no-op for ACP), not a live
         // value, so treating it as authoritative would pin the planner to
         // the wrong model instead of falling through to global settings.
         parentActiveProfileName:
-          parent?.agent_kind === "openhands"
+          parent?.agent_kind === "ice-flowers"
             ? (parent?.active_profile ?? null)
             : null,
         // Fallback when active_profile can't be resolved (e.g. an ACP parent).
@@ -1361,7 +1361,7 @@ class AgentServerConversationService {
 
   /**
    * Hooks of the workspace a local conversation runs in, re-read on each call
-   * so the dialog's Refresh picks up `.openhands/hooks.json` edits. Cloud has
+   * so the dialog's Refresh picks up `.ice-flowers/hooks.json` edits. Cloud has
    * no per-conversation hooks route, so it keeps an empty list.
    */
   static async getHooks(conversationId: string): Promise<GetHooksResponse> {

@@ -123,7 +123,7 @@ function ErrorDisplay({
   onGoHome: () => void;
   onTryAgain?: () => void;
 }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   const errorMessages: Record<ErrorType, string> = {
     no_plugins: t(I18nKey.LAUNCH$ERROR_NO_PLUGINS),
@@ -186,7 +186,7 @@ function MessageLaunchModal({
   onStartConversation: (initialMessage: string) => void;
   onClose: () => void;
 }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   return (
     <ModalBackdrop onClose={onClose}>
@@ -228,7 +228,7 @@ export default function LaunchRoute() {
   const { backend } = useActiveBackend();
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const createConversation = useCreateConversation();
 
   const [creationError, setCreationError] = React.useState<string | null>(null);

@@ -10,7 +10,7 @@ import { BackLink } from "#/components/features/automations/detail/back-link";
  * backend.
  */
 export function GitSyncUnsupportedState() {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   return (
     <div className="flex flex-col items-center justify-center py-20">

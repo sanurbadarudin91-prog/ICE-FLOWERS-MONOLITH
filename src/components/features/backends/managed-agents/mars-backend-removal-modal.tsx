@@ -32,7 +32,7 @@ export function MarsBackendRemovalModal({
   onRemove,
   onCancel,
 }: MarsBackendRemovalModalProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const queryClient = useQueryClient();
   const [isStopping, setIsStopping] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);

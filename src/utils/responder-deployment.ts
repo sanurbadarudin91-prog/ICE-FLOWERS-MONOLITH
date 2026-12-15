@@ -1,4 +1,4 @@
-import type { RecommendedAutomation } from "@openhands/extensions/automations";
+import type { RecommendedAutomation } from "@ice-flowers/extensions/automations";
 import { I18nKey } from "#/i18n/declaration";
 import { getResponderIntegrationIds } from "#/manifests/automation-interface";
 import { getRequiredIntegrationIds } from "#/utils/automation-catalog";
@@ -24,11 +24,11 @@ export function isResponderAutomation(
 }
 
 /**
- * Where a responder runs. Only `local` and `openhands-cloud` are wired today;
+ * Where a responder runs. Only `local` and `ice-flowers-cloud` are wired today;
  * `user-cloud` is reserved for a future remote-deployment target.
  */
 export type ResponderDeploymentTarget =
-  "local" | "user-cloud" | "openhands-cloud";
+  "local" | "user-cloud" | "ice-flowers-cloud";
 
 /** What the launcher should do when an option's primary action fires. */
 export type ResponderDeploymentAction =
@@ -66,15 +66,15 @@ export function resolveResponderDeploymentOption(
         primaryActionTestId: "responder-deployment-continue-local",
         action: { kind: "launch-local" },
       };
-    case "openhands-cloud":
+    case "ice-flowers-cloud":
       return {
         target,
-        testId: "responder-deployment-option-openhands-cloud",
+        testId: "responder-deployment-option-ice-flowers-cloud",
         titleKey: I18nKey.RESPONDER_DEPLOYMENT$OPENHANDS_CLOUD_TITLE,
         descriptionKey:
           I18nKey.RESPONDER_DEPLOYMENT$OPENHANDS_CLOUD_DESCRIPTION,
         primaryActionKey: I18nKey.RESPONDER_DEPLOYMENT$OPENHANDS_CLOUD_ACTION,
-        primaryActionTestId: "responder-deployment-open-openhands-cloud",
+        primaryActionTestId: "responder-deployment-open-ice-flowers-cloud",
         action: { kind: "open-url", url: OPENHANDS_CLOUD_INTEGRATIONS_URL },
       };
     case "user-cloud":
@@ -88,4 +88,4 @@ export function resolveResponderDeploymentOption(
 
 /** Targets the modal renders today, in display order (excludes `user-cloud`). */
 export const VISIBLE_RESPONDER_DEPLOYMENT_TARGETS: ResponderDeploymentTarget[] =
-  ["local", "openhands-cloud"];
+  ["local", "ice-flowers-cloud"];

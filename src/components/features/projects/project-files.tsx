@@ -29,7 +29,7 @@ function Provenance({
   artifact: ProjectArtifact;
   titles: Map<string, string>;
 }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   if (artifact.source === "user") {
     return <span>{t(I18nKey.PROJECTS$FILE_FROM_YOU)}</span>;
   }
@@ -61,7 +61,7 @@ function TextPreview({
   projectId: string;
   artifact: ProjectArtifact;
 }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { data, isLoading, isError } = useProjectArtifactText(
     projectId,
     artifact.name,
@@ -110,7 +110,7 @@ function MediaPreview({
   artifact: ProjectArtifact;
   kind: "image" | "pdf";
 }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { data, isLoading, isError } = useProjectArtifactBlob(
     projectId,
     artifact.name,
@@ -164,7 +164,7 @@ export function ProjectFilePreview({
   projectId: string;
   artifact: ProjectArtifact;
 }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const kind = projectArtifactKind(artifact.name);
   if (kind === "text") {
     return <TextPreview projectId={projectId} artifact={artifact} />;
@@ -197,7 +197,7 @@ export function ProjectFiles({
   projectId: string;
   titles: Map<string, string>;
 }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const queryClient = useQueryClient();
   const { backend } = useActiveBackend();
   const { data: artifacts, isError } = useProjectArtifacts(projectId);

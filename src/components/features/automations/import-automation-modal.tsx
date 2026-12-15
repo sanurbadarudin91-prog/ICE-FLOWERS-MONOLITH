@@ -39,7 +39,7 @@ function takeDroppedFile(event: DragEvent<HTMLElement>): File | null {
 }
 
 function ImportAutomationPicker({ onFile }: { onFile: (file: File) => void }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const inputRef = useRef<HTMLInputElement>(null);
   const [isDragging, setIsDragging] = useState(false);
 
@@ -141,7 +141,7 @@ export function ImportAutomationModal({
   onImport,
   onFile,
 }: ImportAutomationModalProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   if (!isOpen) return null;
 

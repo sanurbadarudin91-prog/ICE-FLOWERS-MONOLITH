@@ -19,7 +19,7 @@ import {
  */
 export function useInstallPlugin() {
   const queryClient = useQueryClient();
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   return useMutation({
     // This hook toasts the server's reason itself; skip the global toast.

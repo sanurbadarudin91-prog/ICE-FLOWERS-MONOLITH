@@ -55,7 +55,7 @@ function UpdateCommandTabIcon({ tab }: { tab: UpdateCommandTab }) {
 }
 
 function UpdateCommandTabs() {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const [selectedTab, setSelectedTab] = useState<UpdateCommandTab>("npm");
   const [copied, setCopied] = useState(false);
   const copiedTimeoutRef = useRef<number | null>(null);
@@ -169,7 +169,7 @@ function AgentCanvasUpdateModal({
   upToDate,
   onCheckForUpdates,
 }: AgentCanvasUpdateModalProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   return (
     <ModalBackdrop onClose={onClose}>
@@ -303,7 +303,7 @@ interface AgentCanvasUpdateCardProps {
 export function AgentCanvasUpdateCard({
   hideWhenUpToDate = false,
 }: AgentCanvasUpdateCardProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const [isModalOpen, setIsModalOpen] = useState(false);
   const isLockedToCloud = getLockedCloudHost() !== null;
   const latestVersionQuery = useLatestAgentCanvasVersion({

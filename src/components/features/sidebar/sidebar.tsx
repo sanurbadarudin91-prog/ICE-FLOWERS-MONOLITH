@@ -67,7 +67,7 @@ function MobileSidebarDrawer({
   onClose: () => void;
   railBodyProps: MobileSidebarDrawerRailBodyProps;
 }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const focus = useModalFocus<HTMLElement>({ elevated: false });
   const handleKeyDown = React.useCallback(
     (event: React.KeyboardEvent) => {
@@ -108,7 +108,7 @@ function MobileSidebarDrawer({
 }
 
 export function Sidebar() {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { currentPath } = useNavigation();
   const { data: config } = useConfig();
   const {

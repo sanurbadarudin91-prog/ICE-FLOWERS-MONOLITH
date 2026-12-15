@@ -1,7 +1,7 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
 import { SmilePlus } from "lucide-react";
-import type { ReactionEmoji } from "@openhands/typescript-client";
+import type { ReactionEmoji } from "@ice-flowers/typescript-client";
 import { useShallow } from "zustand/react/shallow";
 import { conversationReactionsService } from "#/api/conversation-reactions-service/conversation-reactions-service.api";
 import { useOptionalConversationId } from "#/hooks/use-conversation-id";
@@ -153,7 +153,7 @@ export function MessageReactions({
 }: {
   state: MessageReactionState;
 }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const [pickerOpen, setPickerOpen] = React.useState(false);
   const [pending, setPending] = React.useState(false);
   const triggerRef = React.useRef<HTMLButtonElement>(null);

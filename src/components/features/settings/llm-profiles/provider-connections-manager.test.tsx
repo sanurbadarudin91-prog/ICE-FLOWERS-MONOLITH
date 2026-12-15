@@ -20,7 +20,7 @@ vi.mock("#/hooks/query/use-search-providers", () => ({
     data: [
       { name: "openai", verified: true },
       { name: "anthropic", verified: true },
-      { name: "openhands", verified: true },
+      { name: "ice-flowers", verified: true },
       { name: "azure", verified: false },
     ],
   }),

@@ -114,20 +114,20 @@ async function migrateDefaultAgentProfile(): Promise<true> {
   const hasICE-FLOWERSDefault = profiles.some(
     (profile) =>
       profile.name === WELL_KNOWN_DEFAULT_AGENT_PROFILE_NAME &&
-      profile.agent_kind === "openhands",
+      profile.agent_kind === "ice-flowers",
   );
   if (hasICE-FLOWERSDefault) {
     const { profile } = await AgentProfilesService.getProfile(
       WELL_KNOWN_DEFAULT_AGENT_PROFILE_NAME,
     );
-    if (profile.agent_kind === "openhands") {
+    if (profile.agent_kind === "ice-flowers") {
       const activeLlm = await ProfilesService.listProfiles()
         .then((list) => list.active_profile)
         .catch(() => null);
       await AgentProfilesService.saveProfile(
         WELL_KNOWN_DEFAULT_AGENT_PROFILE_NAME,
         mergeAgentProfileSaveInput(profile, {
-          agent_kind: "openhands",
+          agent_kind: "ice-flowers",
           ...buildDefaultProfileMigration(settings),
           mcp_server_refs: null,
           secret_refs: null,

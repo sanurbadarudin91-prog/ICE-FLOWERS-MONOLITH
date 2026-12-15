@@ -53,7 +53,7 @@ export function VerificationSettingsScreen({
 
 /** Locally each agent profile owns the critic's behavior; its API key stays here. */
 function GlobalVerificationSettingsScreen() {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { data: settings } = useSettings();
   const { data: schema } = useAgentSettingsSchema(
     settings?.agent_settings_schema,

@@ -90,7 +90,7 @@ export function CloudNewConversationMenu({
   popoverTestId = "new-conversation-popover",
   useFixedPlacement = false,
 }: CloudNewConversationMenuProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { navigate } = useNavigation();
 
   const { options } = useGitProviderOptions();

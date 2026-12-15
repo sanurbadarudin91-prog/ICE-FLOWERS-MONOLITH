@@ -15,7 +15,7 @@ export function ProjectBadge({
 }: {
   tags?: Record<string, string> | null;
 }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { names, enabled } = useProjectNames();
   const projectId = tags?.project;
   if (!enabled || !projectId) return null;

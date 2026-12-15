@@ -29,7 +29,7 @@ export function WorkspaceModeSelector({
   disabled = false,
   testId = "workspace-mode-selector",
 }: WorkspaceModeSelectorProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const [open, setOpen] = useState(false);
   const agent-execution-moduleRef = useRef<HTMLDivElement>(null);
   const label = t(getWorkspaceModeI18nKey(value, backendKind));

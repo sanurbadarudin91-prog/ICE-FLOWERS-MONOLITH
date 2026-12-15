@@ -34,7 +34,7 @@ export function ServerStatusContextMenu({
   isPausing = false,
   ignoreOutsideClickRef,
 }: ServerStatusContextMenuProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const isCloud = useActiveBackend().backend.kind === "cloud";
   const ref = useClickOutsideElement<HTMLUListElement>(
     onClose,

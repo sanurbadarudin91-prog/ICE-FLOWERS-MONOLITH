@@ -87,7 +87,7 @@ const TONE_CLASSES: Record<LicenseBannerTone, string> = {
  * instance's license enforcement is off, or when there is nothing to report.
  */
 export function LicenseBanner() {
-  const { t, i18n } = useTranslation("openhands");
+  const { t, i18n } = useTranslation("ice-flowers");
   const { data: status } = useCloudLicenseStatus();
 
   const message = getLicenseBannerMessage(status);

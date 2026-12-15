@@ -44,7 +44,7 @@ export function AppSettingsScreen() {
 }
 
 function AppSettingsForm() {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   const { mutate: saveSettings, isPending } = useSaveSettings();
   const { data: settings, isLoading } = useSettings();

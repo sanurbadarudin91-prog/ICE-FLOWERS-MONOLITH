@@ -16,7 +16,7 @@ export function ImagePreview({
   onRemove,
   size = "small",
 }: ImagePreviewProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const [isExpanded, setIsExpanded] = React.useState(false);
 
   return (

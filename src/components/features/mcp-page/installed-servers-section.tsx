@@ -31,7 +31,7 @@ export function InstalledServersSection({
   onEdit,
   onToggleEnabled,
 }: InstalledServersSectionProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   const isEmpty = servers.length === 0;
 

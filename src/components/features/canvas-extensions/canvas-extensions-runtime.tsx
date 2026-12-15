@@ -118,7 +118,7 @@ export function CanvasExtensionsRuntimeProvider({
 }: CanvasExtensionsRuntimeProviderProps) {
   const active = useActiveBackend();
   const navigate = useNavigate();
-  const { t, i18n } = useTranslation("openhands");
+  const { t, i18n } = useTranslation("ice-flowers");
   const query = useCanvasExtensions();
   const [pages, setPages] = React.useState<RegisteredCanvasExtensionPage[]>([]);
   const [errors, setErrors] = React.useState<ReadonlyMap<string, string>>(

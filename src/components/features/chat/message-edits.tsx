@@ -40,7 +40,7 @@ export function useMessageEdit(
 
 /** The small "edited" mark under a message the agent edited. */
 export function MessageEditedMark() {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   return (
     <span
       data-testid="message-edited"

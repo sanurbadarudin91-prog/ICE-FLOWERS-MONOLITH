@@ -1,11 +1,11 @@
-import { SKILLS_CATALOG } from "@openhands/extensions/skills";
+import { SKILLS_CATALOG } from "@ice-flowers/extensions/skills";
 import {
   INTEGRATION_CATALOG,
   type IntegrationCatalogEntry,
-} from "@openhands/extensions/integrations";
-import { AUTOMATION_CATALOG } from "@openhands/extensions/automations";
-import { APPS_CATALOG } from "@openhands/extensions/apps";
-import openhandsMarketplace from "@openhands/extensions/marketplaces/openhands-extensions.json";
+} from "@ice-flowers/extensions/integrations";
+import { AUTOMATION_CATALOG } from "@ice-flowers/extensions/automations";
+import { APPS_CATALOG } from "@ice-flowers/extensions/apps";
+import ice-flowersMarketplace from "@ice-flowers/extensions/marketplaces/ice-flowers-extensions.json";
 import {
   getRequiredBuiltInIntegrations,
   getRequiredIntegrationIds,
@@ -13,7 +13,7 @@ import {
 import { getMcpMarketplaceCatalog } from "#/utils/mcp-marketplace-utils";
 import type { CatalogEntry, CatalogInstallSource } from "#/types/marketplaces";
 
-const DEFAULT_MARKETPLACE_NAME = "openhands-extensions";
+const DEFAULT_MARKETPLACE_NAME = "ice-flowers-extensions";
 const DEFAULT_MARKETPLACE_SOURCE = "github:ICE-FLOWERS/extensions";
 
 type DraftEntry = Omit<CatalogEntry, "id" | "marketplace" | "tags"> & {
@@ -58,7 +58,7 @@ const base = {
 } satisfies Partial<DraftEntry>;
 
 /**
- * The ICE-FLOWERS extensions marketplace, read from the `@openhands/extensions`
+ * The ICE-FLOWERS extensions marketplace, read from the `@ice-flowers/extensions`
  * package Canvas ships, in the shape of an agent-server catalog entry. It works
  * offline and on every backend.
  */
@@ -92,7 +92,7 @@ export function buildDefaultMarketplaceCatalog(): CatalogEntry[] {
     }),
   );
 
-  const plugins = openhandsMarketplace.plugins
+  const plugins = ice-flowersMarketplace.plugins
     .filter((plugin) => String(plugin.source).startsWith("./plugins/"))
     .map((plugin) =>
       finish({

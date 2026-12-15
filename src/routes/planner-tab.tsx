@@ -13,7 +13,7 @@ import { useActiveConversation } from "#/hooks/query/use-active-conversation";
 import { useReadConversationFile } from "#/hooks/mutation/use-read-conversation-file";
 
 function PlannerTab() {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const scrollRef = React.useRef<HTMLDivElement>(null);
   const {
     scrollRef: scrollContainerRef,

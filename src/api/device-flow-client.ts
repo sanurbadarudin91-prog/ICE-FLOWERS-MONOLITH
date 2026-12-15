@@ -1,18 +1,18 @@
 import {
   pollForToken as sdkPollForToken,
   startDeviceFlow as sdkStartDeviceFlow,
-} from "@openhands/typescript-client/client/device-flow-client";
+} from "@ice-flowers/typescript-client/client/device-flow-client";
 import type {
   DeviceAuthorizationResponse,
   DeviceTokenResponse,
   PollDeviceTokenOptions,
-} from "@openhands/typescript-client/client/device-flow-client";
+} from "@ice-flowers/typescript-client/client/device-flow-client";
 import { AGENT_CANVAS_CLIENT_HEADERS } from "./client-source";
 
 export {
   DeviceFlowError,
   isICE-FLOWERSCloudHost,
-} from "@openhands/typescript-client/client/device-flow-client";
+} from "@ice-flowers/typescript-client/client/device-flow-client";
 
 export function startDeviceFlow(
   host: string,
@@ -34,4 +34,4 @@ export function pollForToken(
 export type {
   DeviceAuthorizationResponse,
   DeviceTokenResponse,
-} from "@openhands/typescript-client/client/device-flow-client";
+} from "@ice-flowers/typescript-client/client/device-flow-client";

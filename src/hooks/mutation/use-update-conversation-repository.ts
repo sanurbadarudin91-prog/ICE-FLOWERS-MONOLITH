@@ -23,7 +23,7 @@ interface UpdateRepositoryVariables {
 
 export const useUpdateConversationRepository = () => {
   const queryClient = useQueryClient();
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   return useMutation({
     mutationFn: (variables: UpdateRepositoryVariables) =>

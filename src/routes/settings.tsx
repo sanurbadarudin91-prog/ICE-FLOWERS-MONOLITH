@@ -53,7 +53,7 @@ export const clientLoader = async ({ request }: Route.ClientLoaderArgs) => {
 };
 
 function SettingsScreen() {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const location = useLocation();
   const matches = useMatches();
   const navItems = useSettingsNavItems();

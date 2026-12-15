@@ -1,7 +1,7 @@
 import {
   ConversationExecutionStatus,
   type EventSource,
-} from "@openhands/typescript-client";
+} from "@ice-flowers/typescript-client";
 
 export interface TaskItem {
   /**

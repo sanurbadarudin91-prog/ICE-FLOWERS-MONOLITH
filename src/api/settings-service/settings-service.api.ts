@@ -1,9 +1,9 @@
-import { SettingsClient } from "@openhands/typescript-client/clients";
+import { SettingsClient } from "@ice-flowers/typescript-client/clients";
 import type {
   MCPConfigPatch,
   MCPServer,
   MCPServerPatch,
-} from "@openhands/typescript-client";
+} from "@ice-flowers/typescript-client";
 import { DEFAULT_SETTINGS } from "#/services/settings";
 import { Settings, SettingsSchema, SettingsValue } from "#/types/settings";
 import {
@@ -27,7 +27,7 @@ import { withRetry } from "../with-retry";
 
 /**
  * Fields the agent-server stores under `misc_settings.app_preferences` (see
- * SDK `openhands.sdk.settings.AppPreferences`). Mirrored here as a flat
+ * SDK `ice-flowers.sdk.settings.AppPreferences`). Mirrored here as a flat
  * partial of Settings so the rest of the frontend can keep treating them as
  * top-level keys (`settings.language`, `settings.disabled_skills`, …).
  */

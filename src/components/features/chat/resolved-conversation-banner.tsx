@@ -64,7 +64,7 @@ function latestUserMessageId(events: OHEvent[]): string | null {
  * not carry the runtime's `resolved` tag.
  */
 export function ResolvedConversationBanner() {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const queryClient = useQueryClient();
   const { backend } = useActiveBackend();
   const { data: conversation } = useActiveConversation();

@@ -13,7 +13,7 @@ export interface AgentServerFormDefaults {
 // string directly, not this constant.
 const LOCK_TO_CLOUD_WINDOW_KEY = "__AGENT_CANVAS_LOCK_TO_CLOUD__";
 const LEGACY_CLOUD_DOMAIN = "all-hands.dev";
-const CURRENT_CLOUD_DOMAIN = "openhands.dev";
+const CURRENT_CLOUD_DOMAIN = "ice-flowers.dev";
 const LEGACY_PRODUCTION_APP_HOST = `app.${LEGACY_CLOUD_DOMAIN}`;
 const CURRENT_PRODUCTION_APP_HOST = CURRENT_CLOUD_DOMAIN;
 const PRODUCTION_APP_HOST_ALIAS = `app.${CURRENT_CLOUD_DOMAIN}`;

@@ -5,7 +5,7 @@ import { writeHomeRecommendedAutomationsDismissed } from "#/components/features/
 import { I18nKey } from "#/i18n/declaration";
 
 export function RecommendedAutomationsSwitch() {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const isDismissed = useHomeRecommendedAutomationsDismissed();
 
   const handleToggle = (showRail: boolean) => {

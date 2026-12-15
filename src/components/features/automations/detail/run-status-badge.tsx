@@ -159,7 +159,7 @@ export function RunStatusBadge({
   showLabel = false,
   compact = false,
 }: RunStatusBadgeProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   // Degrade instead of crashing on a status the backend added after this enum.
   const config =
     statusConfig[status] ?? statusConfig[AutomationRunStatus.PENDING];

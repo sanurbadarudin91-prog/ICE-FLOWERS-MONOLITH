@@ -40,7 +40,7 @@ export function ConversationActiveTagFilters({
   onToggleAutomationName,
   onClearAll,
 }: ConversationActiveTagFiltersProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   if (selectedFacets.length === 0 && selectedAutomationNames.length === 0) {
     return null;

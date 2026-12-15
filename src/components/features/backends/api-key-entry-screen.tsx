@@ -1,6 +1,6 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { SettingsClient } from "@openhands/typescript-client/clients";
+import { SettingsClient } from "@ice-flowers/typescript-client/clients";
 import { I18nKey } from "#/i18n/declaration";
 import { isSdkHttpStatusError } from "#/api/agent-server-compatibility";
 import { getAgentServerClientOptions } from "#/api/agent-server-client-options";
@@ -51,7 +51,7 @@ function isLiveMarsGuest(backend: Backend): boolean {
  * and a connection status indicator.
  */
 export default function ApiKeyEntryScreen() {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { active, backends, addBackend, updateBackend, setActive } =
     useActiveBackendContext();
 

@@ -19,7 +19,7 @@ import { PinnedAutomationCard } from "./pinned-automation-card";
  * currently enabled live automations.
  */
 export function PinnedAutomationsDashboard() {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { pinnedIds, unpin, reorder, pruneMissing } =
     useHomePinnedAutomations();
   const {

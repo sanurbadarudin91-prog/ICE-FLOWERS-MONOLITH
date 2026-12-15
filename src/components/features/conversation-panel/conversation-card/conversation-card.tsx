@@ -74,7 +74,7 @@ interface ConversationCardProps {
   showRepositoryMetadata?: boolean;
   llmModel?: string | null;
   showLlmProfiles?: boolean;
-  agentKind?: "openhands" | "acp" | null;
+  agentKind?: "ice-flowers" | "acp" | null;
   acpServer?: string | null;
   acpModels?: readonly ACPModelOption[] | null;
   tags?: Record<string, string> | null;
@@ -140,7 +140,7 @@ export function ConversationCard({
   onToggleShared,
   createdBy,
 }: ConversationCardProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { trackDownloadVsCodeButtonClicked } = useTracking();
   const [titleMode, setTitleMode] = React.useState<"view" | "edit">("view");
   const { mutateAsync: downloadConversation } = useDownloadConversation();

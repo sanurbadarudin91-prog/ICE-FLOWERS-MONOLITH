@@ -29,7 +29,7 @@ export function MetaProfileRow({
   onDelete,
   isActivating,
 }: MetaProfileRowProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const [menuOpen, setMenuOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
 

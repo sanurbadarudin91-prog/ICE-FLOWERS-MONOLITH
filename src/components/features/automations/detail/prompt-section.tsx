@@ -13,7 +13,7 @@ interface PromptBodyProps {
 
 /** The prompt an automation sends, clamped to ~10 lines until expanded. */
 export function PromptBody({ prompt }: PromptBodyProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const [isExpanded, setIsExpanded] = React.useState(false);
   const [isOverflowing, setIsOverflowing] = React.useState(false);
   const contentRef = React.useRef<HTMLParagraphElement>(null);

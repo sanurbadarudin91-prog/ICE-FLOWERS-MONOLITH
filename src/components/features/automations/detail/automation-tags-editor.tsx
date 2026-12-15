@@ -37,7 +37,7 @@ export function AutomationTagsEditor({
   automation,
   canEdit,
 }: AutomationTagsEditorProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const updateTags = useUpdateAutomationTags();
   const [draft, setDraft] = useState<string[] | null>(null);
   const [input, setInput] = useState("");

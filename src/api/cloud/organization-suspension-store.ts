@@ -1,4 +1,4 @@
-import { HttpError } from "@openhands/typescript-client";
+import { HttpError } from "@ice-flowers/typescript-client";
 
 export type OrganizationSuspension = "organization" | "membership";
 

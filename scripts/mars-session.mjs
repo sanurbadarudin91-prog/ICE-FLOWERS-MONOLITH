@@ -3,7 +3,7 @@
  * is dialed.
  *
  * MARS auto-pauses idle sessions (HARNESS_IDLE_PAUSE_TIMEOUT), and — per
- * openhands-canvas-dataplane-design.md's "Inherited risk" section — an open
+ * ice-flowers-canvas-dataplane-design.md's "Inherited risk" section — an open
  * but quiet port-forward tunnel does not currently count as activity, so a
  * long-lived chat session WILL hit this, not just as an edge case. Mirrors
  * doctl's ensureSessionAwakeForPortForward (agent_port_forward.go), which

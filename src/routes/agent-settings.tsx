@@ -106,7 +106,7 @@ const PROFILE_BEHAVIOR_BLOCKS: ReadonlyArray<{
   { section: "verification", titleKey: I18nKey.SETTINGS$NAV_VERIFICATION },
 ];
 
-type AgentType = "openhands" | "acp";
+type AgentType = "ice-flowers" | "acp";
 
 type AgentSettingsSnapshot = {
   agentType: AgentType;
@@ -129,7 +129,7 @@ const ACP_CUSTOM_MODEL_KEY = "__custom_model__";
 const ACP_AGENT_DEFAULT_MODEL_KEY = "__agent_default_model__";
 const ACP_AGENT_DEFAULT_EFFORT_KEY = "__agent_default_effort__";
 const EMPTY_AGENT_SETTINGS_SNAPSHOT: AgentSettingsSnapshot = {
-  agentType: "openhands",
+  agentType: "ice-flowers",
   commandText: "",
   acpModel: "",
   isCustomAcpModel: false,
@@ -186,7 +186,7 @@ function buildModelSuggestions(
  */
 export type AgentProfileFieldsDraft =
   | {
-      agent_kind: "openhands";
+      agent_kind: "ice-flowers";
       mcp_server_refs: string[] | null;
       tool_concurrency_limit?: number;
       secret_refs?: string[] | null;
@@ -327,9 +327,9 @@ export function buildAgentProfileFields(
       acp_args: null,
     };
   }
-  const fields: Extract<AgentProfileFieldsDraft, { agent_kind: "openhands" }> =
+  const fields: Extract<AgentProfileFieldsDraft, { agent_kind: "ice-flowers" }> =
     {
-      agent_kind: "openhands",
+      agent_kind: "ice-flowers",
       ...mcpRefs,
       ...secretRefs,
     };
@@ -414,7 +414,7 @@ export function AgentSettingsScreen({
   llmPicker = null,
   onRouterEditingChange,
 }: AgentSettingsScreenProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const queryClient = useQueryClient();
   const deleteSecret = useDeleteSecret();
   const { data: settings, isLoading } = useSettings();
@@ -677,7 +677,7 @@ export function AgentSettingsScreen({
   );
 
   // --- ACP path ---
-  const [agentType, setAgentType] = useState<AgentType>("openhands");
+  const [agentType, setAgentType] = useState<AgentType>("ice-flowers");
   const [commandText, setCommandText] = useState("");
   const [acpModel, setAcpModel] = useState("");
   const [acpEffort, setAcpEffort] = useState("");
@@ -793,7 +793,7 @@ export function AgentSettingsScreen({
         acpEffort: nextAcpEffort,
       });
     } else {
-      setAgentType("openhands");
+      setAgentType("ice-flowers");
       setCommandText("");
       setAcpModel("");
       setIsCustomAcpModel(false);
@@ -965,7 +965,7 @@ export function AgentSettingsScreen({
   // call time without re-emitting the control on every keystroke (mirrors
   // ``sdk-section-page``). The body is (re)assigned during render below.
   const buildFieldsRef = useRef<() => AgentProfileFieldsDraft>(() => ({
-    agent_kind: "openhands",
+    agent_kind: "ice-flowers",
     mcp_server_refs: null,
   }));
   const stableBuildFields = useCallback(() => buildFieldsRef.current(), []);
@@ -1001,7 +1001,7 @@ export function AgentSettingsScreen({
       (systemPromptMode !== "standard" &&
         systemPromptText !== initialSystemPrompt.text));
   const systemPromptMissing =
-    agentType === "openhands" &&
+    agentType === "ice-flowers" &&
     instructionsSupported &&
     systemPromptMode !== "standard" &&
     !systemPromptText.trim();
@@ -1023,10 +1023,10 @@ export function AgentSettingsScreen({
   const isAnyDirty =
     settingsDirty ||
     credentialsDirty ||
-    (agentType === "openhands" && skillsDirty);
+    (agentType === "ice-flowers" && skillsDirty);
   const customToolsUninitialized =
     toolCatalogLoaded &&
-    agentType === "openhands" &&
+    agentType === "ice-flowers" &&
     toolsMode === "custom" &&
     selectedTools === null;
   const isFormValid =
@@ -1234,13 +1234,13 @@ export function AgentSettingsScreen({
       secretsMode === "custom"
     ) {
       addProviderSecrets(selectedPreset);
-    } else if (newType === "openhands") {
+    } else if (newType === "ice-flowers") {
       setIsCustomAcpModel(false);
     }
   };
 
   const agentTypeOptions: { key: AgentType; label: string }[] = [
-    { key: "openhands", label: t(I18nKey.SETTINGS$AGENT_TYPE_OPENHANDS) },
+    { key: "ice-flowers", label: t(I18nKey.SETTINGS$AGENT_TYPE_OPENHANDS) },
     { key: "acp", label: t(I18nKey.SETTINGS$AGENT_TYPE_ACP) },
   ];
 
@@ -1746,7 +1746,7 @@ export function AgentSettingsScreen({
         </div>
       </AgentFormSection>
 
-      {agentType === "openhands" && skillsSupported ? (
+      {agentType === "ice-flowers" && skillsSupported ? (
         <AgentFormSection
           testId="agent-settings-skills-section"
           title={t(I18nKey.SETTINGS$AGENT_PROFILE_SKILLS)}

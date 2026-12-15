@@ -33,7 +33,7 @@ function AddAutomationsDialog({
   factory,
   onClose,
 }: Omit<AddAutomationsModalProps, "isOpen">) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const [filter, setFilter] = useState("");
   const [selected, setSelected] = useState<ReadonlySet<string>>(new Set());
   const [failed, setFailed] = useState<ReadonlySet<string>>(new Set());

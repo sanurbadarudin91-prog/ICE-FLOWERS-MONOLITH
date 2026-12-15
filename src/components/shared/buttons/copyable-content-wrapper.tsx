@@ -12,7 +12,7 @@ export function CopyableContentWrapper({
   text: string;
   children: React.ReactNode;
 }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const [isHovering, setIsHovering] = React.useState(false);
   const [isCopied, setIsCopied] = React.useState(false);
 

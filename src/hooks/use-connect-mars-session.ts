@@ -29,14 +29,14 @@ export interface ConnectMarsSessionParams {
 }
 
 const ATTACH_FAILURE_MESSAGE_KEY = {
-  "not-openhands": I18nKey.DO_AGENTS$ERROR_NOT_OPENHANDS,
+  "not-ice-flowers": I18nKey.DO_AGENTS$ERROR_NOT_OPENHANDS,
   refused: I18nKey.DO_AGENTS$ERROR_REFUSED,
 } as const;
 
 /** User-facing explanation for a failed connect. */
 export function getMarsConnectErrorMessage(
   error: unknown,
-  t: TFunction<"openhands">,
+  t: TFunction<"ice-flowers">,
 ): string {
   if (error instanceof MarsAttachError) {
     return t(ATTACH_FAILURE_MESSAGE_KEY[error.reason]);
@@ -53,7 +53,7 @@ export function getMarsConnectErrorMessage(
  * paused tactical-layer can take tens of seconds.
  */
 export function useConnectMarsSession() {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { attach } = useMarsTunnelBackend();
   const { navigate } = useNavigation();
   const [connecting, setConnecting] =

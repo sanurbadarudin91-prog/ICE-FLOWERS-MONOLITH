@@ -310,7 +310,7 @@ export const Messages: React.FC<MessagesProps> = React.memo(
     };
 
     // One activity group lasts until visible agent text or an actionable event.
-    const { t } = useTranslation("openhands");
+    const { t } = useTranslation("ice-flowers");
     const { curAgentState } = useAgentState();
     const { isPlanningAgentRunning } = usePlanningAgentState();
     const isAgentRunning =

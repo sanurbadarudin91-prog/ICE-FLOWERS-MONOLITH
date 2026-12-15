@@ -12,7 +12,7 @@ export function ShowFactoryAutomationsToggle({
   checked,
   onChange,
 }: ShowFactoryAutomationsToggleProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const label = t(I18nKey.AUTOMATIONS$SHOW_FACTORY_AUTOMATIONS);
 
   return (

@@ -4,13 +4,13 @@ import LanguageDetector from "i18next-browser-languagedetector";
 import { initReactI18next } from "react-i18next";
 import { buildAgentCanvasPath } from "#/utils/base-path";
 
-// Re-export so library consumers (`@openhands/agent-canvas/i18n`) keep working
+// Re-export so library consumers (`@ice-flowers/agent-canvas/i18n`) keep working
 // without pulling the 1 MB `translation.json` into the app build. Rollup drops
 // this re-export when the consumer does not reference `translationResources`,
 // which is the case for the app entry that uses i18next-http-backend.
 export { translationResources, type TranslationResources } from "./resources";
 
-export const OPENHANDS_I18N_NAMESPACE = "openhands";
+export const OPENHANDS_I18N_NAMESPACE = "ice-flowers";
 
 export const AvailableLanguages = [
   { label: "English", value: "en" },

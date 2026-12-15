@@ -53,7 +53,7 @@ export function ChatAddFileButton({
   disabled = false,
   showAgentProfileSwitch = false,
 }: ChatAddFileButtonProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { conversationId } = useOptionalConversationId();
   const { data: conversation } = useActiveConversation();
   const isArchived = useIsArchivedConversation();

@@ -23,7 +23,7 @@ import {
 } from "#/api/automation-form-session";
 
 export function ConversationLaunchView({ launchId }: { launchId: string }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { backend, orgId } = useActiveBackend();
   const { navigate, currentPath } = useNavigation();
   const entry = useConversationLaunchStore((state) => state.launches[launchId]);

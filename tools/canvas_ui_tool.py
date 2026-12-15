@@ -24,8 +24,8 @@ from typing import ClassVar, Literal
 
 from pydantic import Field
 
-from openhands.sdk import Action, Observation, ToolDefinition
-from openhands.sdk.tool import (
+from ice-flowers.sdk import Action, Observation, ToolDefinition
+from ice-flowers.sdk.tool import (
     FinishTool,
     ToolAnnotations,
     ToolExecutor,
@@ -147,10 +147,10 @@ class CanvasUITool(ToolDefinition[CanvasUIAction, CanvasUIObservation]):
 register_tool("canvas_ui", CanvasUITool)
 
 
-# openhands-automation >= 1.9.0 preset entrypoints build their agent with
+# ice-flowers-automation >= 1.9.0 preset entrypoints build their agent with
 # get_default_agent(finish_tool_response_schema=TaskOutcome). That registers the
 # SDK's builtin FinishTool only inside the entrypoint's own process and
-# advertises it to the agent-server as `openhands.sdk.tool.builtins.finish` — a
+# advertises it to the agent-server as `ice-flowers.sdk.tool.builtins.finish` — a
 # module that does not self-register — so the remote conversation every Agent
 # Canvas automation run dispatches fails with "ToolDefinition 'FinishTool' is
 # not registered". Registering the plain builtin here is enough: resolve_tool()

@@ -1,6 +1,6 @@
 import { retryTransientRequest } from "#/utils/transient-error-retry";
 import { useQuery } from "@tanstack/react-query";
-import { SharedClient } from "@openhands/typescript-client/clients";
+import { SharedClient } from "@ice-flowers/typescript-client/clients";
 import { getAgentServerClientOptions } from "#/api/agent-server-client-options";
 import { getActiveBackend } from "#/api/backend-registry/active-store";
 import { getCloudSharedConversation } from "#/api/cloud/shared-conversation-service.api";

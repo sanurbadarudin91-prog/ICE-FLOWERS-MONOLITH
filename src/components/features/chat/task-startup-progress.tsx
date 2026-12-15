@@ -14,7 +14,7 @@ import { getApiErrorMessage } from "#/utils/api-error-message";
 import { ConversationStartupProgress } from "./conversation-startup-progress";
 
 export function TaskStartupProgress() {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { navigate } = useNavigation();
   const queryClient = useQueryClient();
   const { taskId, task, taskStatus, taskDetail, taskError, isLoadingTask } =

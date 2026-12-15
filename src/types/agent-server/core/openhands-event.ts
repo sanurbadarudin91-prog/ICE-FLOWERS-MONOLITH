@@ -2,7 +2,7 @@ import type {
   AskUserAnswerEvent,
   MessageEditEvent,
   ReactionEvent,
-} from "@openhands/typescript-client";
+} from "@ice-flowers/typescript-client";
 
 // Import all event types
 import {

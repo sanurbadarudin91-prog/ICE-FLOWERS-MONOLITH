@@ -87,7 +87,7 @@ export function MetaProfileEditor({
   onCancel,
   onProviderConnectionCreated,
 }: MetaProfileEditorProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const isEdit = mode === "edit";
   const startingConfig = normalizeConfig(
     initialConfig ??

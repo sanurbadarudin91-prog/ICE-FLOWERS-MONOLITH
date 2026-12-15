@@ -34,7 +34,7 @@ export function SourceConversationPicker({
   onChange,
   disabled,
 }: SourceConversationPickerProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { backend } = useActiveBackend();
   const [query, setQuery] = React.useState("");
   const [isOpen, setIsOpen] = React.useState(false);

@@ -27,7 +27,7 @@ export function SayHelloStep({
   onClose,
   onLaunched,
 }: SayHelloStepProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { navigate } = useNavigation();
   const defaultMessage = t(I18nKey.ONBOARDING$HELLO_DEFAULT_MESSAGE);
   const [message, setMessage] = React.useState(defaultMessage);

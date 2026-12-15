@@ -40,7 +40,7 @@ export function ProviderConnectionsManager({
   loadError,
   onAddModels,
 }: ProviderConnectionsManagerProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const [isCreating, setIsCreating] = useState(false);
   const [connectionToEdit, setConnectionToEdit] =
     useState<ProviderConnection | null>(null);

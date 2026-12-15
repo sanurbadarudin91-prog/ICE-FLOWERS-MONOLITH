@@ -84,7 +84,7 @@ export function MetaProfileActionsMenu({
   onClose,
   anchorRef,
 }: MetaProfileActionsMenuProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const menuRef = useRef<HTMLDivElement>(null);
   const menuItemsRef = useRef<(HTMLButtonElement | null)[]>([]);
 

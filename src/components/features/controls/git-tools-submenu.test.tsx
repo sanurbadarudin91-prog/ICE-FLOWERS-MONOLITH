@@ -88,7 +88,7 @@ describe("GitToolsSubmenu", () => {
       await import("./git-tools-submenu");
     render(<ReloadedGitToolsSubmenu onClose={vi.fn()} />);
 
-    expect(mocks.useTranslation).toHaveBeenCalledWith("openhands");
+    expect(mocks.useTranslation).toHaveBeenCalledWith("ice-flowers");
     expect(screen.getByTestId("git-tools-submenu")).toHaveClass("w-max");
     expect(screen.getByTestId("git-pull-button")).toHaveTextContent(
       "COMMON$GIT_PULL",

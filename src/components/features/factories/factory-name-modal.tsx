@@ -32,7 +32,7 @@ export function FactoryNameModal({
   onSubmit,
   onCancel,
 }: FactoryNameModalProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const [name, setName] = React.useState(initialName);
 
   React.useEffect(() => {

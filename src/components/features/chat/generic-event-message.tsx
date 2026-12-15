@@ -49,7 +49,7 @@ export function GenericEventMessage({
   disclosureId,
   className,
 }: GenericEventMessageProps) {
-  const { t, i18n } = useTranslation("openhands");
+  const { t, i18n } = useTranslation("ice-flowers");
   const persistedDisclosureKey = useRowExpansionKey(disclosureId ?? "details");
   const [showDetails, toggleDetails] = useStepDisclosure(
     initiallyExpanded,

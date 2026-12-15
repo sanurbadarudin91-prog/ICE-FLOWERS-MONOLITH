@@ -16,7 +16,7 @@ describe("resolvePackageVersion", () => {
     const packageDirectory = join(
       root,
       "node_modules",
-      "@openhands",
+      "@ice-flowers",
       "typescript-client",
     );
     const entry = join(packageDirectory, "dist", "index.js");
@@ -24,19 +24,19 @@ describe("resolvePackageVersion", () => {
     writeFileSync(
       join(root, "package.json"),
       JSON.stringify({
-        dependencies: { "@openhands/typescript-client": "1.0.0" },
+        dependencies: { "@ice-flowers/typescript-client": "1.0.0" },
       }),
     );
     writeFileSync(
       join(packageDirectory, "package.json"),
       JSON.stringify({
-        name: "@openhands/typescript-client",
+        name: "@ice-flowers/typescript-client",
         version: "1.64.1",
       }),
     );
     writeFileSync(entry, "");
 
-    expect(resolvePackageVersion("@openhands/typescript-client", entry)).toBe(
+    expect(resolvePackageVersion("@ice-flowers/typescript-client", entry)).toBe(
       "1.64.1",
     );
   });

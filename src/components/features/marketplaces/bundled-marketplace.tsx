@@ -1,6 +1,6 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
-import type { IntegrationCatalogEntry } from "@openhands/extensions/integrations";
+import type { IntegrationCatalogEntry } from "@ice-flowers/extensions/integrations";
 import { InstallServerModal } from "#/components/features/mcp-page";
 import { isExtensionPathVisible } from "#/components/features/skills/extensions-navigation";
 import { useActiveBackend } from "#/contexts/active-backend-context";
@@ -37,7 +37,7 @@ import {
  * their pages on that entry.
  */
 export function BundledMarketplace() {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { navigate } = useNavigation();
   const { backend } = useActiveBackend();
   const { isSupported: appsSupported } = useCanvasExtensionsSupported();

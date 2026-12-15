@@ -29,7 +29,7 @@ async function fetchWorkspaceFile(file: WorkspaceFileContent): Promise<Blob> {
  * should not offer the download for a Cloud file without decoded text.
  */
 export function useDownloadWorkspaceFile() {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   return useMutation({
     mutationFn: async (file: WorkspaceFileContent) => {

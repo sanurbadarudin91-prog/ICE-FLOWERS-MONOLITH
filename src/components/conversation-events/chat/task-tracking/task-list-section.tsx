@@ -10,7 +10,7 @@ interface TaskListSectionProps {
 }
 
 export function TaskListSection({ taskList }: TaskListSectionProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   return (
     <div className="flex flex-col overflow-clip bg-surface border border-border rounded-xl w-full">

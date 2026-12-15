@@ -5,12 +5,12 @@ import { useTranslation } from "react-i18next";
 import {
   INTEGRATION_CATALOG,
   type IntegrationCatalogEntry as MarketplaceEntry,
-} from "@openhands/extensions/integrations";
+} from "@ice-flowers/extensions/integrations";
 import type {
   MCPConfig,
   MCPServer,
   ModelRouterStatus,
-} from "@openhands/typescript-client";
+} from "@ice-flowers/typescript-client";
 import {
   addConversationMcpServers,
   addConversationSecretRefs,
@@ -182,7 +182,7 @@ function SavedSecretsSection({
   attached: Set<string>;
   allSavedSecretsAttached: boolean;
 }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { data: secrets, isLoading, isError, refetch } = useSearchSecrets();
   const [selected, setSelected] = React.useState(() => new Set<string>());
 
@@ -304,7 +304,7 @@ function SavedMcpSection({
   pending: boolean;
   attached: Set<string>;
 }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { data: settings, isLoading, isError, refetch } = useSettings();
   const [selected, setSelected] = React.useState(() => new Set<string>());
   const catalog = React.useMemo(
@@ -417,7 +417,7 @@ export function ConversationConfigurationModal({
   section,
   onClose,
 }: ConversationConfigurationModalProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { backend, orgId } = useActiveBackend();
   const supportsConnections =
     backend.kind === "local" || (backend.kind === "cloud" && !!orgId);

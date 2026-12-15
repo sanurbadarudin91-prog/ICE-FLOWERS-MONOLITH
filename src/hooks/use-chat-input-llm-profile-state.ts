@@ -10,7 +10,7 @@ import {
 import { useAgentProfiles } from "#/hooks/query/use-agent-profiles";
 import { useAgentProfileAvailability } from "#/hooks/use-agent-profile-availability";
 import { useIsJudgeLlmProfile } from "#/hooks/use-project-profiles";
-import type { ProfileInfo } from "@openhands/typescript-client";
+import type { ProfileInfo } from "@ice-flowers/typescript-client";
 import { useOptionalConversationId } from "#/hooks/use-conversation-id";
 import { useActiveConversation } from "#/hooks/query/use-active-conversation";
 import { useLlmProfiles } from "#/hooks/query/use-llm-profiles";
@@ -134,7 +134,7 @@ function filterProfilesForAgentAccess(
     | null
     | undefined,
 ): ProfileInfo[] {
-  if (activeAgentProfile?.agent_kind !== "openhands") {
+  if (activeAgentProfile?.agent_kind !== "ice-flowers") {
     return allProfiles;
   }
   if (activeAgentProfile.available_llm_profile_refs === "all") {
@@ -294,7 +294,7 @@ export function useChatInputLlmProfileState(): ChatInputLlmProfileState {
         )
       : undefined;
   const launchedLlmProfile =
-    launchedAgentProfile?.agent_kind === "openhands"
+    launchedAgentProfile?.agent_kind === "ice-flowers"
       ? launchedAgentProfile.llm_profile_ref
       : null;
 
@@ -491,7 +491,7 @@ export function useChatInputLlmProfileState(): ChatInputLlmProfileState {
   ]);
 
   const agentLlmProfile =
-    activeAgentProfile?.agent_kind === "openhands" &&
+    activeAgentProfile?.agent_kind === "ice-flowers" &&
     profiles.some((p) => p.name === activeAgentProfile.llm_profile_ref)
       ? activeAgentProfile.llm_profile_ref
       : null;

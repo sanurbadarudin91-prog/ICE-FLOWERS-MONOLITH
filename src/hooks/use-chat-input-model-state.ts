@@ -50,7 +50,7 @@ export interface ChatInputModelState {
 }
 
 export function useChatInputModelState(): ChatInputModelState {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { data: conversation } = useActiveConversation();
   const { data: settings } = useSettings();
   const { conversationId } = useOptionalConversationId();

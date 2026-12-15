@@ -68,7 +68,7 @@ export function PinnedAutomationCard({
   dropPosition,
   isDragging,
 }: PinnedAutomationCardProps) {
-  const { t, i18n } = useTranslation("openhands");
+  const { t, i18n } = useTranslation("ice-flowers");
   const { latestRun, recentRuns, isLoading, isError } = runState;
   const actions = useHomeAutomationActions(automation, latestRun);
   const conversationId = latestRun?.conversation_id ?? null;

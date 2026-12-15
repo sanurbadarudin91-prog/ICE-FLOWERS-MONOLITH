@@ -17,7 +17,7 @@ interface BackendStatusLabelHealth {
 }
 
 export function getBackendStatusLabel(
-  t: TFunction<"openhands">,
+  t: TFunction<"ice-flowers">,
   backend:
     | {
         kind?: "local" | "cloud";

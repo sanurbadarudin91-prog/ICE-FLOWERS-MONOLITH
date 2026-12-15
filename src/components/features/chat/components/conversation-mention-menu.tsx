@@ -21,7 +21,7 @@ export function ConversationMentionMenu({
   selectedIndex,
   onSelect,
 }: ConversationMentionMenuProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const itemRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   useEffect(() => {

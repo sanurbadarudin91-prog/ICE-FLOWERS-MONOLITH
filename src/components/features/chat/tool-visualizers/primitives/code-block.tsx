@@ -41,7 +41,7 @@ export function CodeBlock({
   wrapLongLines = false,
   expansionKey = "code-block",
 }: CodeBlockProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const key = useEventExpansionKey(expansionKey);
   const [isExpanded, toggleExpanded] = usePersistentExpansion(key, false);
   const isTruncated = code.length > MAX_CONTENT_LENGTH;

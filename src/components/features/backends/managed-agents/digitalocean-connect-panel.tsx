@@ -50,7 +50,7 @@ interface SessionChildRowProps {
 }
 
 function SessionChildRow({ session, launcher, onOpen }: SessionChildRowProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const stage = getConnectStage(launcher.connecting, session);
   const { name, phase, meta, stageLabel } = useSessionMeta(session, stage);
 
@@ -100,7 +100,7 @@ function AgentRow({
   onOpenSession,
   onNewSession,
 }: AgentRowProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const [isExpanded, setIsExpanded] = React.useState(false);
   const { config, sessions } = group;
   const name = agentLabel(config);
@@ -243,7 +243,7 @@ interface DigitalOceanConnectPanelProps {
 export function DigitalOceanConnectPanel({
   onConnected,
 }: DigitalOceanConnectPanelProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const authQuery = useMarsAuthState();
   const authState = authQuery.data;
   const connectionId = getUsableConnectionId(authState);

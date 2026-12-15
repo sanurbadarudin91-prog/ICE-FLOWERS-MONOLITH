@@ -60,7 +60,7 @@ function formatRunCost(cost: number | null | undefined): string | null {
 }
 
 export function ActivityLogItem({ run, automation }: ActivityLogItemProps) {
-  const { t, i18n } = useTranslation("openhands");
+  const { t, i18n } = useTranslation("ice-flowers");
   const hasConversation = !!run.conversation_id;
   const hasBashCommand = !!run.bash_command_id;
   // Only surface "Conversation not created" when the run has reached a

@@ -4,7 +4,7 @@
  * reads it with the user's provider token. Without a token it answers 409
  * with `{"code": "missing_provider_token"}`, and callers show the link alone.
  */
-import { AgentServerClient } from "@openhands/typescript-client/clients";
+import { AgentServerClient } from "@ice-flowers/typescript-client/clients";
 import { getAgentServerClientOptions } from "../agent-server-client-options";
 
 export interface PullRequestStatus {

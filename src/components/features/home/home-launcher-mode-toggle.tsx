@@ -108,7 +108,7 @@ export function HomeLauncherModeToggle({
   mode,
   onChange,
 }: HomeLauncherModeToggleProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const reduceMotion = useReducedMotion();
   const disableAnimation = reduceMotion || import.meta.env.MODE === "test";
 

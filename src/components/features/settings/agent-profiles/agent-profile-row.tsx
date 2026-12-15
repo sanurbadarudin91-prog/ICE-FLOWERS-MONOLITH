@@ -39,7 +39,7 @@ export function AgentProfileRow({
   onDelete,
   isActivating,
 }: AgentProfileRowProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { backend } = useActiveBackend();
   // The server reseeds a deleted `default`, which would reset what it shares
   // with the global pages.
@@ -54,7 +54,7 @@ export function AgentProfileRow({
 
   // Secondary label: the referenced LLM profile (ICE-FLOWERS) or the "ACP" kind.
   const secondary =
-    profile.agent_kind === "openhands"
+    profile.agent_kind === "ice-flowers"
       ? profile.llm_profile_ref
       : t(I18nKey.SETTINGS$AGENT_TYPE_ACP);
 

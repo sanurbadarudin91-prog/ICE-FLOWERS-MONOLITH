@@ -48,7 +48,7 @@ const createTitleFromKey = (
 
   return (
     <Trans
-      ns="openhands"
+      ns="ice-flowers"
       i18nKey={key}
       values={values}
       components={{

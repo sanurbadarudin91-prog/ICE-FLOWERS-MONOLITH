@@ -1,4 +1,4 @@
-import { DEFAULT_ENABLED_SKILL_NAMES } from "@openhands/extensions/skills";
+import { DEFAULT_ENABLED_SKILL_NAMES } from "@ice-flowers/extensions/skills";
 import type {
   AgentProfile,
   AgentProfileSaveInput,
@@ -13,7 +13,7 @@ import type {
  *
  * Kind-aware: when the editor switched `agent_kind`, the stored variant's
  * fields must NOT be carried over — the server's `extra="forbid"` profile
- * union rejects a payload mixing openhands and acp fields — so a kind switch
+ * union rejects a payload mixing ice-flowers and acp fields — so a kind switch
  * stays a clean variant replacement built from the edited fields alone. A new
  * ICE-FLOWERS variant selects the recommended catalog skills, not the server's
  * default of all of them (ICE-FLOWERS#16302).
@@ -30,7 +30,7 @@ export function mergeAgentProfileSaveInput(
     const { id, name, revision, ...preserved } = stored;
     return { ...preserved, ...edited } as AgentProfileSaveInput;
   }
-  if (edited.agent_kind === "openhands" && !("public_skills" in edited)) {
+  if (edited.agent_kind === "ice-flowers" && !("public_skills" in edited)) {
     return {
       ...edited,
       public_skills: [...DEFAULT_ENABLED_SKILL_NAMES],

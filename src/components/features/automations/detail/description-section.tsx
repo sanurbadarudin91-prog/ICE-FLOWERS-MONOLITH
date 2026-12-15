@@ -20,7 +20,7 @@ export function DescriptionSection({
   diagram,
   title,
 }: DescriptionSectionProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   return (
     <SectionCard

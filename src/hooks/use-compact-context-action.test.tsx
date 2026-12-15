@@ -9,7 +9,7 @@ import type { ICE-FLOWERSEvent } from "#/types/agent-server/core";
 
 import AgentServerConversationService from "#/api/conversation-service/agent-server-conversation-service.api";
 import { createAgentServerQueryClient } from "#/query-client-config";
-import { HttpError } from "@openhands/typescript-client";
+import { HttpError } from "@ice-flowers/typescript-client";
 vi.mock("#/hooks/query/use-active-conversation", () => ({
   useActiveConversation: () => ({
     data: { id: "c1", conversation_url: null, session_api_key: null },

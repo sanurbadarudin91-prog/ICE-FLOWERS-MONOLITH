@@ -19,7 +19,7 @@ import { useConversationStore } from "#/stores/conversation-store";
  * offered when the agent server supports the commits API.
  */
 function GitCommits() {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { conversationId } = useConversationId();
   const { commits, hasMore, isUnsupported, isLoading, isSuccess } =
     useUnifiedGitCommits();

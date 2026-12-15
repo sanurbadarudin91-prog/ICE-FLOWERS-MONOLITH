@@ -72,7 +72,7 @@ describe("useLlmConfigured", () => {
       llm_api_key_set: false,
       agent_settings: {
         ...(DEFAULT_SETTINGS.agent_settings ?? {}),
-        agent_kind: "openhands",
+        agent_kind: "ice-flowers",
         llm: {
           model: "openai/gpt-5.5",
           auth_type: "subscription",
@@ -189,7 +189,7 @@ describe("useLlmConfigured", () => {
       llm_api_key_set: false,
       agent_settings: {
         ...(DEFAULT_SETTINGS.agent_settings ?? {}),
-        agent_kind: "openhands",
+        agent_kind: "ice-flowers",
       },
     });
     mockListProfiles.mockResolvedValue({
@@ -197,10 +197,10 @@ describe("useLlmConfigured", () => {
       profiles: [
         {
           name: "GPT-5.4",
-          model: "openhands/GPT-5.4",
+          model: "ice-flowers/GPT-5.4",
           base_url: null,
           api_key_set: true,
-          provider_connection_id: "conn-openhands",
+          provider_connection_id: "conn-ice-flowers",
         },
       ],
     });

@@ -81,7 +81,7 @@ export function EventGroup({
   onOpenChange,
   children,
 }: EventGroupProps) {
-  const { t, i18n } = useTranslation("openhands");
+  const { t, i18n } = useTranslation("ice-flowers");
   const [localExpanded, setLocalExpanded] = React.useState(false);
   const expanded = open ?? localExpanded;
   const toggleExpanded = () =>

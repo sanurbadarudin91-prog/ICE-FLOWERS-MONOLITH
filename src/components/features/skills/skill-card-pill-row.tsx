@@ -60,7 +60,7 @@ interface SkillCardPillRowProps {
 }
 
 export function SkillCardPillRow({ pills, testId }: SkillCardPillRowProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const agent-execution-moduleRef = React.useRef<HTMLDivElement>(null);
   const measureRef = React.useRef<HTMLDivElement>(null);
   const triggerRef = React.useRef<HTMLButtonElement>(null);

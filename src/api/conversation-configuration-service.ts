@@ -1,8 +1,8 @@
-import type { MCPConfig, SecretObject } from "@openhands/typescript-client";
+import type { MCPConfig, SecretObject } from "@ice-flowers/typescript-client";
 import {
   AgentServerClient,
   ConversationClient,
-} from "@openhands/typescript-client/clients";
+} from "@ice-flowers/typescript-client/clients";
 import { getAgentServerClientOptions } from "./agent-server-client-options";
 import {
   buildCustomSecrets,

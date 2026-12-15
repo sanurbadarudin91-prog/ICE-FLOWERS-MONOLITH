@@ -9,7 +9,7 @@ interface ErrorStateProps {
 }
 
 export function ErrorState({ onRetry, title }: ErrorStateProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   return (
     <div className="flex flex-col items-center justify-center py-20">

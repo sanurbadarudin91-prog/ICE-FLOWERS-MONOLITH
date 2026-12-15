@@ -32,7 +32,7 @@ const spec: AutomationSpec = {
     on: "pull_request.opened",
   },
   enabled: true,
-  plugins: ["github:openhands/extensions", "github:acme/review-tools"],
+  plugins: ["github:ice-flowers/extensions", "github:acme/review-tools"],
 };
 
 describe("ImportAutomationModal", () => {

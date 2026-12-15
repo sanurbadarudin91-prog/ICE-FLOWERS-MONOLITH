@@ -15,7 +15,7 @@ export function ProjectFilePicker({
   projectId: string;
   onClose: () => void;
 }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const {
     data: artifacts,
     isLoading,

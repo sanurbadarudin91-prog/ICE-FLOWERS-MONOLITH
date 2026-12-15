@@ -27,7 +27,7 @@ export function ResponderDeploymentModal({
   onContinueLocal,
   onOpenUrl,
 }: ResponderDeploymentModalProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   if (!isOpen) return null;
 

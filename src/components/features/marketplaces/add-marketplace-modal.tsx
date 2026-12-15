@@ -21,7 +21,7 @@ export function AddMarketplaceModal({
   onClose,
   onAdded,
 }: AddMarketplaceModalProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const addMarketplace = useAddMarketplace();
 
   const [source, setSource] = React.useState("");

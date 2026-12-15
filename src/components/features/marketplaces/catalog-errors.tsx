@@ -12,7 +12,7 @@ interface CatalogErrorsProps {
 
 /** Entries the marketplace lists but Canvas could not read. The rest still loads. */
 export function CatalogErrors({ errors }: CatalogErrorsProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   if (errors.length === 0) return null;
 
   return (
@@ -50,7 +50,7 @@ interface LoadErrorProps {
 
 /** A request the Marketplace needs failed: what went wrong, and a retry. */
 export function LoadError({ error, onRetry, testId }: LoadErrorProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   return (
     <div data-testid={testId} className={extensionModuleEmptyStateClassName}>
       <p className="text-sm text-tertiary-light">

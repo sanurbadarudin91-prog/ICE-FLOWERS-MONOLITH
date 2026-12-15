@@ -49,7 +49,7 @@ function PendingSignIn({
   onComplete,
   onCancel,
 }: PendingSignInProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const [returned, setReturned] = React.useState("");
 
   const submit = (event: React.FormEvent) => {
@@ -144,7 +144,7 @@ export function ManagedAgentsSignIn({
   onCancel,
   showBranding = true,
 }: ManagedAgentsSignInProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const [token, setToken] = React.useState("");
   const [isTokenOpen, setIsTokenOpen] = React.useState(false);
   const isBusy = isSigningIn || isSavingToken;

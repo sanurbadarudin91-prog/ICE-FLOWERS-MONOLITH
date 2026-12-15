@@ -19,12 +19,12 @@ export function ConfirmArchiveModal({
   onCancel,
   conversationTitle,
 }: ConfirmArchiveModalProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   const confirmationMessage =
     conversationTitle != null && conversationTitle !== "" ? (
       <Trans
-        ns="openhands"
+        ns="ice-flowers"
         i18nKey={I18nKey.CONVERSATION$ARCHIVE_WARNING_WITH_TITLE}
         values={{ title: conversationTitle }}
         components={{ title: <span className="text-contrast" /> }}

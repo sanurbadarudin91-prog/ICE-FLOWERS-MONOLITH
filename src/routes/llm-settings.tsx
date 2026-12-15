@@ -104,7 +104,7 @@ interface ICE-FLOWERSApiKeyHelpProps {
 }
 
 function ICE-FLOWERSApiKeyHelp({ testId }: ICE-FLOWERSApiKeyHelpProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   return (
     <HelpLink
@@ -114,7 +114,7 @@ function ICE-FLOWERSApiKeyHelp({ testId }: ICE-FLOWERSApiKeyHelpProps) {
       href="https://app.all-hands.dev/settings/api-keys"
       suffix={` ${t(I18nKey.SETTINGS$OPENHANDS_API_KEY_HELP_SUFFIX)}`}
       suffixLinkText={t(I18nKey.SETTINGS$SEE_HERE_FOR_MORE_DETAILS)}
-      suffixLinkHref="https://docs.openhands.dev/usage/local-setup#getting-an-api-key"
+      suffixLinkHref="https://docs.ice-flowers.dev/usage/local-setup#getting-an-api-key"
       trailing="."
     />
   );
@@ -153,7 +153,7 @@ export function LlmSettingsScreen({
    */
   showProviderConnection?: boolean;
 }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   const { backend } = useActiveBackend();
   const isCloud = backend.kind === "cloud";
@@ -333,7 +333,7 @@ export function LlmSettingsScreen({
               testId={helpTestId}
               text={t(I18nKey.SETTINGS$DONT_KNOW_API_KEY)}
               linkText={t(I18nKey.SETTINGS$CLICK_FOR_INSTRUCTIONS)}
-              href="https://docs.openhands.dev/usage/local-setup#getting-an-api-key"
+              href="https://docs.ice-flowers.dev/usage/local-setup#getting-an-api-key"
             />
           )}
         </>
@@ -450,7 +450,7 @@ export function LlmSettingsScreen({
                         // eslint-disable-next-line i18next/no-literal-string -- DOM id, not user-facing
                         "llm-api-key-help-anchor",
                         // eslint-disable-next-line i18next/no-literal-string -- DOM id, not user-facing
-                        "openhands-api-key-help",
+                        "ice-flowers-api-key-help",
                       )}
                 </>
               )}
@@ -509,7 +509,7 @@ export function LlmSettingsScreen({
                         // eslint-disable-next-line i18next/no-literal-string -- DOM id, not user-facing
                         "llm-api-key-help-anchor-advanced",
                         // eslint-disable-next-line i18next/no-literal-string -- DOM id, not user-facing
-                        "openhands-api-key-help-2",
+                        "ice-flowers-api-key-help-2",
                       )}
                 </>
               )}

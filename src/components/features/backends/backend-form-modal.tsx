@@ -9,8 +9,8 @@ import {
   Info,
   Monitor,
 } from "lucide-react";
-import { ServerClient } from "@openhands/typescript-client/clients";
-import ICE-FLOWERSLogoWhite from "#/assets/branding/openhands-logo-white.svg?react";
+import { ServerClient } from "@ice-flowers/typescript-client/clients";
+import ICE-FLOWERSLogoWhite from "#/assets/branding/ice-flowers-logo-white.svg?react";
 import DigitalOceanLogo from "#/assets/branding/digitalocean-logo.svg?react";
 import { getMarsBridge } from "#/api/mars/mars-tunnel-backend";
 import { DigitalOceanConnectPanel } from "./managed-agents/digitalocean-connect-panel";
@@ -163,7 +163,7 @@ const LOCAL_AGENT_SERVER_DOCS_URL =
 const REMOTE_AGENT_SERVER_DOCS_URL =
   "https://github.com/ICE-FLOWERS/ICE-FLOWERS/blob/main/docs/SELF_HOSTING.md";
 const DEPLOYMENT_OPTIONS_URL =
-  "https://docs.openhands.dev/overview/introduction";
+  "https://docs.ice-flowers.dev/overview/introduction";
 export type BackendConnectionMethod = "manual" | "cloud_login";
 
 export type BackendAddedSource = CloudConnectionSource;
@@ -211,7 +211,7 @@ function BackendStatusBadge({
   backend: Backend;
   testIdRoot: string;
 }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const healthByBackendId = useBackendsHealth([backend]);
   const health = healthByBackendId[backend.id];
   const isConnected = health?.isConnected ?? null;
@@ -350,7 +350,7 @@ function useBackendForm({
   onSubmitOverride,
   fixedKind,
 }: UseBackendFormOptions) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   const [name, setName] = React.useState(initialName);
   const [host, setHost] = React.useState(initialHost);
@@ -510,7 +510,7 @@ export function BackendForm({
   hideConfigurationFields = false,
   onSubmitOverride,
 }: BackendFormProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { addBackend, updateBackend } = useActiveBackendContext();
 
   // In edit mode preserve the existing backend's kind so that renaming or
@@ -742,7 +742,7 @@ export function BackendConnectionOptions({
   manualSubmitTestId,
   analyticsSource,
 }: BackendConnectionOptionsProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const lockedCloudHost = getLockedCloudHost();
 
   if (lockedCloudHost) {
@@ -827,7 +827,7 @@ function ManualConnectionColumn({
   fixedKind,
   showKindSelector = true,
 }: ManualConnectionColumnProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   const {
     name,
@@ -985,7 +985,7 @@ function CloudLoginColumn({
   analyticsSource,
   showBranding = true,
 }: CloudLoginColumnProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   const [advancedOpen, setAdvancedOpen] = React.useState(false);
   const [customHost, setCustomHost] = React.useState("");
@@ -1245,7 +1245,7 @@ function AnimatedPanelHeight({ children }: AnimatedPanelHeightProps) {
  * so the toggle does not remount the docs link on every expand.
  */
 function AgentServerGuidance({ location }: { location: AgentServerLocation }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const [isExpanded, setIsExpanded] = React.useState(false);
   const isRemote = location === "remote";
   const title = isRemote
@@ -1372,7 +1372,7 @@ function AddBackendChooser({
   onSelectProvider: () => void;
   source: BackendAddedSource;
 }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const [selectedOption, setSelectedOption] =
     React.useState<AddBackendOption>("cloud");
   const [agentServerLocation, setAgentServerLocation] =
@@ -1621,7 +1621,7 @@ function AddBackendAddModeBody({
   onClose: () => void;
   source: BackendAddedSource;
 }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const [providerOpen, setProviderOpen] = React.useState(false);
   const railRef = React.useRef<HTMLDivElement>(null);
 
@@ -1739,7 +1739,7 @@ export function BackendFormModal({
   source = "add_backend_modal",
   hideCloseButton = false,
 }: BackendFormModalProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   if (mode === "add") {
     return (

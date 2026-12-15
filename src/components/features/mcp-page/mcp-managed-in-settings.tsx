@@ -16,7 +16,7 @@ interface McpManagedInSettingsProps {
 export function McpManagedInSettings({
   settingsUrl,
 }: McpManagedInSettingsProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   return (
     <div

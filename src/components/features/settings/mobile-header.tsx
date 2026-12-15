@@ -12,7 +12,7 @@ export function MobileHeader({
   isMobileMenuOpen,
   onToggleMenu,
 }: MobileHeaderProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   return (
     <div className="flex items-center justify-between pt-8 mb-4 md:hidden">

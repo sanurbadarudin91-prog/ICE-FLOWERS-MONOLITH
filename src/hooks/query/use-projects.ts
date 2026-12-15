@@ -1,5 +1,5 @@
 import { useQueries, useQuery } from "@tanstack/react-query";
-import { HttpError } from "@openhands/typescript-client";
+import { HttpError } from "@ice-flowers/typescript-client";
 
 import ProjectsService, {
   type Project,

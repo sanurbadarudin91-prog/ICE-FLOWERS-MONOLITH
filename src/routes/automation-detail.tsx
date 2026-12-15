@@ -102,7 +102,7 @@ export const clientLoader = () => {
 };
 
 export default function AutomationDetail() {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { automationId } = useParams();
   const [searchParams] = useSearchParams();
   const highlightedRunId = searchParams.get("run");

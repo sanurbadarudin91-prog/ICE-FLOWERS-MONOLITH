@@ -7,7 +7,7 @@ export interface ChatStopButtonProps {
 }
 
 export function ChatStopButton({ handleStop }: ChatStopButtonProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   return (
     <button

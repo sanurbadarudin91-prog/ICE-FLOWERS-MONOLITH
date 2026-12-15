@@ -45,7 +45,7 @@ export function CustomServerEditor({
   onClose,
   onDeleted,
 }: CustomServerEditorProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { mutate: addMcpServer, isPending: isAdding } = useAddMcpServer();
   const { mutate: updateMcpServer, isPending: isUpdating } =
     useUpdateMcpServer();

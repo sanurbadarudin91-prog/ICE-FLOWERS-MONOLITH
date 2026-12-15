@@ -5,15 +5,15 @@ import {
   HOOK_EVENT_FIELDS,
   HookType,
   HttpError,
-} from "@openhands/typescript-client";
+} from "@ice-flowers/typescript-client";
 import type {
   ACPEffortOption,
   ACPModelInfo,
   ConversationRuntimeInfo,
   HookConfig,
-} from "@openhands/typescript-client";
-import { ServerClient } from "@openhands/typescript-client/clients";
-import { SKILLS_CATALOG } from "@openhands/extensions/skills";
+} from "@ice-flowers/typescript-client";
+import { ServerClient } from "@ice-flowers/typescript-client/clients";
+import { SKILLS_CATALOG } from "@ice-flowers/extensions/skills";
 import { DEFAULT_SETTINGS } from "#/services/settings";
 import { ExecutionStatus } from "#/types/agent-server/core";
 import {
@@ -349,7 +349,7 @@ export function buildRuntimeServicesSystemSuffix(
     }
     if (automation.auth_env_var) {
       // X-Session-API-Key is the local convention shared by the agent-server
-      // and automation backend (see openhands-automation auth.py).
+      // and automation backend (see ice-flowers-automation auth.py).
       lines.push(
         `    Auth:    header 'X-Session-API-Key: $${automation.auth_env_var}'`,
       );
@@ -474,7 +474,7 @@ export function toAppConversation(
       : getDefaultConversationTitle(info.id),
     trigger: null,
     pr_number: [],
-    agent_kind: isAcp ? "acp" : "openhands",
+    agent_kind: isAcp ? "acp" : "ice-flowers",
     acp_server: acpServer,
     acp_available_models: isAcp
       ? toAcpModelOptions(info.available_models)
@@ -917,7 +917,7 @@ function getConversationRuntimeOptions(conversationSettings: SettingsRecord) {
   const worktreeOptions = {
     ...(typeof base === "string" && base !== "default_branch" ? { base } : {}),
     ...(base === "ref" && typeof ref === "string" ? { ref } : {}),
-    ...(typeof branchPrefix === "string" && branchPrefix !== "openhands/"
+    ...(typeof branchPrefix === "string" && branchPrefix !== "ice-flowers/"
       ? { branch_prefix: branchPrefix }
       : {}),
   };
@@ -1033,7 +1033,7 @@ function buildAgentContext(
 
   return {
     ...existingContext,
-    // Public skills are bundled at build time from the @openhands/extensions
+    // Public skills are bundled at build time from the @ice-flowers/extensions
     // npm package and passed directly in agent_context.skills. Setting
     // load_public_skills to false tells the agent-server SDK to skip its own
     // extensions-repo clone — the frontend is the sole source of public
@@ -1259,7 +1259,7 @@ export function buildStartConversationRequest(
       options.profileHasRouter ?? false,
     ),
     // Sent with the form tool below, which only ICE-FLOWERS profiles get.
-    options.automationSetup && options.agentProfileKind === "openhands"
+    options.automationSetup && options.agentProfileKind === "ice-flowers"
       ? [AUTOMATION_SETUP_SYSTEM_SUFFIX, options.automationSetupContext]
           .filter(Boolean)
           .join("\n\n")
@@ -1316,7 +1316,7 @@ export function buildStartConversationRequest(
     // requires restarting a long-running dev agent-server before new
     // conversations can start.
     client_tools:
-      options.agentProfileKind === "openhands"
+      options.agentProfileKind === "ice-flowers"
         ? [
             CANVAS_UI_CLIENT_TOOL,
             LAUNCH_CHILD_CONVERSATION_CLIENT_TOOL,
@@ -1475,7 +1475,7 @@ export function buildStartPlanningConversationRequest(options: {
       // mirrors how the frontend builds every agent, so the local planner is
       // not context-starved relative to the code agent.
       agent_context: agentContext,
-      // Mirror the SDK planning preset's condenser (openhands-tools preset
+      // Mirror the SDK planning preset's condenser (ice-flowers-tools preset
       // `get_planning_condenser`): a larger rolling window and more pinned
       // initial context than the default, with its own usage_id so its
       // summarization LLM calls are attributed separately. The planning
@@ -1602,7 +1602,7 @@ async function resolveDefaultProfileSkillEnablement(): Promise<SkillEnablement |
     const { profile } = await AgentProfilesService.getProfile(
       WELL_KNOWN_DEFAULT_AGENT_PROFILE_NAME,
     );
-    return profile.agent_kind === "openhands"
+    return profile.agent_kind === "ice-flowers"
       ? profileSkillEnablement(profile as StoredICE-FLOWERSProfile)
       : null;
   } catch (error) {
@@ -1627,9 +1627,9 @@ async function resolveAgentProfileSkillEnablement(
     const summary = profiles.find(
       (profile) => profile.id === (agentProfileId ?? activeId),
     );
-    if (summary?.agent_kind !== "openhands") return null;
+    if (summary?.agent_kind !== "ice-flowers") return null;
     const { profile } = await AgentProfilesService.getProfile(summary.name);
-    return profile.agent_kind === "openhands"
+    return profile.agent_kind === "ice-flowers"
       ? profileSkillEnablement(profile as StoredICE-FLOWERSProfile)
       : null;
   } catch (error) {

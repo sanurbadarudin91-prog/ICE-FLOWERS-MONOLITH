@@ -14,7 +14,7 @@ interface ActionTooltipProps {
 }
 
 export function ActionTooltip({ type, onClick }: ActionTooltipProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   const isConfirm = type === "confirm";
 

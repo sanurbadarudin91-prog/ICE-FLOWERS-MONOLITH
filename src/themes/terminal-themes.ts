@@ -82,9 +82,9 @@ const paper: ITheme = {
 };
 
 const palettes: Record<ColorThemeKey, ITheme> = {
-  "openhands-deepsea": dark,
-  "openhands-neutral": dark,
-  "openhands-neo": dark,
+  "ice-flowers-deepsea": dark,
+  "ice-flowers-neutral": dark,
+  "ice-flowers-neo": dark,
   "light-plus": light,
   "solarized-light": solarized,
   paper,

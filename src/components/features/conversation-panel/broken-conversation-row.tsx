@@ -20,7 +20,7 @@ export function BrokenConversationRow({
   conversation,
   onDelete,
 }: BrokenConversationRowProps) {
-  const { t, i18n } = useTranslation("openhands");
+  const { t, i18n } = useTranslation("ice-flowers");
   const {
     id,
     title,

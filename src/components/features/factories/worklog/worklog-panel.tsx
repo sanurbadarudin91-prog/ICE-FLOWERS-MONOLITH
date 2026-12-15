@@ -25,7 +25,7 @@ function orderWorklogs(worklogs: Worklog[]): Worklog[] {
 }
 
 export function WorklogPanel({ factoryId }: { factoryId: string }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const [searchParams, setSearchParams] = useSearchParams();
   const [showJson, setShowJson] = useState(false);
   const { data, isLoading, isError, error, refetch } = useWorklogs(factoryId);

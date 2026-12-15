@@ -19,7 +19,7 @@ import {
  * with the canvas, so Back should return here (OHE-3242).
  */
 export function CloudSettingsLink() {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { active } = useActiveBackendContext();
   const { backend, orgId } = active;
 

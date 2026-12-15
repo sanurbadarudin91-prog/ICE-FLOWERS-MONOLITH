@@ -22,7 +22,7 @@ import { isUnpricedUsage } from "#/utils/conversation-metrics";
  * updates plus a 30s REST poll while the tab is mounted.
  */
 export function UsagePanel() {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const metrics = useLiveConversationMetrics();
   const { data: conversation } = useActiveConversation();
   // ACP conversations (e.g. Claude Code) draw on the CLI's own subscription

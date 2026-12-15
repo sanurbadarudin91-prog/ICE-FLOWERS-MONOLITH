@@ -8,7 +8,7 @@ import {
   Settings,
   SlidersHorizontal,
 } from "lucide-react";
-import type { IntegrationCatalogEntry } from "@openhands/extensions/integrations";
+import type { IntegrationCatalogEntry } from "@ice-flowers/extensions/integrations";
 import { ModalBackdrop } from "#/components/shared/modals/modal-backdrop";
 import { ModalCloseButton } from "#/components/shared/modals/modal-close-button";
 import { BrandButton } from "#/components/features/settings/brand-button";
@@ -29,7 +29,7 @@ export type BuiltInIntegrationState = "connected" | "connect";
  * An instruction to the agent rather than UI copy, so it is intentionally in
  * English and not localized.
  */
-const USAGE_EXAMPLE = "@openhands Please complete this task!";
+const USAGE_EXAMPLE = "@ice-flowers Please complete this task!";
 
 interface BuiltInIntegrationChoiceModalProps {
   /** The built-in integration that already covers the selected automation. */
@@ -56,7 +56,7 @@ export function BuiltInIntegrationChoiceModal({
   onUseBuiltIn,
   onContinuePolling,
 }: BuiltInIntegrationChoiceModalProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { name } = integration;
   const isConnected = state === "connected";
   const [selectedTab, setSelectedTab] = React.useState<"built-in" | "polling">(

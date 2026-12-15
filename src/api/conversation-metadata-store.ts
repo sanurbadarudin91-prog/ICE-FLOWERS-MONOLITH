@@ -1,7 +1,7 @@
 import { Provider } from "#/types/settings";
 import type { PluginSpec } from "#/api/conversation-service/agent-server-conversation-service.types";
 
-const STORAGE_KEY = "openhands-agent-server-conversation-metadata";
+const STORAGE_KEY = "ice-flowers-agent-server-conversation-metadata";
 
 export type WorkspaceMode = "local_repo" | "new_worktree" | "agent-execution-module_agent-execution-module";
 

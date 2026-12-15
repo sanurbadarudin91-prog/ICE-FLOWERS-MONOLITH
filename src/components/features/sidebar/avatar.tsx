@@ -6,7 +6,7 @@ interface AvatarProps {
 }
 
 export function Avatar({ src }: AvatarProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   return (
     <img
       src={src}

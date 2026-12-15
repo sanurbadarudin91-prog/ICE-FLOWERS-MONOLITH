@@ -130,7 +130,7 @@ function filterAgents(
  * files, and the terminal all work unmodified.
  */
 export function ManagedAgentsView({ onBack, onDone }: ManagedAgentsViewProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const queryClient = useQueryClient();
   const { backends } = useActiveBackendContext();
   const { detach } = useMarsTunnelBackend();

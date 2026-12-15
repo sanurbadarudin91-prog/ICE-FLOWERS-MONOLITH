@@ -1,7 +1,7 @@
 /**
  * Telemetry service for tracking library usage.
  *
- * This module handles anonymous telemetry for the @openhands/agent-canvas package
+ * This module handles anonymous telemetry for the @ice-flowers/agent-canvas package
  * using the PostHog SDK for reliable event delivery with batching, retry logic,
  * and offline support.
  *
@@ -12,7 +12,7 @@
  * - Users can opt out of all future tracking by declining consent.
  *
  * AD BLOCKER BYPASS:
- * By default, telemetry is routed through ICE-FLOWERS' reverse proxy (z.openhands.dev)
+ * By default, telemetry is routed through ICE-FLOWERS' reverse proxy (z.ice-flowers.dev)
  * to avoid being blocked by ad blockers. Library consumers can override this with:
  * - VITE_POSTHOG_HOST: Custom proxy URL or direct PostHog URL
  * - VITE_POSTHOG_UI_HOST: PostHog UI host (defaults to https://us.posthog.com)
@@ -52,14 +52,14 @@ import {
 } from "#/services/telemetry-context";
 import { randomUUID } from "#/utils/random-uuid";
 
-const TELEMETRY_CONSENT_KEY = "openhands-telemetry-consent";
+const TELEMETRY_CONSENT_KEY = "ice-flowers-telemetry-consent";
 const TELEMETRY_CONSENT_PENDING_CLOUD_SYNC_KEY =
-  "openhands-telemetry-consent-pending-cloud-sync";
+  "ice-flowers-telemetry-consent-pending-cloud-sync";
 const TELEMETRY_CONSENT_PENDING_LOCAL_REVOCATION_KEY =
-  "openhands-telemetry-consent-pending-local-revocation";
-const TELEMETRY_CONSENT_CHANGE_EVENT = "openhands-telemetry-consent-change";
-const TELEMETRY_FIRST_USE_KEY = "openhands-telemetry-first-use";
-const TELEMETRY_SESSION_KEY = "openhands-telemetry-session";
+  "ice-flowers-telemetry-consent-pending-local-revocation";
+const TELEMETRY_CONSENT_CHANGE_EVENT = "ice-flowers-telemetry-consent-change";
+const TELEMETRY_FIRST_USE_KEY = "ice-flowers-telemetry-first-use";
+const TELEMETRY_SESSION_KEY = "ice-flowers-telemetry-session";
 const POSTHOG_BOOTSTRAP_STORAGE_PREFIX = "posthog_bootstrap";
 
 const POSTHOG_INSTANCE_NAME = "agent-canvas";
@@ -72,10 +72,10 @@ const DEFAULT_POSTHOG_API_KEY: string =
   defaults.telemetry.posthogApiKey;
 
 // Default to ICE-FLOWERS' reverse proxy to bypass ad blockers.
-// The proxy at z.openhands.dev routes to PostHog's US region.
+// The proxy at z.ice-flowers.dev routes to PostHog's US region.
 // Library consumers can override this with their own proxy or direct PostHog URL.
 const DEFAULT_POSTHOG_HOST =
-  import.meta.env.VITE_POSTHOG_HOST || "https://z.openhands.dev";
+  import.meta.env.VITE_POSTHOG_HOST || "https://z.ice-flowers.dev";
 
 // UI host is needed for PostHog features like toolbar to work correctly
 // when using a reverse proxy. Defaults to US region.

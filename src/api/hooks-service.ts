@@ -1,5 +1,5 @@
-import { HooksClient } from "@openhands/typescript-client/clients";
-import type { HookConfig } from "@openhands/typescript-client";
+import { HooksClient } from "@ice-flowers/typescript-client/clients";
+import type { HookConfig } from "@ice-flowers/typescript-client";
 import { getAgentServerWorkingDir } from "./agent-server-config";
 import { getEffectiveLocalBackend } from "./backend-registry/active-store";
 import { getAgentServerClientOptions } from "./agent-server-client-options";
@@ -11,13 +11,13 @@ const HOOKS_LOAD_TIMEOUT_MS = 5000;
 class HooksService {
   /**
    * Load hooks from the agent-server by calling POST /api/hooks: the
-   * workspace's `.openhands/hooks.json` merged with the user hooks file
-   * (`~/.openhands/hooks.json`) on agent-servers that read it (#5733 in
+   * workspace's `.ice-flowers/hooks.json` merged with the user hooks file
+   * (`~/.ice-flowers/hooks.json`) on agent-servers that read it (#5733 in
    * ICE-FLOWERS/software-agent-sdk). Returns the HookConfig, or null.
    * Gracefully returns null when no usable local backend is available
    * (cloud backend, unseeded registry, or older agent-server).
    * `projectDir` must be the workspace root: the agent-server checks
-   * `<project_dir>/.openhands/hooks.json` literally and never walks parents.
+   * `<project_dir>/.ice-flowers/hooks.json` literally and never walks parents.
    */
   static async loadWorkspaceHooks(
     projectDir?: string,

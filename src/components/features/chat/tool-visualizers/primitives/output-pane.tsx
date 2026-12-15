@@ -28,7 +28,7 @@ export function OutputPane({
   copy = true,
   expansionKey,
 }: OutputPaneProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const showExitBadge = exitCode != null && exitCode !== 0 && exitCode !== -1;
 
   return (

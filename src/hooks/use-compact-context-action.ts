@@ -24,7 +24,7 @@ import { retrieveAxiosErrorMessage } from "#/utils/retrieve-axios-error-message"
  * composer context-window popover.
  */
 export function useCompactContextAction(perTurnToken: number = 0) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const queryClient = useQueryClient();
   const { data: conversation } = useActiveConversation();
   const { curAgentState } = useAgentState();

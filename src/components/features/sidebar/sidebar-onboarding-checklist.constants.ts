@@ -5,25 +5,25 @@ import type {
 } from "#/hooks/use-tracking";
 
 const SCHEDULED_TASKS_DOCS_URL =
-  "https://docs.openhands.dev/openhands/usage/agent-canvas/prebuilt-automations";
+  "https://docs.ice-flowers.dev/ice-flowers/usage/agent-canvas/prebuilt-automations";
 
-/** Canonical Slack invite redirect from openhands.dev. */
-export const OPENHANDS_SLACK_COMMUNITY_URL = "https://openhands.dev/joinslack";
+/** Canonical Slack invite redirect from ice-flowers.dev. */
+export const OPENHANDS_SLACK_COMMUNITY_URL = "https://ice-flowers.dev/joinslack";
 
 export const SIDEBAR_ONBOARDING_CHECKLIST_DISMISSED_STORAGE_KEY =
-  "openhands-sidebar-onboarding-checklist-dismissed";
+  "ice-flowers-sidebar-onboarding-checklist-dismissed";
 
 export const SIDEBAR_ONBOARDING_CHECKLIST_DISMISSED_CHANGE_EVENT =
-  "openhands-sidebar-onboarding-checklist-dismissed-change";
+  "ice-flowers-sidebar-onboarding-checklist-dismissed-change";
 
 export const SIDEBAR_ONBOARDING_CHECKLIST_MINIMIZED_STORAGE_KEY =
-  "openhands-sidebar-onboarding-checklist-minimized";
+  "ice-flowers-sidebar-onboarding-checklist-minimized";
 
 export const SIDEBAR_ONBOARDING_CHECKLIST_CUSTOMIZE_EXPLORED_STORAGE_KEY =
-  "openhands-sidebar-onboarding-checklist-customize-explored";
+  "ice-flowers-sidebar-onboarding-checklist-customize-explored";
 
 export const SIDEBAR_ONBOARDING_CHECKLIST_SLACK_JOINED_STORAGE_KEY =
-  "openhands-sidebar-onboarding-checklist-slack-joined";
+  "ice-flowers-sidebar-onboarding-checklist-slack-joined";
 
 export const SIDEBAR_ONBOARDING_CHECKLIST_ITEM_IDS = [
   "configure-llm",
@@ -145,16 +145,16 @@ export const SIDEBAR_ONBOARDING_CHECKLIST_DOCS_URLS: Record<
   string
 > = {
   "configure-llm":
-    "https://docs.openhands.dev/openhands/usage/settings/llm-settings#llm-profiles",
+    "https://docs.ice-flowers.dev/ice-flowers/usage/settings/llm-settings#llm-profiles",
   "configure-subscription-agent":
-    "https://docs.openhands.dev/openhands/usage/agent-canvas/acp-agents",
+    "https://docs.ice-flowers.dev/ice-flowers/usage/agent-canvas/acp-agents",
   "start-conversation":
-    "https://docs.openhands.dev/openhands/usage/agent-canvas/backends",
+    "https://docs.ice-flowers.dev/ice-flowers/usage/agent-canvas/backends",
   "schedule-task": SCHEDULED_TASKS_DOCS_URL,
   "customize-agent":
-    "https://docs.openhands.dev/openhands/usage/agent-canvas/customize-and-settings",
-  "connect-mcp": "https://docs.openhands.dev/overview/model-context-protocol",
-  "join-slack": "https://docs.openhands.dev/overview/community",
+    "https://docs.ice-flowers.dev/ice-flowers/usage/agent-canvas/customize-and-settings",
+  "connect-mcp": "https://docs.ice-flowers.dev/overview/model-context-protocol",
+  "join-slack": "https://docs.ice-flowers.dev/overview/community",
 };
 
 export function isCustomizeChecklistPath(path: string): boolean {

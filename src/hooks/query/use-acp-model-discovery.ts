@@ -1,6 +1,6 @@
 import { useEffect, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
-import type { ACPModelDiscovery } from "@openhands/typescript-client";
+import type { ACPModelDiscovery } from "@ice-flowers/typescript-client";
 import AcpService from "#/api/acp-service/acp-service.api";
 import { useActiveBackend } from "#/contexts/active-backend-context";
 import { useSearchSecrets } from "#/hooks/query/use-get-secrets";

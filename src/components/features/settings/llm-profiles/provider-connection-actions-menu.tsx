@@ -36,7 +36,7 @@ export function ProviderConnectionActionsMenu({
   onClose,
   anchorRef,
 }: ProviderConnectionActionsMenuProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const menuRef = useRef<HTMLDivElement>(null);
   const menuItemsRef = useRef<(HTMLButtonElement | null)[]>([]);
 

@@ -49,7 +49,7 @@ export function ChangeRunAsModal({
   onConfirm,
   onCancel,
 }: ChangeRunAsModalProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const targets = serviceAccounts.filter(
     (account) => !account.is_disabled && account.id !== currentRunAsId,
   );

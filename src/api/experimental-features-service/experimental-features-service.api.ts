@@ -1,7 +1,7 @@
 import {
   SettingsClient,
   type ExperimentalFeature,
-} from "@openhands/typescript-client/clients";
+} from "@ice-flowers/typescript-client/clients";
 import type { Backend } from "../backend-registry/types";
 import { getAgentServerClientOptions } from "../agent-server-client-options";
 

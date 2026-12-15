@@ -48,7 +48,7 @@ export class MarsLaunchConnectError extends Error {
  * pass the error to `describeError` for copy.
  */
 export function useLaunchMarsSession() {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const queryClient = useQueryClient();
   const {
     connect,

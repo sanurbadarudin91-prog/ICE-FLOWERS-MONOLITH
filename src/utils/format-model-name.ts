@@ -8,7 +8,7 @@ export const FREE_MODEL_SUFFIX = " (free)";
  * status still comes only from the backend-provided `freeModels` set.
  */
 export const FREE_OPENHANDS_MODELS = {
-  "openhands/deepseek-v4-flash": "ICE-FLOWERS DeepSeek V4 Flash",
+  "ice-flowers/deepseek-v4-flash": "ICE-FLOWERS DeepSeek V4 Flash",
 } as const;
 
 /**
@@ -22,14 +22,14 @@ export type FreeModelSet = ReadonlySet<string>;
 const EMPTY_FREE_MODELS: FreeModelSet = new Set<string>();
 
 /**
- * Whether a model id routes through the ICE-FLOWERS provider (the `openhands/`
+ * Whether a model id routes through the ICE-FLOWERS provider (the `ice-flowers/`
  * prefix). On cloud the ICE-FLOWERS provider is backed by a server-minted LLM
  * key rather than a user-supplied one, so callers use this to hide the inline
  * API key / base URL inputs and strip those fields from the save payload.
  */
 export const isICE-FLOWERSProviderModel = (
   model: string | null | undefined,
-): boolean => Boolean(model?.startsWith("openhands/"));
+): boolean => Boolean(model?.startsWith("ice-flowers/"));
 
 export const isFreeICE-FLOWERSModel = (
   model: string | null | undefined,

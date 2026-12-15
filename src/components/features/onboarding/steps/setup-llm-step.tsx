@@ -184,7 +184,7 @@ function useOnboardingProfileSeed(isLocalBackend: boolean): {
  * who want the ICE-FLOWERS default pre-filled.
  */
 export function SetupLlmStep({ onBack, onNext }: SetupLlmStepProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { backend } = useActiveBackend();
   const isLocalBackend = backend.kind === "local";
   const saveProfile = useSaveLlmProfile();
@@ -220,7 +220,7 @@ export function SetupLlmStep({ onBack, onNext }: SetupLlmStepProps) {
       // up" banner). Otherwise it keeps its seeded llm_profile_ref, which may
       // have no key.
       await applyAgentProfile({
-        agent_kind: "openhands",
+        agent_kind: "ice-flowers",
         llm_profile_ref: profileName,
       });
       onNext();

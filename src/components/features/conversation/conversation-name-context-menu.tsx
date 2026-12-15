@@ -115,7 +115,7 @@ export function ConversationNameContextMenu({
 }: ConversationNameContextMenuProps) {
   const isMobile = useBreakpoint();
 
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { backend, orgId } = useActiveBackend();
   const { data: conversation } = useActiveConversation();
   const isArchivedConversation = useIsArchivedConversation();

@@ -24,7 +24,7 @@ export interface SkillInstallRestartBannerProps {
 export function SkillInstallRestartBanner({
   conversationId,
 }: SkillInstallRestartBannerProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { installs, dismissAll } = useSkillInstalls(conversationId);
   const { backend } = useActiveBackend();
   const { mutate: createConversation, isPending } = useCreateConversation();

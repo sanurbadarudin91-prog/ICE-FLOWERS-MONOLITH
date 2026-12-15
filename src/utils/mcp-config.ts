@@ -4,7 +4,7 @@ import type {
   MCPConfigPatch,
   MCPServer,
   MCPServerPatch,
-} from "@openhands/typescript-client";
+} from "@ice-flowers/typescript-client";
 import { isMcpAuthCredential } from "#/types/mcp-auth";
 import type { MCPServerConfig } from "#/types/mcp-server";
 import type { Settings } from "#/types/settings";

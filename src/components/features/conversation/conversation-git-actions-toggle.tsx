@@ -36,7 +36,7 @@ interface ConversationGitActionsToggleProps {
 export function ConversationGitActionsToggle({
   className,
 }: ConversationGitActionsToggleProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const isArchivedConversation = useIsArchivedConversation();
   const { data: conversation } = useActiveConversation();
   const [isGitMenuOpen, setIsGitMenuOpen] = useState(false);

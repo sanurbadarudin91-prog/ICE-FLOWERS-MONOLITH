@@ -27,7 +27,7 @@ export function ConversationStartupProgress({
   editLabel,
   onRetry,
 }: Props) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { conversationId } = useOptionalConversationId();
   const { key: sessionKey, sessions } = useSessionActivities(conversationId);
   const session = sessions.at(-1);

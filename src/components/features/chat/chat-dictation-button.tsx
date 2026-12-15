@@ -28,7 +28,7 @@ export function ChatDictationButton({
   onTranscript,
   disabled = false,
 }: ChatDictationButtonProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { status, isSupported, toggle } = useDictation({
     onTranscript,
     onError: (error) =>

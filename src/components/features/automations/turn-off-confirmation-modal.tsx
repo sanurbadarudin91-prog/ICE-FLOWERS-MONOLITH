@@ -16,7 +16,7 @@ export function TurnOffConfirmationModal({
   onConfirm,
   onCancel,
 }: TurnOffConfirmationModalProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   if (!isOpen) return null;
 

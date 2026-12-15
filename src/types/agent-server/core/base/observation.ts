@@ -1,4 +1,4 @@
-import type { AskUserObservation } from "@openhands/typescript-client";
+import type { AskUserObservation } from "@ice-flowers/typescript-client";
 import { ObservationBase } from "./base";
 import {
   CmdOutputMetadata,

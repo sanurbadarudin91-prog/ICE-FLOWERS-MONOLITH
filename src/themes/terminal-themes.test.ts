@@ -44,12 +44,12 @@ describe("terminal themes", () => {
   );
 
   it("resets all ANSI colors when switching back to dark", () => {
-    const original = getTerminalTheme("openhands-neutral", "#eeeeee");
+    const original = getTerminalTheme("ice-flowers-neutral", "#eeeeee");
     const terminalOptions = { ...original };
     Object.assign(terminalOptions, getTerminalTheme("paper", "#111111"));
     Object.assign(
       terminalOptions,
-      getTerminalTheme("openhands-neutral", "#eeeeee"),
+      getTerminalTheme("ice-flowers-neutral", "#eeeeee"),
     );
     expect(terminalOptions).toEqual(original);
   });

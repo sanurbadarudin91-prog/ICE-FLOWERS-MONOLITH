@@ -11,7 +11,7 @@ interface Props {
 
 /** One selector for automation setup and editing, backed by the profile library. */
 export function AutomationAgentProfileSelector({ value, onChange }: Props) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { data, isLoading, isError } = useAgentProfiles();
   const isProjectAgentProfile = useIsProjectAgentProfile();
   const selected = value

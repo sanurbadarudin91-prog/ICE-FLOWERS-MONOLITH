@@ -24,7 +24,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
   vi.unstubAllEnvs();
   configureTelemetry({});
-  localStorage.removeItem("openhands-telemetry-consent");
+  localStorage.removeItem("ice-flowers-telemetry-consent");
   delete (window as unknown as Record<string, unknown>)
     .__AGENT_CANVAS_DO_NOT_TRACK__;
 });
@@ -106,7 +106,7 @@ describe("FeedbackButton", () => {
   });
 
   it("sends feedback without an email when analytics consent is denied", async () => {
-    localStorage.setItem("openhands-telemetry-consent", "denied");
+    localStorage.setItem("ice-flowers-telemetry-consent", "denied");
     const fetchMock = vi
       .fn()
       .mockResolvedValueOnce({
@@ -138,12 +138,12 @@ describe("FeedbackButton", () => {
     const body = JSON.parse(fetchMock.mock.calls[1][1].body);
     expect(body.properties.$survey_response).toBe("An anonymous idea");
     expect(body.properties.feedback_email).toBeUndefined();
-    expect(localStorage.getItem("openhands-telemetry-consent")).toBe("denied");
+    expect(localStorage.getItem("ice-flowers-telemetry-consent")).toBe("denied");
   });
 
   it("submits a chosen email with feedback without creating a profile", async () => {
     configureTelemetry({ apiKey: "phc_feedback_project" });
-    localStorage.setItem("openhands-telemetry-consent", "denied");
+    localStorage.setItem("ice-flowers-telemetry-consent", "denied");
     const fetchMock = vi
       .fn()
       .mockResolvedValueOnce({
@@ -178,7 +178,7 @@ describe("FeedbackButton", () => {
       "FEEDBACK$SUCCESS",
     );
     expect(fetchMock.mock.calls[0][0]).toContain("token=phc_feedback_project");
-    expect(fetchMock.mock.calls[1][0]).toBe("https://z.openhands.dev/capture/");
+    expect(fetchMock.mock.calls[1][0]).toBe("https://z.ice-flowers.dev/capture/");
     const body = JSON.parse(fetchMock.mock.calls[1][1].body);
     expect(body.api_key).toBe("phc_feedback_project");
     expect(body.properties.$survey_response).toBe("Please follow up");
@@ -192,7 +192,7 @@ describe("FeedbackButton", () => {
     expect(body.properties.feedback_email).toBe("person@example.com");
     expect(body.properties.$process_person_profile).toBe(false);
     expect(body.distinct_id).not.toBe("person@example.com");
-    expect(localStorage.getItem("openhands-telemetry-consent")).toBe("denied");
+    expect(localStorage.getItem("ice-flowers-telemetry-consent")).toBe("denied");
     fireEvent.click(screen.getByRole("button", { name: "BUTTON$CLOSE" }));
     fireEvent.click(screen.getByRole("button", { name: "FEEDBACK$TITLE" }));
     expect(getEmailInput()).toHaveValue("");

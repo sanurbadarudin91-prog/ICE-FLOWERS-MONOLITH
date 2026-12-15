@@ -38,7 +38,7 @@ export function ProfileScopeList({
   deletableNames,
   isDeleteDisabled = false,
 }: ProfileScopeListProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   return (
     <ul data-testid={`${testId}-list`} className="flex flex-col gap-2.5">
       {items.map(({ name, description }) => (

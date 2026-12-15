@@ -1,4 +1,4 @@
-import type { AgentKind } from "@openhands/typescript-client";
+import type { AgentKind } from "@ice-flowers/typescript-client";
 import type { AgentProfileSummary } from "#/api/agent-profiles-service/agent-profiles-service.api";
 import { useAgentProfiles } from "#/hooks/query/use-agent-profiles";
 import { useSettings } from "#/hooks/query/use-settings";
@@ -36,7 +36,7 @@ export function useActiveAgentProfile(): {
   else if (
     !isError &&
     (isLoading || backend.kind === "cloud") &&
-    (settingsKind === "acp" || settingsKind === "openhands")
+    (settingsKind === "acp" || settingsKind === "ice-flowers")
   )
     agentKind = settingsKind;
   return { activeProfile, agentKind, isLoading, isError };

@@ -13,7 +13,7 @@ interface SettingsMobileHubProps {
 }
 
 export function SettingsMobileHub({ navigationItems }: SettingsMobileHubProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   const navItems = navigationItems.filter(
     (item): item is Extract<SettingsNavRenderedItem, { type: "item" }> =>

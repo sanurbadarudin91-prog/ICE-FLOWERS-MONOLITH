@@ -27,7 +27,7 @@ export function ProviderConnectionRow({
   onEdit,
   onDelete,
 }: ProviderConnectionRowProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const [menuOpen, setMenuOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
 

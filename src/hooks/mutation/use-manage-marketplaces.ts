@@ -24,7 +24,7 @@ function useMarketplaceMutation<TVariables, TResult>(
   onSuccess?: () => void,
 ) {
   const queryClient = useQueryClient();
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   return useMutation({
     meta: { disableToast: true },
     mutationFn,
@@ -77,7 +77,7 @@ interface InstallEntryVariables {
  */
 export function useInstallMarketplaceEntry() {
   const queryClient = useQueryClient();
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   return useMarketplaceMutation(
     ({ marketplace, ...request }: InstallEntryVariables) =>
       MarketplacesService.installEntry(marketplace, request),

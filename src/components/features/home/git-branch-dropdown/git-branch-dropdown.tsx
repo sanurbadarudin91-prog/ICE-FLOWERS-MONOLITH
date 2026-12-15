@@ -46,7 +46,7 @@ export function GitBranchDropdown({
   disabled = false,
   className,
 }: GitBranchDropdownProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const [inputValue, setInputValue] = useState("");
   const [userManuallyCleared, setUserManuallyCleared] = useState(false);
   const debouncedInputValue = useDebounce(inputValue, 300);

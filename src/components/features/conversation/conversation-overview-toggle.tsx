@@ -31,7 +31,7 @@ interface ConversationOverviewToggleProps {
 export function ConversationOverviewToggle({
   className,
 }: ConversationOverviewToggleProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const isArchivedConversation = useIsArchivedConversation();
   const { conversationId } = useOptionalConversationId();
   const triggerRef = useRef<HTMLDivElement>(null);

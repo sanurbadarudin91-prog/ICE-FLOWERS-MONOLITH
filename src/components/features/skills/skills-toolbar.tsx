@@ -18,7 +18,7 @@ export function SkillsToolbar({
   onOpenFilters,
   placeholderKey = I18nKey.SETTINGS$SKILLS_SEARCH_PLACEHOLDER,
 }: SkillsToolbarProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   return (
     <div data-testid="skills-toolbar" className="flex items-stretch gap-2">

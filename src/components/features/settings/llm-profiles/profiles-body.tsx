@@ -95,7 +95,7 @@ export function ProfilesBody({
   isActivating,
   isModelUnlisted,
 }: ProfilesBodyProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   const renderRow = (profile: ProfileInfo) => (
     <ProfileRow

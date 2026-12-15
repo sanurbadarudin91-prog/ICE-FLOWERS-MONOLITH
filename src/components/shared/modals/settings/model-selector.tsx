@@ -20,7 +20,7 @@ import type { LLMProvider } from "#/api/config-service/config-service.types";
 // Sorts by the label the picker shows, keeping the managed ICE-FLOWERS provider
 // first as the backend does.
 const compareProviderLabels = (a: LLMProvider, b: LLMProvider) =>
-  Number(b.name === "openhands") - Number(a.name === "openhands") ||
+  Number(b.name === "ice-flowers") - Number(a.name === "ice-flowers") ||
   mapProvider(a.name).localeCompare(mapProvider(b.name), undefined, {
     sensitivity: "base",
   });
@@ -178,7 +178,7 @@ export function ModelSelector({
     return () => observer.disconnect();
   }, [isSelectedModelFree, selectedModel]);
 
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   return (
     <div
@@ -265,10 +265,10 @@ export function ModelSelector({
         </ComboBox>
       </fieldset>
 
-      {selectedProvider === "openhands" && (
+      {selectedProvider === "ice-flowers" && (
         <div className="flex flex-col gap-2">
           <HelpLink
-            testId="openhands-account-help"
+            testId="ice-flowers-account-help"
             text={t(I18nKey.SETTINGS$NEED_OPENHANDS_ACCOUNT)}
             linkText={t(I18nKey.SETTINGS$CLICK_HERE)}
             href={PRODUCT_URL.PRODUCTION}
@@ -392,7 +392,7 @@ export function ModelSelector({
             {t(I18nKey.CONFIGURATION$ERROR_FETCH_MODELS)}
           </p>
         )}
-        {selectedProvider === "openhands" && freeModelNames.length > 0 ? (
+        {selectedProvider === "ice-flowers" && freeModelNames.length > 0 ? (
           <FreeICE-FLOWERSModelsNote
             modelIds={freeModelNames.map(
               (name) => `${selectedProvider}/${name}`,

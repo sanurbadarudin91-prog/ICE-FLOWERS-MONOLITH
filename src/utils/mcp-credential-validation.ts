@@ -1,4 +1,4 @@
-import { INTEGRATION_CATALOG as MCP_MARKETPLACE } from "@openhands/extensions/integrations";
+import { INTEGRATION_CATALOG as MCP_MARKETPLACE } from "@ice-flowers/extensions/integrations";
 import {
   findCatalogEntryForServer,
   getMcpMarketplaceCatalog,

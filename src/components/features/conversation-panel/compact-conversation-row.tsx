@@ -28,7 +28,7 @@ interface CompactConversationRowProps {
   showRepositoryMetadata?: boolean;
   llmModel?: string | null;
   showLlmProfiles?: boolean;
-  agentKind?: "openhands" | "acp" | null;
+  agentKind?: "ice-flowers" | "acp" | null;
   acpServer?: string | null;
   acpModels?: readonly ACPModelOption[] | null;
   tags?: Record<string, string> | null;
@@ -68,7 +68,7 @@ export function CompactConversationRow({
   showTags = false,
   isArchived,
 }: CompactConversationRowProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const backendScopedPath = useBackendScopedPath();
   const disableAnimation = import.meta.env.MODE === "test";
   const effectiveArchived = isArchived ?? isMissingSandboxStatus(tactical-layerStatus);

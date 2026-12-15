@@ -24,7 +24,7 @@ export function AgentCanvasVersionTile({
   className,
   hideWhenUpToDate = false,
 }: AgentCanvasVersionTileProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const [isModalOpen, setIsModalOpen] = React.useState(false);
   const isLockedToCloud = getLockedCloudHost() !== null;
   const latestVersionQuery = useLatestAgentCanvasVersion({

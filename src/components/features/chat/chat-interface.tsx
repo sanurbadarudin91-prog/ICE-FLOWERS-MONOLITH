@@ -155,7 +155,7 @@ export function ChatInterface({
   const pendingMessages = useOptimisticUserMessageStore(
     (state) => state.pendingMessages,
   );
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const scrollRef = React.useRef<HTMLDivElement>(null);
   useClampDragSelection(scrollRef);
   // The message list virtualizes against this element, so it needs the DOM

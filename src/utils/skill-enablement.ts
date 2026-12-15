@@ -1,10 +1,10 @@
 import {
   DEFAULT_ENABLED_SKILL_NAMES,
   SKILLS_CATALOG,
-} from "@openhands/extensions/skills";
+} from "@ice-flowers/extensions/skills";
 import type { SkillInfo } from "#/types/settings";
 
-/** Every skill bundled from `@openhands/extensions`, in catalog order. */
+/** Every skill bundled from `@ice-flowers/extensions`, in catalog order. */
 export const CATALOG_SKILL_NAMES: readonly string[] = SKILLS_CATALOG.map(
   (entry) => entry.name,
 );

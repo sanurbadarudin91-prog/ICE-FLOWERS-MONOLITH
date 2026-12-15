@@ -16,7 +16,7 @@ export function UploadedFile({
   onRemove,
   isLoading = false,
 }: UploadedFileProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const fileExtension = getFileExtension(file.name);
 
   return (

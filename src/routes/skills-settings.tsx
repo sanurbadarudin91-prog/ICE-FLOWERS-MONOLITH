@@ -46,7 +46,7 @@ const SEARCH_URL_SYNC_DELAY_MS = 300;
 export function SkillsSettingsScreen({
   embedded = false,
 }: { embedded?: boolean } = {}) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const Main = embedded ? "div" : "main";
 
   const { backend } = useActiveBackend();

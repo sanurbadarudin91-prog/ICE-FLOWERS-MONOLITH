@@ -27,7 +27,7 @@ function VersionRow({ name, version, notReported }: VersionRowProps) {
 }
 
 export function RunningVersionsSection() {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { backend } = useActiveBackend();
   const {
     backendVersions,
@@ -39,17 +39,17 @@ export function RunningVersionsSection() {
   const notReported = t(I18nKey.SETTINGS$RUNNING_VERSIONS_NOT_REPORTED);
   const rows: VersionRowProps[] = [
     {
-      name: "@openhands/agent-canvas",
+      name: "@ice-flowers/agent-canvas",
       version: AGENT_CANVAS_CLIENT_VERSION,
       notReported,
     },
     {
-      name: "@openhands/typescript-client",
+      name: "@ice-flowers/typescript-client",
       version: OPENHANDS_TYPESCRIPT_CLIENT_VERSION,
       notReported,
     },
     {
-      name: "@openhands/extensions",
+      name: "@ice-flowers/extensions",
       version: OPENHANDS_EXTENSIONS_VERSION,
       notReported,
     },
@@ -57,32 +57,32 @@ export function RunningVersionsSection() {
       name:
         backend.kind === "cloud"
           ? t(I18nKey.SETTINGS$RUNNING_VERSIONS_CLOUD_SERVICE)
-          : "openhands-agent-server",
+          : "ice-flowers-agent-server",
       version: backendVersions?.serviceVersion ?? null,
       notReported,
     },
     {
-      name: "openhands-sdk",
+      name: "ice-flowers-sdk",
       version: backendVersions?.sdkVersion ?? null,
       notReported,
     },
     {
-      name: "openhands-tools",
+      name: "ice-flowers-tools",
       version: backendVersions?.toolsVersion ?? null,
       notReported,
     },
     {
-      name: "openhands-workspace",
+      name: "ice-flowers-workspace",
       version: backendVersions?.workspaceVersion ?? null,
       notReported,
     },
     {
-      name: "openhands-automation",
+      name: "ice-flowers-automation",
       version: automationVersions?.packageVersion ?? null,
       notReported,
     },
     {
-      name: "openhands-sdk (automation)",
+      name: "ice-flowers-sdk (automation)",
       version: automationVersions?.sdkVersion ?? null,
       notReported,
     },

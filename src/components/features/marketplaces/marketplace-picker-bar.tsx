@@ -37,7 +37,7 @@ export function MarketplacePickerBar({
   onRefresh,
   onRemove,
 }: MarketplacePickerBarProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   return (
     <section

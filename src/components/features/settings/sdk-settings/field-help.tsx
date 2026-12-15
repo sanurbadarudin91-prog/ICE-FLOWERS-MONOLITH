@@ -23,7 +23,7 @@ export const FIELD_HELP_LINKS: Record<
   "llm.api_key": {
     textKey: "SCHEMA$LLM$API_KEY$HELP_TEXT",
     linkTextKey: "SCHEMA$LLM$API_KEY$HELP_LINK_TEXT",
-    href: "https://docs.openhands.dev/usage/local-setup#getting-an-api-key",
+    href: "https://docs.ice-flowers.dev/usage/local-setup#getting-an-api-key",
   },
   // Mirror the hint shown under the LLM provider's API key field when
   // ICE-FLOWERS is selected as the active provider; the SDK reuses that active
@@ -38,7 +38,7 @@ export const FIELD_HELP_LINKS: Record<
 };
 
 export function FieldHelp({ field }: { field: SettingsFieldSchema }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const helpLink = FIELD_HELP_LINKS[field.key];
   const description = resolveSchemaFieldDescription(
     t,

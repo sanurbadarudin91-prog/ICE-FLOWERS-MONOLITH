@@ -19,7 +19,7 @@ export interface SetupPrerequisitesStepProps {
 export function SetupPrerequisitesStep({
   prerequisites,
 }: SetupPrerequisitesStepProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { blockingIntegrations, warningIntegrations } = prerequisites;
 
   return (

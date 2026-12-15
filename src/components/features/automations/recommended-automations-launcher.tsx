@@ -10,13 +10,13 @@ import {
   setConversationState,
   setPendingTaskDraft,
 } from "#/utils/conversation-local-storage";
-import type { RecommendedAutomation } from "@openhands/extensions/automations";
+import type { RecommendedAutomation } from "@ice-flowers/extensions/automations";
 import { getSettingsMcpConfig } from "#/utils/mcp-config";
 import { flattenMcpConfig } from "#/utils/mcp-installed-servers";
 import {
   INTEGRATION_CATALOG as MCP_MARKETPLACE,
   type IntegrationCatalogEntry as MarketplaceEntry,
-} from "@openhands/extensions/integrations";
+} from "@ice-flowers/extensions/integrations";
 import {
   findInstalledEntryMatch,
   getInstallableMcpConnectionOption,

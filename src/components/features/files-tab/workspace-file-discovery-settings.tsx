@@ -26,7 +26,7 @@ function DiscoveryForm({
   isSaving: boolean;
   onClose: () => void;
 }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   // An unsaved form draft is discarded on cancel or workspace navigation.
   const [patterns, setPatterns] = useState(options.excludedPatterns.join("\n"));
   const [limit, setLimit] = useState(String(options.maxFiles));
@@ -164,7 +164,7 @@ function DiscoveryControl({
 }: {
   discovery: ReturnType<typeof useWorkspaceFileDiscovery>;
 }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const [isOpen, setIsOpen] = useState(false);
   if (!discovery.canConfigure) return null;
   return (

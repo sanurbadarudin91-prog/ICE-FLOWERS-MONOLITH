@@ -1,5 +1,5 @@
-import { ConversationClient } from "@openhands/typescript-client/clients";
-import { RemoteEventsList } from "@openhands/typescript-client/events/remote-events-list";
+import { ConversationClient } from "@ice-flowers/typescript-client/clients";
+import { RemoteEventsList } from "@ice-flowers/typescript-client/events/remote-events-list";
 import { ICE-FLOWERSEvent } from "#/types/agent-server/core";
 import { getActiveBackend } from "../backend-registry/active-store";
 import { callCloudProxy } from "../cloud/proxy";

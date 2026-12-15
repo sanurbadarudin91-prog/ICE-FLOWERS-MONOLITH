@@ -100,7 +100,7 @@ export function LlmSettingsLocalView({
   onSavedProfile?: (name: string) => void;
   onCancel?: () => void;
 } = {}) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { setHideSectionHeader } = useSettingsSectionHeader();
   const saveProfile = useSaveLlmProfile();
   const activateProfile = useActivateLlmProfile();

@@ -25,7 +25,7 @@ export function CompactContextButton({
   fillPercent,
   perTurnToken = 0,
 }: CompactContextButtonProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { handleCompact, isCompacting, isDisabled, description } =
     useCompactContextAction(perTurnToken);
   const isHighFill = fillPercent > CONTEXT_FILL_WARNING_PERCENT;

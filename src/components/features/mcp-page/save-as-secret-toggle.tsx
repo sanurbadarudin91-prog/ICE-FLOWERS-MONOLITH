@@ -15,7 +15,7 @@ export function SaveAsSecretToggle({
   checked,
   onToggle,
 }: SaveAsSecretToggleProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   // @spec MCP-005 — Credential selection stays readable in every theme
   return (

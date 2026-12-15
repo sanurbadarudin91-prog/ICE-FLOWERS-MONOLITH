@@ -99,7 +99,7 @@ function StatusLine({
   conversation: ProjectConversation;
   statuses: Map<string, PullRequestStatus>;
 }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   if (conversation.attention === "asking" && conversation.ask) {
     return (
       <>
@@ -183,7 +183,7 @@ const CHIP_WORD: Partial<Record<PullRequestAttention, I18nKey>> = {
 };
 
 function PullRequestChip({ item }: { item: RowPullRequest }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const Icon = ATTENTION_ICON[item.attention];
   const word = CHIP_WORD[item.attention];
   const label = t(ATTENTION_LABEL[item.attention]);
@@ -230,7 +230,7 @@ function ConversationRow({
   fileCount: number;
   statuses: Map<string, PullRequestStatus>;
 }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const id = projectIdKey(conversation.conversation_id);
   const pullRequests = rowPullRequests(conversation, statuses);
   const hasMarks = fileCount > 0 || pullRequests.length > 0;
@@ -317,7 +317,7 @@ export function ProjectConversationList({
   /** The open conversation, if it belongs to the project. */
   conversationId?: string;
 }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { data: board, isError } = useProjectConversations(projectId);
   const { data: artifacts } = useProjectArtifacts(projectId);
   const current = conversationId ? projectIdKey(conversationId) : null;

@@ -7,4 +7,4 @@ export * from "./base";
 export * from "./events";
 
 // Union type for all ICE-FLOWERS events
-export * from "./openhands-event";
+export * from "./ice-flowers-event";

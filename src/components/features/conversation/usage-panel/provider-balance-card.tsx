@@ -17,7 +17,7 @@ function formatCredits(amount: number): string {
  * fails, so older servers degrade gracefully.
  */
 export function ProviderBalanceCard() {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { data: conversation } = useActiveConversation();
   const {
     data: balance,

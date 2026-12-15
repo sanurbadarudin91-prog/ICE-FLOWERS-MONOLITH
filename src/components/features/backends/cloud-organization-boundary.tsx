@@ -74,7 +74,7 @@ function CloudOrganizationRecovery({
 }: {
   entry: ReturnType<typeof useAllCloudOrganizations>[string];
 }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { active, backends, setActive } = useActiveBackendContext();
   return (
     <div className="min-h-full flex flex-col items-center justify-center gap-4 bg-canvas-base px-6 text-contrast">
@@ -117,7 +117,7 @@ function SuspendedOrganizationScreen({
   entry: ReturnType<typeof useAllCloudOrganizations>[string] | undefined;
   suspension: OrganizationSuspension;
 }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { active, setActive } = useActiveBackendContext();
   const orgs = entry?.orgs ?? [];
   const orgLabel = (org: (typeof orgs)[number]) =>

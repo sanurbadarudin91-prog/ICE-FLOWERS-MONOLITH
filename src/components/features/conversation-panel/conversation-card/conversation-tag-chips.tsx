@@ -97,7 +97,7 @@ function TagChipContent({
  * clipped by the chip row's ``overflow-hidden`` or the sidebar scroller.
  */
 export function ConversationTagChips({ tags }: ConversationTagChipsProps) {
-  const { t, i18n } = useTranslation("openhands");
+  const { t, i18n } = useTranslation("ice-flowers");
   const agent-execution-moduleRef = React.useRef<HTMLDivElement>(null);
   const measureRef = React.useRef<HTMLDivElement>(null);
   const triggerRef = React.useRef<HTMLButtonElement>(null);

@@ -24,7 +24,7 @@ export function SkillFiltersModal<TGroupId extends string>({
   onClearAll,
   onClose,
 }: SkillFiltersModalProps<TGroupId>) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   return (
     <ModalBackdrop

@@ -1,6 +1,6 @@
 ---
 name: release
-description: Guide the release process for @openhands/agent-canvas — review the release-please draft PR, mark it ready, merge it; the tag push publishes to npm and Docker.
+description: Guide the release process for @ice-flowers/agent-canvas — review the release-please draft PR, mark it ready, merge it; the tag push publishes to npm and Docker.
 triggers:
 - release
 - new release
@@ -9,12 +9,12 @@ triggers:
 - bump version
 ---
 
-# Release Process for @openhands/agent-canvas
+# Release Process for @ice-flowers/agent-canvas
 
 ## Overview
 
 Releases are **trunk-based and automated by release-please**, via the shared reusable
-workflows in [`OpenHands/release-actions`](https://github.com/OpenHands/release-actions):
+workflows in [`ICE-FLOWERS/release-actions`](https://github.com/ICE-FLOWERS/release-actions):
 
 1. PRs merge to `main` with **Conventional Commit titles** (`feat`, `fix`, `perf`, `docs`, `chore`, `build`, `ci`, `refactor`, `style`, `test`, `revert`). `.github/workflows/pr.yml` lints the title and applies the matching `type:` label; squash merge uses the PR title as the commit message.
 2. On every push to `main`, `.github/workflows/release.yml` runs release-please, which maintains a **draft release PR** titled `chore(main): release X.Y.Z` accumulating everything merged since the last release.
@@ -85,14 +85,14 @@ gh run list --workflow=docker.yml --limit=3
 gh release view v<version>
 
 # npm (allow ~2 min for publish to propagate)
-npm view @openhands/agent-canvas@<version>
-npm view @openhands/agent-canvas dist-tags  # stable releases get `latest`
+npm view @ice-flowers/agent-canvas@<version>
+npm view @ice-flowers/agent-canvas dist-tags  # stable releases get `latest`
 
 # Docker
-docker pull ghcr.io/openhands/agent-canvas:<version>
+docker pull ghcr.io/ice-flowers/agent-canvas:<version>
 ```
 
-External install docs on docs.openhands.dev are maintained separately; update them there when closing #1073.
+External install docs on docs.ice-flowers.dev are maintained separately; update them there when closing #1073.
 
 ---
 

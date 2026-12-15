@@ -51,9 +51,9 @@ const paper: typeof vs = {
 
 // Exhaustive: adding a Canvas theme requires an explicit syntax palette.
 const SYNTAX_THEMES: Record<ColorThemeKey, typeof vs> = {
-  "openhands-deepsea": vscDarkPlus,
-  "openhands-neutral": vscDarkPlus,
-  "openhands-neo": vscDarkPlus,
+  "ice-flowers-deepsea": vscDarkPlus,
+  "ice-flowers-neutral": vscDarkPlus,
+  "ice-flowers-neo": vscDarkPlus,
   "light-plus": vs,
   "solarized-light": solarizedlight,
   paper,

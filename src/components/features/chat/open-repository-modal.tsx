@@ -33,7 +33,7 @@ export function OpenRepositoryModal({
   defaultProvider = "github",
   defaultGitProviderId = null,
 }: OpenRepositoryModalProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { options } = useGitProviderOptions();
 
   const [pickedOption, setPickedOption] = useState<GitProviderOption | null>(

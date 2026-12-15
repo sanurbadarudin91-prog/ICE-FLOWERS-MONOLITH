@@ -34,7 +34,7 @@ export function MarketplaceEntryPanel({
   onAction,
   onClose,
 }: MarketplaceEntryPanelProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const pills = useCatalogEntryPills(entry, "marketplace-panel");
   const source = entry.install_source
     ? [entry.install_source.source, entry.install_source.repo_path]

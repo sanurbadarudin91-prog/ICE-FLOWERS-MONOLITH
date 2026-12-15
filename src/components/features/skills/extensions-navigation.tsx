@@ -164,7 +164,7 @@ export function useVisibleExtensionNavItems(): VisibleExtensionNavItem[] {
 }
 
 export function ExtensionsNavigation() {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   return (
     <aside
@@ -183,7 +183,7 @@ export function ExtensionsNavigation() {
 }
 
 function ExtensionsNavigationLinks() {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const items = useVisibleExtensionNavItems();
   return (
     <div className="flex flex-col gap-0.5 pt-0.5">
@@ -257,7 +257,7 @@ function ExtensionsNavigationLinks() {
 }
 
 export function ExtensionsCompactNavigation() {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { currentPath } = useNavigation();
   const currentItem = EXTENSIONS_NAV_ITEMS.find(
     (item) => currentPath === item.to || currentPath.startsWith(`${item.to}/`),

@@ -71,7 +71,7 @@ export function DetailHeader({
   canEdit = canManage,
   canToggle = canManage,
 }: DetailHeaderProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   const kebabItems = [
     // Read-only items are always available to anyone who can view.

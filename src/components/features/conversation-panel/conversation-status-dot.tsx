@@ -144,7 +144,7 @@ export function ConversationStatusDot({
   isStarting = false,
   isArchived,
 }: ConversationStatusDotProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   // An archived row (explicit archive or missing runtime) downloads to a gray
   // archive icon so it matches the "Archived" chip. A missing tactical-layer is

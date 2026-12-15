@@ -14,7 +14,7 @@
 export const DEFAULT_MARS_API_BASE_URL = "https://api.digitalocean.com";
 
 /**
- * Port the guest's `openhands-agent-server` listens on inside the tactical-layer.
+ * Port the guest's `ice-flowers-agent-server` listens on inside the tactical-layer.
  * Within harness-api's allowed forwarding range (1024-65535).
  */
 export const AGENT_SERVER_GUEST_PORT = 8000;
@@ -45,8 +45,8 @@ export function isTerminalSessionStatus(status) {
   return TERMINAL_STATUSES.has(status);
 }
 
-export const OPENHANDS_AGENT = "openhands";
-const OPENHANDS_TEMPLATE = "openhands";
+export const OPENHANDS_AGENT = "ice-flowers";
+const OPENHANDS_TEMPLATE = "ice-flowers";
 /** Shape of a tactical-layer size slug, e.g. `mars-2vcpu-4gb`. */
 const SANDBOX_SIZE_SLUG = /^[a-z0-9][a-z0-9-]{0,62}$/;
 
@@ -69,7 +69,7 @@ export function buildICE-FLOWERSManifest({ size } = {}) {
   const lines = [
     `agent: ${OPENHANDS_AGENT}`,
     `template: ${OPENHANDS_TEMPLATE}`,
-    // The openhands adapter defaults to keep_warm, which bills until the
+    // The ice-flowers adapter defaults to keep_warm, which bills until the
     // session is destroyed and makes harness-api refuse every pause.
     "keep_warm: false",
   ];
@@ -83,7 +83,7 @@ export function buildICE-FLOWERSManifest({ size } = {}) {
 }
 
 /**
- * The coding agent a config's manifest runs (`agent: openhands`), lowercased.
+ * The coding agent a config's manifest runs (`agent: ice-flowers`), lowercased.
  * Manifests are written either flat or as `{apiVersion, kind, spec}`, and
  * `agent` may be a bare name or an object naming it; null when absent.
  *

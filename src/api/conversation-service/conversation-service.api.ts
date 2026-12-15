@@ -1,4 +1,4 @@
-import { VSCodeClient } from "@openhands/typescript-client/clients";
+import { VSCodeClient } from "@ice-flowers/typescript-client/clients";
 import { GetVSCodeUrlResponse } from "../open-hands.types";
 import { getAgentServerWorkingDir } from "../agent-server-config";
 import { getAgentServerClientOptions } from "../agent-server-client-options";

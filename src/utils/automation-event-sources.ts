@@ -49,10 +49,10 @@ export const EVENT_SOURCE_GUIDES: Readonly<Record<string, EventSourceGuide>> = {
         "start when an issue in one project is created with a label or gets that label added",
       eventKey: "jira:issue_*",
       filter:
-        "issue.fields.project.key == 'ENG' && ((webhookEvent == 'jira:issue_created' && contains(issue.fields.labels || `[]`, 'openhands')) || (webhookEvent == 'jira:issue_updated' && length(changelog.items[?field == 'labels' && contains(join('', [' ', to_string(toString), ' ']), ' openhands ') && !contains(join('', [' ', to_string(fromString), ' ']), ' openhands ')] || `[]`) > `0`))",
+        "issue.fields.project.key == 'ENG' && ((webhookEvent == 'jira:issue_created' && contains(issue.fields.labels || `[]`, 'ice-flowers')) || (webhookEvent == 'jira:issue_updated' && length(changelog.items[?field == 'labels' && contains(join('', [' ', to_string(toString), ' ']), ' ice-flowers ') && !contains(join('', [' ', to_string(fromString), ' ']), ' ice-flowers ')] || `[]`) > `0`))",
       placeholders: {
         ENG: "the Jira project key",
-        openhands: "the label that starts a run",
+        ice-flowers: "the label that starts a run",
       },
     },
   },

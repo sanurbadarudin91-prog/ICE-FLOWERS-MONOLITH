@@ -7,7 +7,7 @@ interface SkillTriggersProps {
 }
 
 export function SkillTriggers({ triggers }: SkillTriggersProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   if (!triggers || triggers.length === 0) {
     return null;

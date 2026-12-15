@@ -44,7 +44,7 @@ export function EditEventSourceModal({
   onCancel: () => void;
   onSave: (patch: CustomWebhookUpdateRequest) => void;
 }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const title = t(I18nKey.AUTOMATIONS$EVENTS$EDIT_TITLE);
 
   function submit(event: FormEvent<HTMLFormElement>) {

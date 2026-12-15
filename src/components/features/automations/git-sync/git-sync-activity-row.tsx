@@ -43,7 +43,7 @@ export function GitSyncActivityRow({
   startedAt,
   pendingCount,
 }: GitSyncActivityRowProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const isRunning = state === "running";
 
   useSecondsTick(isRunning && startedAt !== null);

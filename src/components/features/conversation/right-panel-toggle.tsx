@@ -25,7 +25,7 @@ interface RightPanelToggleProps {
  * coordinate with it.
  */
 export function RightPanelToggle({ className }: RightPanelToggleProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const isMobile = useBreakpoint();
   const isArchivedConversation = useIsArchivedConversation();
   const navigate = useNavigate();

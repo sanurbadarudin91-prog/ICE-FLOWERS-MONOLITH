@@ -1,6 +1,6 @@
 import type { ColorThemeDefinition } from "../types";
 
-export const openhandsDeepsea: ColorThemeDefinition = {
+export const ice-flowersDeepsea: ColorThemeDefinition = {
   label: "ICE-FLOWERS-DeepSea",
   appearance: "dark",
   // Matches the values already set by index.css; included so switching back

@@ -47,7 +47,7 @@ const CLOUD_START_POLL_TIMEOUT_MS = 180_000;
 /** Cloud and self-hosted Enterprise serve Agent Canvas here; the host root is the legacy UI. */
 const CLOUD_AGENT_CANVAS_BASE_PATH = "/canvas";
 
-const LEDGER_STORAGE_KEY_PREFIX = "openhands-child-conversation-launches:";
+const LEDGER_STORAGE_KEY_PREFIX = "ice-flowers-child-conversation-launches:";
 
 interface LaunchSuccess {
   status: "launched";
@@ -258,7 +258,7 @@ async function parentProfileLaunch(parentConversationId: string) {
     isCloud: false,
     agentProfileId: parent?.launched_agent_profile?.agent_profile_id,
     llmProfile:
-      parent?.agent_kind === "openhands" ? parent.active_profile : null,
+      parent?.agent_kind === "ice-flowers" ? parent.active_profile : null,
   };
 }
 

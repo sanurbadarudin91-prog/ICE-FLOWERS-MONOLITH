@@ -28,7 +28,7 @@ export function ConfirmDeleteModal({
   isConfirmDisabled = false,
   isPending = false,
 }: ConfirmDeleteModalProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   let confirmationMessage: React.ReactNode;
   if (description != null) {
@@ -36,7 +36,7 @@ export function ConfirmDeleteModal({
   } else if (conversationTitle) {
     confirmationMessage = (
       <Trans
-        ns="openhands"
+        ns="ice-flowers"
         i18nKey={I18nKey.CONVERSATION$DELETE_WARNING_WITH_TITLE}
         values={{ title: conversationTitle }}
         components={{ title: <span className="text-contrast" /> }}

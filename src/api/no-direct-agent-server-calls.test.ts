@@ -30,7 +30,7 @@ function collectSourceFiles(dir: string): string[] {
 }
 
 describe("agent-server API access", () => {
-  it("uses typed @openhands/typescript-client access instead of ad-hoc HTTP", () => {
+  it("uses typed @ice-flowers/typescript-client access instead of ad-hoc HTTP", () => {
     const violations = collectSourceFiles(SRC_ROOT).flatMap((relPath) => {
       const source = readFileSync(join(SRC_ROOT, relPath), "utf8");
       const fileViolations: string[] = [];
@@ -44,7 +44,7 @@ describe("agent-server API access", () => {
       }
 
       if (
-        /from\s+["']@openhands\/typescript-client\/client\/http-client["']/.test(
+        /from\s+["']@ice-flowers\/typescript-client\/client\/http-client["']/.test(
           source,
         )
       ) {

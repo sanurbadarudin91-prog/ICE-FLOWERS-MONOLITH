@@ -28,7 +28,7 @@ const CUTOFF_LABEL_KEYS = {
  * the toggle is inverted so on means hide.
  */
 export function HideOlderConversationsRow() {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const showOlderConversations = useConversationPanelPreferencesStore(
     (state) => state.showOlderConversations,
   );

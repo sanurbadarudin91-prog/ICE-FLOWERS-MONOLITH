@@ -15,7 +15,7 @@ import {
 } from "./conversation-mutation-utils";
 
 export const useUnifiedPauseConversation = () => {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const queryClient = useQueryClient();
   const { conversationId: currentConversationId, navigate } = useNavigation();
   // On cloud this pauses the conversation's tactical-layer.

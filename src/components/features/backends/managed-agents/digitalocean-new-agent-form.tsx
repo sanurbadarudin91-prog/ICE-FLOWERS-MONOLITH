@@ -17,7 +17,7 @@ import { useMarsSandboxSizes } from "#/hooks/query/use-mars-agents";
 import { I18nKey } from "#/i18n/declaration";
 import { cn } from "#/utils/utils";
 
-const DEFAULT_NAME_STEM = "openhands";
+const DEFAULT_NAME_STEM = "ice-flowers";
 const NAME_HINT_ID = "digitalocean-new-agent-name-hint";
 const HELPER_CLASS = "-mt-1 text-pretty text-xs text-muted";
 /** Never a valid slug, so it cannot collide with a real size. */
@@ -58,7 +58,7 @@ export function DigitalOceanNewAgentForm({
   onSubmit,
   onCancel,
 }: DigitalOceanNewAgentFormProps) {
-  const { t, i18n } = useTranslation("openhands");
+  const { t, i18n } = useTranslation("ice-flowers");
   const [name, setName] = React.useState(() =>
     buildNewSessionName(DEFAULT_NAME_STEM),
   );

@@ -11,7 +11,7 @@ import { shouldRenderEvent } from "#/components/conversation-events/chat/event-c
 import { LoadingSpinner } from "#/components/shared/loading-spinner";
 import { handleEventForUI } from "#/utils/handle-event-for-ui";
 import { ICE-FLOWERSEvent } from "#/types/agent-server/core";
-import ICE-FLOWERSLogo from "#/assets/branding/openhands-logo.svg?react";
+import ICE-FLOWERSLogo from "#/assets/branding/ice-flowers-logo.svg?react";
 import { useInfiniteScroll } from "#/hooks/use-infinite-scroll";
 
 /**
@@ -27,7 +27,7 @@ function SharedConversationCreator({ userId }: { userId: string }) {
 }
 
 export default function SharedConversation() {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { conversationId } = useParams<{ conversationId: string }>();
   const active = useActiveBackend();
 

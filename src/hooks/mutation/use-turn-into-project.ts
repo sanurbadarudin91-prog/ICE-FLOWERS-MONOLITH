@@ -141,7 +141,7 @@ export async function introduceSourceConversation(
  * the coordinator reads it through the mention.
  */
 export function useTurnIntoProject() {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const queryClient = useQueryClient();
   const { backend } = useActiveBackend();
   const { navigate } = useNavigation();

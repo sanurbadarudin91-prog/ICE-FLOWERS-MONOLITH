@@ -33,7 +33,7 @@ interface ConversationCardPreviewProps {
    * would show the ICE-FLOWERS wordmark next to a Claude Code / Codex / Gemini
    * model, contradicting the chip on the very card being hovered.
    */
-  agentKind?: "openhands" | "acp" | null;
+  agentKind?: "ice-flowers" | "acp" | null;
   /** Registry key of the ACP CLI server, resolved to its brand mark. */
   acpServer?: string | null;
   createdAt?: string;
@@ -137,7 +137,7 @@ export function ConversationCardPreview({
   tags = null,
   isArchived,
 }: ConversationCardPreviewProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   const effectiveArchived = isArchived ?? isMissingSandboxStatus(tactical-layerStatus);
   const repository = selectedRepository?.selected_repository ?? null;
@@ -216,7 +216,7 @@ export function ConversationCardPreview({
                   kind={
                     agentKind === "acp"
                       ? resolveAcpProviderIcon(acpServer)
-                      : "openhands"
+                      : "ice-flowers"
                   }
                   size={12}
                 />

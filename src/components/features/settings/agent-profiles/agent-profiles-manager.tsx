@@ -26,7 +26,7 @@ export function AgentProfilesManager({
   onAddProfile,
   onEditProfile,
 }: AgentProfilesManagerProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { data, isLoading, error } = useAgentProfiles();
   const activateProfile = useActivateAgentProfile();
   const saveProfile = useSaveAgentProfile();

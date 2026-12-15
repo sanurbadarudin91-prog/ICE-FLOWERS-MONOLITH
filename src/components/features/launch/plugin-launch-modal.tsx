@@ -66,7 +66,7 @@ export function PluginLaunchModal({
   onInstallAutomation,
   onClose,
 }: PluginLaunchModalProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const [pluginConfigs, setPluginConfigs] =
     React.useState<PluginSpec[]>(plugins);
   const [expandedSections, setExpandedSections] = React.useState<ExpandedState>(

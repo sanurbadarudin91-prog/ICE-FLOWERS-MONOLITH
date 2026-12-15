@@ -29,7 +29,7 @@ export function SettingsMobileDrawer({
   onCloseMobileMenu,
   navigationItems,
 }: SettingsMobileDrawerProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   return (
     <>

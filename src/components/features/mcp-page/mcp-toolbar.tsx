@@ -22,7 +22,7 @@ export function McpToolbar({
   sectionFilter,
   onSectionFilterChange,
 }: McpToolbarProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   return (
     <div data-testid="mcp-toolbar" className="flex items-stretch gap-2">

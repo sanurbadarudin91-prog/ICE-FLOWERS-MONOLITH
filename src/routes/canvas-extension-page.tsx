@@ -9,7 +9,7 @@ import {
 import { I18nKey } from "#/i18n/declaration";
 
 export default function CanvasExtensionPage() {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const params = useParams();
   const navigate = useNavigate();
   const extensionName = params.extensionName ?? "";

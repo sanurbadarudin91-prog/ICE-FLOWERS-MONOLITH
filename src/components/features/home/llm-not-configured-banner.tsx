@@ -19,7 +19,7 @@ import { getLockedCloudHost } from "#/api/agent-server-config";
  */
 // @spec WN-001 — Home no-LLM warning icon uses theme-aware warning feedback
 export function LlmNotConfiguredBanner() {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { navigate } = useNavigation();
   const { isConfigured, isLoading } = useLlmConfigured();
 

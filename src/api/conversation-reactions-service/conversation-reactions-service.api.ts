@@ -1,8 +1,8 @@
-import { ConversationClient } from "@openhands/typescript-client/clients";
+import { ConversationClient } from "@ice-flowers/typescript-client/clients";
 import type {
   ReactionEmoji,
   ReactionEvent,
-} from "@openhands/typescript-client";
+} from "@ice-flowers/typescript-client";
 import { getAgentServerClientOptions } from "../agent-server-client-options";
 
 /** Conversation behavior belongs here, not in the experimental flag registry. */

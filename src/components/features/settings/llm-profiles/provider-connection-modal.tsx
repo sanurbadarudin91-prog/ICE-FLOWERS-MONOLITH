@@ -61,7 +61,7 @@ export function ProviderConnectionModal({
   onClose,
   onSaved,
 }: ProviderConnectionModalProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const createConnection = useCreateProviderConnection();
   const updateConnection = useUpdateProviderConnection();
   const { data: providers = [] } = useSearchProviders();

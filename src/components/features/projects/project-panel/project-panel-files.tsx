@@ -37,7 +37,7 @@ function FileRow({
   onAttach: () => void;
   isAttaching: boolean;
 }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   return (
     <li
       data-testid="project-panel-file"
@@ -88,7 +88,7 @@ function FileRow({
  * download and delete stay on the project page.
  */
 export function ProjectPanelFiles({ projectId }: { projectId: string }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const queryClient = useQueryClient();
   const { backend } = useActiveBackend();
   const { data: artifacts, isError } = useProjectArtifacts(projectId);

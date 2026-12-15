@@ -36,7 +36,7 @@ export function PluginLaunchPluginSection({
   autoExpanded = false,
   onParameterChange,
 }: PluginLaunchPluginSectionProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const hasParams =
     plugin.parameters && Object.keys(plugin.parameters).length > 0;
   const expandedRef = useRef<HTMLDivElement>(null);

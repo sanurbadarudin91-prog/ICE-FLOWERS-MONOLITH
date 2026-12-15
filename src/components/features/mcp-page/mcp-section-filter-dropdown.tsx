@@ -21,7 +21,7 @@ export function McpSectionFilterDropdown({
   value,
   onChange,
 }: McpSectionFilterDropdownProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   return (
     <EnumFilterDropdown

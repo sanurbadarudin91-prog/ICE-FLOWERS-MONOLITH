@@ -79,7 +79,7 @@ function profileAvailableLlmRefs(
   llmProfiles: ProfileInfo[],
   isLlmProfilesLoading: boolean,
 ): AvailableLlmProfileRefs {
-  if (profile?.agent_kind === "openhands") {
+  if (profile?.agent_kind === "ice-flowers") {
     if (profile.available_llm_profile_refs === "all") return "all";
     const refs = new Set([
       ...(Array.isArray(profile.available_llm_profile_refs)
@@ -163,7 +163,7 @@ function toAgentSettingsOverride(
     meta_profile_ref?: string | null;
   };
   return {
-    agent_kind: "openhands",
+    agent_kind: "ice-flowers",
     mcp_server_refs: profile.mcp_server_refs ?? null,
     enable_classify_and_switch_llm_tool:
       stored.enable_classify_and_switch_llm_tool ?? false,
@@ -201,7 +201,7 @@ function defaultProfileOverride(
  * an LLM-profile picker.
  */
 export function AgentProfilesLocalView() {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const saveProfile = useSaveAgentProfile();
   const renameProfile = useRenameAgentProfile();
   const { data: profilesData } = useAgentProfiles();
@@ -297,7 +297,7 @@ export function AgentProfilesLocalView() {
         : agentProfileSupportsSkills()
           ? toProfileSkillFields(defaultSkillEnablement(settings ?? {}))
           : {}),
-      agent_kind: "openhands",
+      agent_kind: "ice-flowers",
     });
     setLlmProfileRef(firstLlmProfileRef);
     setAvailableLlmProfileRefs(
@@ -337,7 +337,7 @@ export function AgentProfilesLocalView() {
         const isDefault = isSharedDefault(profile.name);
         setEditingProfile(profile);
         setOverride(
-          isDefault && profile.agent_kind === "openhands"
+          isDefault && profile.agent_kind === "ice-flowers"
             ? defaultProfileOverride(profile, settings)
             : toAgentSettingsOverride(profile),
         );
@@ -345,8 +345,8 @@ export function AgentProfilesLocalView() {
         if (isDefault) {
           nextLlmProfileRef =
             defaultLlmProfileRef ||
-            (profile.agent_kind === "openhands" ? profile.llm_profile_ref : "");
-        } else if (profile.agent_kind === "openhands") {
+            (profile.agent_kind === "ice-flowers" ? profile.llm_profile_ref : "");
+        } else if (profile.agent_kind === "ice-flowers") {
           // A profile can reference an LLM profile that's since been deleted
           // (or renamed): the dropdown would render nothing selected while
           // `llmProfileRef` still holds the stale name and saves it straight
@@ -412,7 +412,7 @@ export function AgentProfilesLocalView() {
     let input: AgentProfileSaveInput;
     try {
       const fields = saveControl.buildAgentProfileFields();
-      if (fields.agent_kind === "openhands") {
+      if (fields.agent_kind === "ice-flowers") {
         const defaultForSave = showToggleLlmSelector
           ? defaultLlmRefForAvailable(
               availableLlmProfileRefs,
@@ -451,7 +451,7 @@ export function AgentProfilesLocalView() {
       viewMode === "edit" &&
       isSharedDefault(originalName) &&
       trimmedName === WELL_KNOWN_DEFAULT_AGENT_PROFILE_NAME &&
-      input.agent_kind === "openhands";
+      input.agent_kind === "ice-flowers";
 
     setIsSaving(true);
     try {
@@ -566,11 +566,11 @@ export function AgentProfilesLocalView() {
     profileName.trim() === WELL_KNOWN_DEFAULT_AGENT_PROFILE_NAME;
   const nameDirty = viewMode === "edit" && profileName !== editingProfile?.name;
   const loadedLlmRef =
-    editingProfile?.agent_kind === "openhands"
+    editingProfile?.agent_kind === "ice-flowers"
       ? editingProfile.llm_profile_ref
       : "";
   const loadedAvailableLlmRefs =
-    editingProfile?.agent_kind === "openhands"
+    editingProfile?.agent_kind === "ice-flowers"
       ? profileAvailableLlmRefs(
           editingProfile,
           loadedLlmRef,
@@ -584,7 +584,7 @@ export function AgentProfilesLocalView() {
     llmProfiles,
   );
   const loadedDefaultLlmProfileRef =
-    editingProfile?.agent_kind === "openhands"
+    editingProfile?.agent_kind === "ice-flowers"
       ? defaultLlmRefForAvailable(
           loadedAvailableLlmRefs,
           loadedLlmRef || defaultLlmProfileRef,

@@ -6,23 +6,23 @@ import { I18nKey } from "#/i18n/declaration";
 
 interface SystemMessageHeaderProps {
   agentClass: string | null;
-  openhandsVersion: string | null;
+  ice-flowersVersion: string | null;
   onClose: () => void;
 }
 
 export function SystemMessageHeader({
   agentClass,
-  openhandsVersion,
+  ice-flowersVersion,
   onClose,
 }: SystemMessageHeaderProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   return (
     <>
       <ModalCloseButton onClose={onClose} testId="close-system-message-modal" />
       <div className="flex w-full min-w-0 flex-col gap-2 pr-6">
         <BaseModalTitle title={t(I18nKey.SYSTEM_MESSAGE_MODAL$TITLE)} />
-        {(agentClass || openhandsVersion) && (
+        {(agentClass || ice-flowersVersion) && (
           <div className="flex flex-col gap-2">
             {agentClass && (
               <div className="text-sm">
@@ -34,13 +34,13 @@ export function SystemMessageHeader({
                 </Typography.Text>
               </div>
             )}
-            {openhandsVersion && (
+            {ice-flowersVersion && (
               <div className="text-sm">
                 <Typography.Text className="font-semibold text-text-tertiary">
                   {t(I18nKey.SYSTEM_MESSAGE_MODAL$OPENHANDS_VERSION)}
                 </Typography.Text>{" "}
                 <Typography.Text className="text-content-2">
-                  {openhandsVersion}
+                  {ice-flowersVersion}
                 </Typography.Text>
               </div>
             )}

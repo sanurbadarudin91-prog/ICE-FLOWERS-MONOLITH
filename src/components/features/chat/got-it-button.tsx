@@ -5,7 +5,7 @@ import { statusToneBadgeClassName } from "#/utils/status-tone-classes";
 import { cn } from "#/utils/utils";
 
 export function GotItButton({ onClick }: { onClick: () => void }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   return (
     <button
       type="button"

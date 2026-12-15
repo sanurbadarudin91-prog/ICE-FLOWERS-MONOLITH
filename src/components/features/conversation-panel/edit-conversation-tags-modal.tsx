@@ -71,7 +71,7 @@ export function EditConversationTagsModal({
   onConfirm,
   onCancel,
 }: EditConversationTagsModalProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const [rows, setRows] = React.useState<TagRow[]>(() =>
     getEditableConversationTags(tags).map(([key, value]) => ({ key, value })),
   );

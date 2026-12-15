@@ -14,8 +14,8 @@
  * rather than catching per-call failures.
  */
 
-import { ConversationSortOrder } from "@openhands/typescript-client";
-import { ConversationClient } from "@openhands/typescript-client/clients";
+import { ConversationSortOrder } from "@ice-flowers/typescript-client";
+import { ConversationClient } from "@ice-flowers/typescript-client/clients";
 import { getAgentServerClientOptions } from "#/api/agent-server-client-options";
 import {
   isDefinitiveLocalBackendError,
@@ -104,16 +104,16 @@ export interface MarsAgentConfig {
   created_by?: string | null;
   updated_at?: string | null;
   /**
-   * The manifest's `agent` (e.g. `openhands`), lowercased. Filled in by the
+   * The manifest's `agent` (e.g. `ice-flowers`), lowercased. Filled in by the
    * main process; null when the manifest could not be read.
    */
   agent?: string | null;
 }
 
-const OPENHANDS_AGENT = "openhands";
+const OPENHANDS_AGENT = "ice-flowers";
 
 /**
- * Whether a config's manifest declares `agent: openhands`. Manifests without
+ * Whether a config's manifest declares `agent: ice-flowers`. Manifests without
  * it are older specs that no longer launch, so an unknown agent never counts.
  */
 export function isICE-FLOWERSConfig(config: MarsAgentConfig): boolean {
@@ -361,7 +361,7 @@ const HTTP_FORBIDDEN = 403;
 
 export type MarsAttachFailureReason =
   /** The tactical-layer answers, but not with an ICE-FLOWERS agent-server on :8000. */
-  | "not-openhands"
+  | "not-ice-flowers"
   /** DigitalOcean refused the tunnel for this token or session. */
   | "refused";
 
@@ -430,7 +430,7 @@ export async function waitForMarsAgentServer(
       if (failure?.closeCode === CLOSE_GUEST_DIAL_FAILED) {
         guestPortClosedSince ??= now;
         if (now - guestPortClosedSince >= GUEST_PORT_CLOSED_GRACE_MS) {
-          throw new MarsAttachError("not-openhands", failure.message);
+          throw new MarsAttachError("not-ice-flowers", failure.message);
         }
       } else {
         guestPortClosedSince = null;

@@ -13,7 +13,7 @@ const VOICE_INPUT_AUTOSAVE_NOTICE_ID = "voice-input-autosave-notice";
 
 /** Saved on change to browser storage, independently of the settings form. */
 export function VoiceInputSettings() {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const [endpoint] = React.useState(readTranscriptionEndpoint);
 
   return (

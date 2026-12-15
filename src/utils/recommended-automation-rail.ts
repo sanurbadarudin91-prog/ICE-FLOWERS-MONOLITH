@@ -1,7 +1,7 @@
 import {
   AUTOMATION_CATALOG,
   type RecommendedAutomation,
-} from "@openhands/extensions/automations";
+} from "@ice-flowers/extensions/automations";
 import { getFeaturedAutomationIds } from "#/manifests/automation-interface";
 import { splitBySuggestion } from "#/utils/automation-catalog";
 import { SETUP_REGISTRY } from "#/manifests/manifest-sources";

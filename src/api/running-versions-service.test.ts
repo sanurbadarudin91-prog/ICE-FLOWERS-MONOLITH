@@ -16,7 +16,7 @@ vi.mock("#/api/cloud/proxy", () => ({ callCloudProxy }));
 vi.mock("#/api/agent-server-client-options", () => ({
   getAgentServerClientOptions,
 }));
-vi.mock("@openhands/typescript-client/clients", () => ({
+vi.mock("@ice-flowers/typescript-client/clients", () => ({
   ServerClient: class {
     getServerInfo = getServerInfo;
   },

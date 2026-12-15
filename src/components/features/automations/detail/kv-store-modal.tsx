@@ -44,7 +44,7 @@ function KvEntryRow({
   disabled,
   onChange,
 }: KvEntryRowProps) {
-  const { t, i18n } = useTranslation("openhands");
+  const { t, i18n } = useTranslation("ice-flowers");
   const text = draft ?? formatKvValue(entry.value);
 
   return (
@@ -101,7 +101,7 @@ export function KvStoreModal({
   canEdit,
   onClose,
 }: KvStoreModalProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { data, isError, refetch } = useAutomationKv(automationId, true);
   const save = useSaveAutomationKv(automationId);
   const [drafts, setDrafts] = useState<Record<string, string>>({});

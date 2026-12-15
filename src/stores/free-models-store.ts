@@ -8,7 +8,7 @@ interface FreeModelsState {
    * agent-server), so consumers uniformly treat "not in set" as paid.
    */
   freeModels: FreeModelSet;
-  /** DB-driven default ICE-FLOWERS model id (``openhands/<model>``), or null. */
+  /** DB-driven default ICE-FLOWERS model id (``ice-flowers/<model>``), or null. */
   defaultModel: string | null;
   /** True once the backend flags query has settled at least once. */
   defaultModelReady: boolean;

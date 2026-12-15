@@ -42,7 +42,7 @@ interface MarketplaceCatalogViewProps {
 
 /** The page title, with `action` on its right. */
 export function MarketplaceHeader({ action }: { action?: React.ReactNode }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   return (
     <div className="flex min-w-0 items-start justify-between gap-4">
       <div className="min-w-0 space-y-1">
@@ -67,7 +67,7 @@ export function MarketplaceCatalogView({
   entries,
   actionFor,
 }: MarketplaceCatalogViewProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const [tab, setTab] = React.useState<KindTab>("all");
   const [filter, setFilter] = React.useState<MarketplaceFilterState>(
     EMPTY_MARKETPLACE_FILTER,

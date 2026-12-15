@@ -33,7 +33,7 @@ export function SkillCard({
   onToggle,
   isToggleDisabled = false,
 }: SkillCardProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const [sourceCopied, setSourceCopied] = React.useState(false);
 
   const description = getSkillCardDescription(skill);

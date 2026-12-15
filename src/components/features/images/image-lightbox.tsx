@@ -14,7 +14,7 @@ interface ImageLightboxProps {
  * of the same source, so no refetch is needed.
  */
 export function ImageLightbox({ src, onClose }: ImageLightboxProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   // HeroUI consumes Escape on a document capture listener, so it never reaches
   // ModalBackdrop's window listener. Capture it here instead.

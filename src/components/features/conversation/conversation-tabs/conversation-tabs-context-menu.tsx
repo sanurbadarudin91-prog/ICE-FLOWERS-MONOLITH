@@ -103,7 +103,7 @@ export function ConversationTabsContextMenu({
       window.removeEventListener("scroll", updatePosition, true);
     };
   }, [isOpen, anchorRef, ref]);
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { conversationId } = useConversationId();
   const {
     state,

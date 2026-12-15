@@ -46,7 +46,7 @@ interface ConversationCardFooterProps {
    * mark for ACP conversations. Defensive against stray ``acpServer``
    * values reaching an ICE-FLOWERS card.
    */
-  agentKind?: "openhands" | "acp" | null;
+  agentKind?: "ice-flowers" | "acp" | null;
   /**
    * Registry key of the ACP CLI server (``"claude-code"`` / ``"codex"`` /
    * ``"gemini-cli"`` / unknown / null). Resolved to a human display name
@@ -93,7 +93,7 @@ export function ConversationCardFooter({
   showTags = false,
   isArchived = false,
 }: ConversationCardFooterProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const freeModels = useFreeModels();
   const rememberedModels = useRememberedAcpModels(acpServer);
 
@@ -131,7 +131,7 @@ export function ConversationCardFooter({
       // Strip the routing prefix (e.g. "anthropic/claude-…" → "claude-…") for
       // the chip text; keep the full routing string in the tooltip.
       chip = {
-        kind: "openhands",
+        kind: "ice-flowers",
         text: formatNativeModelName(llmModel, freeModels) ?? llmModel,
         tooltip: llmModel,
       };

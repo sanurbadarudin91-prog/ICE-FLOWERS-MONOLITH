@@ -61,7 +61,7 @@ function PreviewRow({
  * readable. What the phase says comes from the same helper the row uses.
  */
 function PhaseRow({ run }: { run: AutomationRun | null }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const text = resolveRunPhaseText(run?.current_phase);
 
   if (!run || !shouldShowRunPhase(run.status) || !text) return null;
@@ -84,7 +84,7 @@ export function HomeAutomationRunTooltip({
   automation: Automation;
   runState: LatestAutomationRunState;
 }) {
-  const { t, i18n } = useTranslation("openhands");
+  const { t, i18n } = useTranslation("ice-flowers");
   const { latestRun } = runState;
   const timestamp = latestRun ? getLastRunTimestamp(latestRun) : null;
   const TriggerIcon = automation.trigger.type === "event" ? Zap : ClockIcon;

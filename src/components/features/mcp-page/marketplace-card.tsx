@@ -1,7 +1,7 @@
 import type { KeyboardEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { I18nKey } from "#/i18n/declaration";
-import type { IntegrationCatalogEntry as MarketplaceEntry } from "@openhands/extensions/integrations";
+import type { IntegrationCatalogEntry as MarketplaceEntry } from "@ice-flowers/extensions/integrations";
 import { McpLogoBadge } from "#/components/features/mcp-logo-badge";
 import { CirclePlusCheckToggle } from "#/components/shared/buttons/circle-plus-check-toggle";
 import { getDefaultMcpTransport } from "#/utils/mcp-marketplace-utils";
@@ -26,7 +26,7 @@ export function MarketplaceCard({
   selected,
   onToggle,
 }: MarketplaceCardProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const transport = getDefaultMcpTransport(entry);
   const transportLabel = (() => {
     switch (transport?.kind) {

@@ -164,7 +164,7 @@ export function ActivityLogSection({
   automation,
   highlightedRunId = null,
 }: ActivityLogSectionProps) {
-  const { t, i18n } = useTranslation("openhands");
+  const { t, i18n } = useTranslation("ice-flowers");
   const active = useActiveBackend();
   const { trackAutomationActivityLogExported } = useTracking();
   const [limit, setLimit] = useState(PAGE_SIZE);

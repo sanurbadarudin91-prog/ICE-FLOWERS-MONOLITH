@@ -24,7 +24,7 @@ export function UncommittedChangesRow({
   isExpanded,
   onToggle,
 }: UncommittedChangesRowProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   return (
     <div data-testid="uncommitted-changes-row" className="w-full flex flex-col">

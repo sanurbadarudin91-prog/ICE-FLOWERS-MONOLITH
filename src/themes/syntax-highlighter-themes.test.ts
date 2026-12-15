@@ -20,7 +20,7 @@ describe("getSyntaxHighlighterTheme", () => {
   it("maps the app themes to matching Prism palettes", () => {
     expect(getSyntaxHighlighterTheme("light-plus")).toBe(vs);
     expect(getSyntaxHighlighterTheme("solarized-light")).toBe(solarizedlight);
-    expect(getSyntaxHighlighterTheme("openhands-neutral")).toBe(vscDarkPlus);
+    expect(getSyntaxHighlighterTheme("ice-flowers-neutral")).toBe(vscDarkPlus);
   });
 
   it("keeps Paper syntax text readable on its code surface", () => {

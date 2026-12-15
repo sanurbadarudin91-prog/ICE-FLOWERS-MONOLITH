@@ -94,7 +94,7 @@ export function DeviceFlowAuth({
   statusDisplay = "inline",
   analyticsSource,
 }: DeviceFlowAuthProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const deviceFlow = useDeviceFlow();
   const popupRef = React.useRef<Window | null>(null);
   const verificationUrl = withLocalSignupSource(
@@ -283,7 +283,7 @@ function DeviceFlowStatusContent({
   onCancel,
   onRetry,
 }: DeviceFlowStatusContentProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   if (status === "idle" || status === "success") return null;
 

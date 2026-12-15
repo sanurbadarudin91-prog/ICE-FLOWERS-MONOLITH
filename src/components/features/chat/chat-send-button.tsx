@@ -16,7 +16,7 @@ export function ChatSendButton({
   disabled,
   isPending = false,
 }: ChatSendButtonProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   return (
     <button

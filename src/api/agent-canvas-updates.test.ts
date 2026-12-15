@@ -20,7 +20,7 @@ describe("fetchLatestAgentCanvasVersion", () => {
 
     await expect(fetchLatestAgentCanvasVersion()).resolves.toBe("1.6.0");
     expect(fetchMock).toHaveBeenCalledWith(
-      "https://registry.npmjs.org/@openhands/agent-canvas/latest",
+      "https://registry.npmjs.org/@ice-flowers/agent-canvas/latest",
       expect.objectContaining({ headers: { Accept: "application/json" } }),
     );
   });

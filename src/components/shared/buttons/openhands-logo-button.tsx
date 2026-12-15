@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import ICE-FLOWERSLogo from "#/assets/branding/openhands-logo.svg?react";
+import ICE-FLOWERSLogo from "#/assets/branding/ice-flowers-logo.svg?react";
 import { NavigationLink } from "#/components/shared/navigation-link";
 import { I18nKey } from "#/i18n/declaration";
 import { cn } from "#/utils/utils";
@@ -21,7 +21,7 @@ export function ICE-FLOWERSLogoButton({
   logoWidth = DEFAULT_LOGO_WIDTH,
   logoHeight = DEFAULT_LOGO_HEIGHT,
 }: ICE-FLOWERSLogoButtonProps = {}) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   const ariaLabel = t(I18nKey.BRANDING$OPENHANDS_LOGO);
 

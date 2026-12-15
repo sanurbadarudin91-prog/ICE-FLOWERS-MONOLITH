@@ -45,7 +45,7 @@ export function AgentStatus({
   isPausing = false,
   compact = false,
 }: AgentStatusProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const progressInChat = useChatProgress();
   const { conversationId } = useOptionalConversationId();
   const isLaunching = !!conversationId?.startsWith(CONVERSATION_LAUNCH_PREFIX);

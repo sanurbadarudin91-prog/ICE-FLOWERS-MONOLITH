@@ -26,7 +26,7 @@ export function ProviderSetupNoticeModal({
   onContinue,
   onCancel,
 }: ProviderSetupNoticeModalProps) {
-  const { t, i18n } = useTranslation("openhands");
+  const { t, i18n } = useTranslation("ice-flowers");
   const provider = new Intl.ListFormat(i18n?.language ?? "en", {
     type: "conjunction",
   }).format(providers);

@@ -38,7 +38,7 @@ export function ChecksIcon({
   checks: PullRequestStatus["checks"];
   size?: number;
 }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const label = CHECKS_LABEL[checks];
   if (!label) return null;
   const Icon = {
@@ -145,7 +145,7 @@ function PullRequestRow({
  * its CI and the conversation that opened it. A row opens the pull request.
  */
 export function ProjectPanelPullRequests({ projectId }: { projectId: string }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { data: board } = useProjectConversations(projectId);
 
   const opened = React.useMemo(() => {

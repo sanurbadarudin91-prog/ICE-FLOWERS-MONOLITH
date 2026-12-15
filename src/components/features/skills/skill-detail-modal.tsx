@@ -62,7 +62,7 @@ export function SkillDetailModal({
   onClose,
   isToggleDisabled = false,
 }: SkillDetailModalProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const launchSkillInChat = useLaunchSkillInChat();
   const [sourceCopied, setSourceCopied] = React.useState(false);
   const chatLaunchMessage = React.useMemo(

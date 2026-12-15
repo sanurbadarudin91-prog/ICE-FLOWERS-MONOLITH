@@ -76,7 +76,7 @@ function ProjectMenu({
   onDelete: () => void;
   onClose: () => void;
 }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const ref = useClickOutsideElement<HTMLUListElement>(onClose);
   useCloseOnEscape(true, onClose);
   const run = (action: () => void) => () => {
@@ -137,7 +137,7 @@ function ProjectRow({
   onOpenMenu: (position: ProjectMenuPosition) => void;
   onNavigate?: () => void;
 }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { project, needsYou, working } = item;
   const anchorRef = React.useRef<HTMLButtonElement>(null);
   let state: React.ReactNode = null;
@@ -237,7 +237,7 @@ function ProjectList({
   items: ProjectNavItem[];
   onNavigate?: () => void;
 }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { navigate } = useNavigation();
   const [showAll, setShowAll] = React.useState(false);
   const [menu, setMenu] = React.useState<{
@@ -309,7 +309,7 @@ function ProjectList({
  * rail keeps an icon that shows them in a popover.
  */
 export function SidebarProjectsNavItem({ collapsed }: { collapsed: boolean }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { items, isLoaded } = useProjectNavItems();
   const openNewProject = useProjectsNavStore((state) => state.openNewProject);
   const [popoverOpen, setPopoverOpen] = React.useState(false);
@@ -413,7 +413,7 @@ function ProjectsHeader({
   collapsible?: boolean;
   onCreate?: () => void;
 }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const collapsedSection = useProjectsNavStore(
     (state) => state.sectionCollapsed,
   );

@@ -1,4 +1,4 @@
-import type { SharedConversation } from "@openhands/typescript-client";
+import type { SharedConversation } from "@ice-flowers/typescript-client";
 import type { ICE-FLOWERSEvent } from "#/types/agent-server/core";
 import { getActiveBackend } from "../backend-registry/active-store";
 import type { Backend } from "../backend-registry/types";

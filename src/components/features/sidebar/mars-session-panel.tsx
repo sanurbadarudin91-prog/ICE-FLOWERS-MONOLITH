@@ -102,7 +102,7 @@ function SessionConversations({
 }: {
   conversations: AppConversation[];
 }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { conversationId } = useNavigation();
   const backendScopedPath = useBackendScopedPath();
 
@@ -165,7 +165,7 @@ function MarsSessionRow({
   onOpen,
   onNewChat,
 }: MarsSessionRowProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const stage = getConnectStage(launcher.connecting, session);
   const { name, phase, phaseLabel, stageLabel, lastActivityAt } =
     useSessionMeta(session, stage);
@@ -239,7 +239,7 @@ interface MarsSessionPanelProps {
  * click, and the header launches a new session or switches agent.
  */
 export function MarsSessionPanel({ backend }: MarsSessionPanelProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { navigate } = useNavigation();
   const backendScopedPath = useBackendScopedPath();
   const launcher = useLaunchMarsSession();

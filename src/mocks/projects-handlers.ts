@@ -116,7 +116,7 @@ const seed = (): MockProject[] => [
         conversation_id: "04000000-0000-4000-8000-000000000001",
         created_at: NOW,
         updated_at: NOW,
-        text: "# Install\n\n    npm i -g openhands\n",
+        text: "# Install\n\n    npm i -g ice-flowers\n",
       },
       {
         name: "upgrade.md",

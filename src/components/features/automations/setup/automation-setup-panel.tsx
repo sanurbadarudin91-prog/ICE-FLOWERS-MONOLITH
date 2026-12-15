@@ -527,7 +527,7 @@ function DraftStatusBar({
   onTest: () => void;
   onViewRuns: () => void;
 }) {
-  const { t, i18n } = useTranslation("openhands");
+  const { t, i18n } = useTranslation("ice-flowers");
   const validationMessage = draft.validationErrors?.[0]?.message ?? null;
   const statusText = getDraftExecutionStatusText(draft, runs, t);
 
@@ -613,7 +613,7 @@ function DraftRunTestButton({
   canTest: boolean;
   onTest: () => void;
 }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   return (
     <BrandButton
       type="button"
@@ -643,7 +643,7 @@ function DraftRunsPage({
   onBack: () => void;
   onTest: () => void;
 }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   return (
     <section
@@ -774,7 +774,7 @@ export function AutomationSetupPanel({
   reserveComposerSpace = false,
   onAskAgent,
 }: AutomationSetupPanelProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { navigate } = useNavigation();
   const factoryContext = useFactoryContext();
   const deploymentCapabilities = useDeploymentCapabilities();
@@ -3158,7 +3158,7 @@ function SetupKindCrossfade({
 }
 
 function ExistingCustomBundleSummary({ tarballPath }: { tarballPath: string }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const bundleName = existingTarballDisplayName(tarballPath) || tarballPath;
   const helpText = t(I18nKey.AUTOMATION_SETUP$EXISTING_BUNDLE_HELP);
 
@@ -3229,7 +3229,7 @@ function CustomCodeFields({
   onSetupScriptPathChange: (value: string) => void;
   onSetupScriptChange: (value: string) => void;
 }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const reduceMotion = useReducedMotion();
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
@@ -3475,7 +3475,7 @@ function ScheduleFields({
   setTimezone: (value: string) => void;
   setCustomSchedule: (value: string) => void;
 }) {
-  const { t, i18n } = useTranslation("openhands");
+  const { t, i18n } = useTranslation("ice-flowers");
   // The detail page and list card word this cron the same way. A cron with
   // no plainer wording falls back to itself, which the input already shows.
   const describedCustomSchedule =
@@ -3715,7 +3715,7 @@ function EventSourceControl({
   onChange: (value: string) => void;
   onSelectCustom: () => void;
 }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const knownSources = knownEventSources(options);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -3847,7 +3847,7 @@ function EventFields({
   ) => void;
   onAskAgent?: (prompt: string) => void;
 }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { send } = useSendMessage();
   const [isEventFilterOpen, setIsEventFilterOpen] = useState(
     () => eventFilter.trim().length > 0,

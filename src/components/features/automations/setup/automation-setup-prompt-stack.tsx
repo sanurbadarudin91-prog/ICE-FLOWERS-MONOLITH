@@ -207,7 +207,7 @@ export function SetupModelPill({
    */
   lockedTo?: { llmProfile: string | null; reason: string };
 }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { data, isLoading } = useLlmProfiles();
   const profiles = data?.profiles ?? [];
   const activeProfileName = data?.active_profile ?? null;
@@ -269,7 +269,7 @@ export function SetupAgentProfilePill({
   value: string;
   onChange: (agentProfileId: string) => void;
 }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { data, isLoading } = useAgentProfiles();
   const { data: llmProfiles } = useLlmProfiles();
   const isProjectAgentProfile = useIsProjectAgentProfile();
@@ -336,7 +336,7 @@ export function SetupAgentProfilePill({
  * agent runs its own model, not an LLM profile.
  */
 function useModelLockedByAgentProfile(agentProfileId: string) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { data } = useAgentProfiles();
   const selectedId = agentProfileId.trim() || null;
   if (!selectedId) return undefined;
@@ -367,7 +367,7 @@ export function SetupProfilePickers({
   agentProfileId: string;
   onAgentProfileChange: (agentProfileId: string) => void;
 }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const modelLock = useModelLockedByAgentProfile(agentProfileId);
 
   return (
@@ -411,7 +411,7 @@ function AddRepositoryModal({
   onClose: () => void;
   onAdd: (address: string) => void;
 }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const [address, setAddress] = useState("");
   const title = `${t(I18nKey.BUTTON$ADD)} ${t(I18nKey.AUTOMATIONS$DETAIL$REPOSITORIES)}`;
 
@@ -510,7 +510,7 @@ export function AutomationSetupPromptStack({
   /** Offers the agent profile picker; without it only the model is offered. */
   onAgentProfileChange?: (agentProfileId: string) => void;
 }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const modelLock = useModelLockedByAgentProfile(agentProfileId);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const { gripRef, isGripDragging, handleGripMouseDown, handleGripTouchStart } =

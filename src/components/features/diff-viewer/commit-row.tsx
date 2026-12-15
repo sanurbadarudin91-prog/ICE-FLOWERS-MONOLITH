@@ -26,7 +26,7 @@ export function CommitRow({
   isExpanded,
   onToggle,
 }: CommitRowProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   // Only fetch a commit's file list once the row is expanded.
   const {

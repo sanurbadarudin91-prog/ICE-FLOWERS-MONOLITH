@@ -33,7 +33,7 @@ export const clientLoader = () => {
 };
 
 export default function FactoriesList() {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { navigate } = useNavigation();
   const { canManage, isLoading: isPermissionsLoading } =
     useAutomationPermissions();

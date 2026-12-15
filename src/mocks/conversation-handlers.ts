@@ -1,8 +1,8 @@
 import { http, delay, HttpResponse, passthrough } from "msw";
-import { SKILLS_CATALOG } from "@openhands/extensions/skills";
+import { SKILLS_CATALOG } from "@ice-flowers/extensions/skills";
 import type { DirectConversationInfo } from "#/api/agent-server-adapter";
 import type { AppConversation } from "#/api/conversation-service/agent-server-conversation-service.types";
-import type { SharedConversation } from "@openhands/typescript-client";
+import type { SharedConversation } from "@ice-flowers/typescript-client";
 import {
   ExecutionStatus,
   type ICE-FLOWERSEvent,
@@ -235,7 +235,7 @@ function createCloudPaginationConversation(): AppConversation {
     title: "Cloud pagination fixture",
     trigger: null,
     pr_number: [],
-    llm_model: "openhands/claude-haiku-4-5-20251001",
+    llm_model: "ice-flowers/claude-haiku-4-5-20251001",
     metrics: null,
     created_at: createdAt,
     updated_at: updatedAt,
@@ -621,7 +621,7 @@ export const CONVERSATION_HANDLERS = [
 
     if (upstreamUrl.pathname === "/api/v1/settings") {
       return HttpResponse.json({
-        llm_model: "openhands/claude-haiku-4-5-20251001",
+        llm_model: "ice-flowers/claude-haiku-4-5-20251001",
         llm_base_url: "",
         llm_api_key: null,
         llm_api_key_set: false,

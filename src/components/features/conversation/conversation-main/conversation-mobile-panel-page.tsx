@@ -16,7 +16,7 @@ export function ConversationMobilePanelPage({
 }: {
   onNavigateBack: () => void;
 }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { setIsRightPanelShown, setHasRightPanelToggled, setSelectedTab } =
     useConversationStore();
 

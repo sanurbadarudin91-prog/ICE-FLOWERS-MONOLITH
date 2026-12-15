@@ -21,7 +21,7 @@ export function ProjectSidebar({
   /** Whether the project's own page is open. */
   onProjectPage: boolean;
 }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { data: project } = useProject(projectId);
   const name = project?.name ?? t(I18nKey.PROJECTS$LOADING);
   return (

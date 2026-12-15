@@ -1,7 +1,7 @@
 import type { ColorThemeDefinition } from "../types";
 import { NEUTRAL_SCALE, NEUTRAL_HEROUI } from "../palettes/neutral";
 
-export const openhandsNeutral: ColorThemeDefinition = {
+export const ice-flowersNeutral: ColorThemeDefinition = {
   label: "ICE-FLOWERS-Neutral",
   appearance: "dark",
   scale: NEUTRAL_SCALE,

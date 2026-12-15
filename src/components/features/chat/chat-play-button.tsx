@@ -12,7 +12,7 @@ export function ChatResumeAgentButton({
   onAgentResumed,
   disabled = false,
 }: ChatResumeAgentButtonProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   return (
     <button

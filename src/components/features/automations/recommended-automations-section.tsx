@@ -5,11 +5,11 @@ import { I18nKey } from "#/i18n/declaration";
 import {
   AUTOMATION_CATALOG,
   type RecommendedAutomation,
-} from "@openhands/extensions/automations";
+} from "@ice-flowers/extensions/automations";
 import {
   INTEGRATION_CATALOG as MCP_MARKETPLACE,
   type IntegrationCatalogEntry as MarketplaceEntry,
-} from "@openhands/extensions/integrations";
+} from "@ice-flowers/extensions/integrations";
 import { McpLogoStackBadge } from "#/components/features/mcp-page/mcp-logo-stack-badge";
 import { McpLogoBadge } from "#/components/features/mcp-logo-badge";
 import {
@@ -424,7 +424,7 @@ export function RecommendedAutomationsSection({
   onSelect,
   scrollableGrid = false,
 }: RecommendedAutomationsSectionProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   // Only the deployment's hide list, the filters and the query narrow the
   // grid. An automation that declares no integration needs nothing connected,
@@ -518,7 +518,7 @@ export function RecommendedAutomationsSection({
           </>
         )}
 
-        {/* The test ids predate the More templates name; the verify-openhands
+        {/* The test ids predate the More templates name; the verify-ice-flowers
             feature map cites them. */}
         {more.length > 0 && (
           <section

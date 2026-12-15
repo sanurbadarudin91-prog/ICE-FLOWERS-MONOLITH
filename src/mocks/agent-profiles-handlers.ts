@@ -3,7 +3,7 @@ import type {
   AgentProfile,
   AgentProfileSaveInput,
   AgentProfileSummary,
-} from "@openhands/typescript-client";
+} from "@ice-flowers/typescript-client";
 import type { ToolCatalogEntry } from "#/api/tool-catalog-service/tool-catalog-service.api";
 
 /**
@@ -53,7 +53,7 @@ function makeICE-FLOWERSProfile(
     schema_version: 1,
     revision: 1,
     mcp_server_refs: null,
-    agent_kind: "openhands",
+    agent_kind: "ice-flowers",
     llm_profile_ref: "default",
     agent: "CodeActAgent",
     system_message_suffix: null,
@@ -118,7 +118,7 @@ function toSummary(name: string, profile: AgentProfile): AgentProfileSummary {
     agent_kind: profile.agent_kind,
     revision: profile.revision,
     llm_profile_ref:
-      profile.agent_kind === "openhands" ? profile.llm_profile_ref : null,
+      profile.agent_kind === "ice-flowers" ? profile.llm_profile_ref : null,
     mcp_server_refs: profile.mcp_server_refs,
   };
 }

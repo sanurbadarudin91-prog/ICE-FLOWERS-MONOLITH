@@ -7,15 +7,15 @@
  * query hook or the settings update card.
  */
 const NPM_LATEST_VERSION_URL =
-  "https://registry.npmjs.org/@openhands/agent-canvas/latest";
+  "https://registry.npmjs.org/@ice-flowers/agent-canvas/latest";
 
 export const AGENT_CANVAS_RELEASE_NOTES_URL =
   "https://github.com/ICE-FLOWERS/ICE-FLOWERS/releases";
 
 /** Literal shell commands — intentionally not localized. */
 export const AGENT_CANVAS_UPDATE_COMMANDS = {
-  npm: "npm install -g @openhands/agent-canvas@latest",
-  agent-execution-module: "agent-execution-module pull ghcr.io/openhands/agent-canvas:latest",
+  npm: "npm install -g @ice-flowers/agent-canvas@latest",
+  agent-execution-module: "agent-execution-module pull ghcr.io/ice-flowers/agent-canvas:latest",
 } as const;
 
 export async function fetchLatestAgentCanvasVersion(

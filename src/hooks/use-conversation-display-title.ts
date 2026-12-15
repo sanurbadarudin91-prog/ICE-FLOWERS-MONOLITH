@@ -45,7 +45,7 @@ function useCachedQuery<T>(queryKey: QueryKey) {
 
 export function useConversationDisplayTitleState() {
   const queryClient = useQueryClient();
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { backend, orgId } = useActiveBackend();
   const { conversationId } = useOptionalConversationId();
   const launches = useConversationLaunchStore((state) => state.launches);

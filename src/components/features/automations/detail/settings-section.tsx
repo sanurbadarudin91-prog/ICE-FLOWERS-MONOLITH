@@ -55,7 +55,7 @@ export function SettingsSection({
   createdBy,
   factory,
 }: SettingsSectionProps) {
-  const { t, i18n } = useTranslation("openhands");
+  const { t, i18n } = useTranslation("ice-flowers");
 
   return (
     <SectionCard

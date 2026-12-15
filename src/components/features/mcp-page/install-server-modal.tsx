@@ -13,7 +13,7 @@ import { I18nKey } from "#/i18n/declaration";
 import type {
   IntegrationCatalogEntry as MarketplaceEntry,
   MarketplaceField,
-} from "@openhands/extensions/integrations";
+} from "@ice-flowers/extensions/integrations";
 import { McpLogoBadge } from "#/components/features/mcp-logo-badge";
 import type {
   ExtendedMCPTestResponse,
@@ -191,7 +191,7 @@ export function InstallServerModal({
   mcpOnly = false,
   marketplaceTarget,
 }: InstallServerModalProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { mutate: addMcpServer, isPending: isAdding } =
     useAddMcpServer(marketplaceTarget);
   const { mutate: testMcpServer, isPending: isTesting } = useTestMcpServer();

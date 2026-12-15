@@ -63,7 +63,7 @@ export function MCPServerForm({
   isStdioTestUnavailable = false,
   runtimeOnly = false,
 }: MCPServerFormProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const [serverType, setServerType] = React.useState<MCPServerType>(
     server?.type || (runtimeOnly ? "shttp" : "sse"),
   );

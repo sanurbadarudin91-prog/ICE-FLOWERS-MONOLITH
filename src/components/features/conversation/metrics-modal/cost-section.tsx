@@ -20,7 +20,7 @@ export function CostSection({
   hasUnpricedModel,
   showEstimateNote,
 }: CostSectionProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   if (cost === null) {
     return null;

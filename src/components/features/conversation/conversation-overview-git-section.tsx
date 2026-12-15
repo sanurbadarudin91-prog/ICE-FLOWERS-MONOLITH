@@ -35,7 +35,7 @@ const ZERO_COUNT_LABEL = "-";
  * Changes is rendered by the parent panel ahead of this section.
  */
 export function ConversationOverviewGitSection() {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { conversationId } = useConversationId();
   const { state } = useConversationLocalStorageState(conversationId);
   const { navigateToCommits } = useSelectConversationTab();

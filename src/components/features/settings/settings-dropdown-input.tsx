@@ -137,7 +137,7 @@ export function SettingsDropdownInput({
   inputWrapperClassName,
   inputClassName,
 }: SettingsDropdownInputProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   return (
     <label

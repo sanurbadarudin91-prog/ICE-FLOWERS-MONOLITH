@@ -26,7 +26,7 @@ export function AcpCredentialsSection({
   /** The agent itself refused its login, whatever the local check found. */
   loginRejected?: boolean;
 }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const {
     fields,
     values,

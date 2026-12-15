@@ -9,7 +9,7 @@ export function ConnectionRecoveryNotice({
   state: ConnectionRecoveryState;
   onRetry: () => void;
 }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   if (state === "idle") return null;
   return (
     <div

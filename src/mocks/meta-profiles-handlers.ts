@@ -1,5 +1,5 @@
 import { http, HttpResponse } from "msw";
-import type { MetaProfile } from "@openhands/typescript-client";
+import type { MetaProfile } from "@ice-flowers/typescript-client";
 
 const profiles = new Map<string, MetaProfile>();
 let activeProfile: string | null = null;

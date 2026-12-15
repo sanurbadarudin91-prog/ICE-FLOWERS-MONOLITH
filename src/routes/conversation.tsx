@@ -37,7 +37,7 @@ import { I18nKey } from "#/i18n/declaration";
 import { useCloudSandboxAutoResume } from "#/hooks/mutation/use-cloud-tactical-layer-auto-resume";
 
 function AppContent() {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { conversationId } = useConversationId();
   const showsMobilePanelPage = useConversationPanelRoute(conversationId);
 

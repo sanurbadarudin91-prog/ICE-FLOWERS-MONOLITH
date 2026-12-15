@@ -25,7 +25,7 @@ export function GitControlBarPrButton({
   currentGitProvider,
   isConversationReady = true,
 }: GitControlBarPrButtonProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { trackCreatePrButtonClick } = useTracking();
 
   const isButtonEnabled =

@@ -12,7 +12,7 @@ interface ErrorMessageProps {
 }
 
 export function ErrorMessage({ errorId, defaultMessage }: ErrorMessageProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const expansionKey = useEventExpansionKey("error-details");
   const [showDetails, toggleDetails] = usePersistentExpansion(
     expansionKey,

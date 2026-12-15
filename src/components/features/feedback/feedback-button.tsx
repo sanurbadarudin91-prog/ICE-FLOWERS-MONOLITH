@@ -18,7 +18,7 @@ import {
 } from "#/services/telemetry";
 
 export function FeedbackButton() {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   // An embedding host can turn telemetry off after the first render.
   const available = useSyncExternalStore(
     subscribeTelemetryConsent,

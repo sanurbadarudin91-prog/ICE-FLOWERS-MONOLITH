@@ -57,7 +57,7 @@ export function ChatMessage({
   timestamp,
   isStreaming = false,
 }: React.PropsWithChildren<ChatMessageProps>) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const [isHovering, setIsHovering] = React.useState(false);
   const [isCopy, setIsCopy] = React.useState(false);
   // A long user prompt's "view more" expansion survives a virtualized row

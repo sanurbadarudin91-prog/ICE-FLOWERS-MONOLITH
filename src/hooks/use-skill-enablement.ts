@@ -1,6 +1,6 @@
 import React from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { HttpError } from "@openhands/typescript-client";
+import { HttpError } from "@ice-flowers/typescript-client";
 import AgentProfilesService, {
   WELL_KNOWN_DEFAULT_AGENT_PROFILE_NAME,
 } from "#/api/agent-profiles-service/agent-profiles-service.api";
@@ -70,7 +70,7 @@ function useLocalICE-FLOWERSProfile(
     ...AGENT_PROFILES_RETRY_OPTIONS,
     meta: { disableToast: true },
   });
-  return detail?.profile.agent_kind === "openhands"
+  return detail?.profile.agent_kind === "ice-flowers"
     ? (detail.profile as StoredICE-FLOWERSProfile)
     : null;
 }
@@ -101,7 +101,7 @@ function useDefaultProfileSkills(): {
     meta: { disableToast: true },
   });
   const profile =
-    data?.profile.agent_kind === "openhands"
+    data?.profile.agent_kind === "ice-flowers"
       ? (data.profile as StoredICE-FLOWERSProfile)
       : null;
   const hasProfile = profile !== null;

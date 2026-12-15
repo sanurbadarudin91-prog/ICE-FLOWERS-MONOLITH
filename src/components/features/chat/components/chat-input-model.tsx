@@ -51,7 +51,7 @@ export function ChatInputModelMenuContent({
   settingsLinkClassName,
   settingsIconClassName,
 }: ChatInputModelMenuContentProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const switchAcpModel = useSwitchAcpModel();
   const switchAcpEffort = useSwitchAcpEffort();
   const hasModelRows = model.showAcpPicker || Boolean(model.displayModel);

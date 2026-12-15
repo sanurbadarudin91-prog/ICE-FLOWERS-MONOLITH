@@ -50,7 +50,7 @@ function RunActivityBarTooltip({
   run: AutomationRun;
   nowMs: number;
 }) {
-  const { t, i18n } = useTranslation("openhands");
+  const { t, i18n } = useTranslation("ice-flowers");
   const timestamp = getLastRunTimestamp(run);
   const when = timestamp
     ? formatRelativeTime(timestamp, i18n.language, t)
@@ -104,7 +104,7 @@ function RunActivityBar({
   run: AutomationRun;
   nowMs: number;
 }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const durationMs = getAutomationRunDurationMs(run, nowMs);
   const display = getAutomationRunDisplay(run);
   const statusLabel = t(getAutomationRunStatusLabelKey(display.badgeStatus));
@@ -158,7 +158,7 @@ export function AutomationRunActivitySparkline({
   runs,
   testId,
 }: AutomationRunActivitySparklineProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const hasInFlight = runs.some((run) => isInFlightAutomationRun(run));
   const [nowMs, setNowMs] = useState(() => Date.now());
 

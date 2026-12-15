@@ -12,14 +12,14 @@ describe("bundled package versions", () => {
   it("reports the resolved client and extensions package versions", () => {
     expect(OPENHANDS_TYPESCRIPT_CLIENT_VERSION).toBe(
       resolvePackageVersion(
-        "@openhands/typescript-client",
-        require.resolve("@openhands/typescript-client"),
+        "@ice-flowers/typescript-client",
+        require.resolve("@ice-flowers/typescript-client"),
       ),
     );
     expect(OPENHANDS_EXTENSIONS_VERSION).toBe(
       resolvePackageVersion(
-        "@openhands/extensions",
-        require.resolve("@openhands/extensions"),
+        "@ice-flowers/extensions",
+        require.resolve("@ice-flowers/extensions"),
       ),
     );
   });

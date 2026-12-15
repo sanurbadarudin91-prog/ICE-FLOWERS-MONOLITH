@@ -1,4 +1,4 @@
-import type { CloudRequestOptions } from "@openhands/typescript-client/clients";
+import type { CloudRequestOptions } from "@ice-flowers/typescript-client/clients";
 import type { Backend } from "../backend-registry/types";
 import {
   activeOrgForBackend,

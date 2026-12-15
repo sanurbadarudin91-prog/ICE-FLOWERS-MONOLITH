@@ -49,7 +49,7 @@ interface AddModelsModalProps {
 type RowStatus = "idle" | "saving" | "saved" | "failed";
 
 interface ModelRow {
-  /** Full model id, e.g. "openhands/deepseek-v4-flash". */
+  /** Full model id, e.g. "ice-flowers/deepseek-v4-flash". */
   model: string;
   /** Derived profile name (not user-editable). */
   name: string;
@@ -81,7 +81,7 @@ export function AddModelsModal({
   initialConnectionId = null,
   onClose,
 }: AddModelsModalProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const [selectedProvider, setSelectedProvider] = useState<string | null>(null);
   const [selectedConnectionId, setSelectedConnectionId] = useState<
     string | null

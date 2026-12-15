@@ -18,7 +18,7 @@ import {
  * "All Cloud Settings" as a direct shortcut to the Cloud integrations page.
  */
 export function IntegrationsSettingsLink() {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { active } = useActiveBackendContext();
   const { backend, orgId } = active;
 

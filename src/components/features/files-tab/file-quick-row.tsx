@@ -32,7 +32,7 @@ export function FileQuickRow({
   onToggleTree,
   actions,
 }: FileQuickRowProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   return (
     <div

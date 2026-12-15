@@ -49,7 +49,7 @@ function ProjectCard({
   /** The pull request that moved it to Needs you, if one did. */
   readyPullRequest?: ProjectPullRequest;
 }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const queryClient = useQueryClient();
   const { backend } = useActiveBackend();
   const refresh = () =>
@@ -187,7 +187,7 @@ export function ProjectBoard({
   projectId: string;
   conversations: ProjectConversation[];
 }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const statuses = usePullRequestStatuses(
     React.useMemo(
       () => conversations.flatMap((c) => c.pull_requests),

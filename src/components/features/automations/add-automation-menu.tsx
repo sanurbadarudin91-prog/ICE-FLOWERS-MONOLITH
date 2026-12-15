@@ -19,7 +19,7 @@ export function AddAutomationMenu({
   onImport,
   isAddDisabled = false,
 }: AddAutomationMenuProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const [open, setOpen] = useState(false);
   const [portalPosition, setPortalPosition] = useState<{
     top?: number;

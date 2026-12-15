@@ -64,7 +64,7 @@ export function WorkspaceDropdown({
   onAddClick,
   onManageClick,
 }: WorkspaceDropdownProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const [inputValue, setInputValue] = useState(value?.name ?? "");
   const menuRef = useRef<HTMLUListElement>(null);
   const addButtonRef = useRef<HTMLButtonElement>(null);

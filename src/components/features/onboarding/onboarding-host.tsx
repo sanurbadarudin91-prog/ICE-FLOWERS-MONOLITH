@@ -30,7 +30,7 @@ function hasUsableLlm(settings: Settings | undefined): boolean {
  *
  * A backend already reporting a usable LLM makes the modal redundant, so it is
  * skipped — except the launcher-seeded default-local one, which may hold an
- * LLM from an earlier user, leaving `openhands-onboarded` its first-run signal.
+ * LLM from an earlier user, leaving `ice-flowers-onboarded` its first-run signal.
  *
  * A canvas locked to a Cloud host (SaaS / self-hosted OHE) never opens it: the
  * main app owns setup there, including the LLM and agent pages this flow

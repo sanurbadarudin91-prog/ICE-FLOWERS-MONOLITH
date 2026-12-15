@@ -38,7 +38,7 @@ function EventsContent({
   title: string;
   description: string;
 }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const queryClient = useQueryClient();
   const {
     canView,

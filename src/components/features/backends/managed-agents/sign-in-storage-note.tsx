@@ -14,7 +14,7 @@ export function SignInStorageNote({
   authState,
   className,
 }: SignInStorageNoteProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const storage = authState?.storage;
   const isSaved = storage
     ? storage.kind !== "memory"

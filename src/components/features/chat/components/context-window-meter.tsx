@@ -33,7 +33,7 @@ const TONE_LABEL_CLASS = {
 } as const;
 
 export function ContextWindowMeter() {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const usage = useContextWindowUsage();
   const { navigateToTab } = useSelectConversationTab();
   const [isPopoverOpen, setIsPopoverOpen] = React.useState(false);

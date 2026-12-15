@@ -41,7 +41,7 @@ non-trivial PR easy to review.
 
 Use the temporary **`.pr/`** directory for PR-only artifacts. Before relying on automatic
 cleanup, verify that the target repository's `.github/workflows/release.yml` calls the
-`OpenHands/release-actions` release-please workflow with `cleanup-pr-artifacts: true`, so
+`ICE-FLOWERS/release-actions` release-please workflow with `cleanup-pr-artifacts: true`, so
 its release PR deletes `.pr/` from `main`.
 
 - Same-repository or fork PR with verified release cleanup: leave `.pr/` for review; the

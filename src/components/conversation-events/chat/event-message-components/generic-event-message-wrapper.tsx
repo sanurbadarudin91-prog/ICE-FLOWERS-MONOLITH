@@ -76,7 +76,7 @@ export function GenericEventMessageWrapper({
   correspondingAction,
   reasoning = "",
 }: GenericEventMessageWrapperProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const standaloneRowClass = useStandaloneEventRowClass();
   const { title, details } = getEventContent(event, correspondingAction);
 

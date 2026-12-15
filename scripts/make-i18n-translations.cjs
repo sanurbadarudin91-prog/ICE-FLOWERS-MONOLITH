@@ -2,7 +2,7 @@ const fs = require("fs");
 const path = require("path");
 const i18n = require("../src/i18n/translation.json");
 
-const namespace = "openhands";
+const namespace = "ice-flowers";
 
 // { [lang]: { [key]: content } }
 const translationMap = {};

@@ -42,7 +42,7 @@
  *
  * Credentials survive a restart. Their descriptions live under the Canvas
  * state directory (`MARS_STATE_DIR`, else `OH_CANVAS_SAFE_STATE_DIR`, else
- * `~/.openhands/agent-canvas`), and the tokens in the OS keychain, a file
+ * `~/.ice-flowers/agent-canvas`), and the tokens in the OS keychain, a file
  * encrypted with `OH_SECRET_KEY`, or memory (scripts/mars-secret-store.mjs).
  * The cookie is derived from the session key, so it outlives a restart too and
  * stops working when the key rotates. `MARS_TOKEN` seeds a connection at
@@ -150,7 +150,7 @@ export function resolveMarsStateDir(env = process.env) {
     env.MARS_STATE_DIR?.trim() || env.OH_CANVAS_SAFE_STATE_DIR?.trim();
   if (configured) return configured;
   try {
-    return path.join(homedir(), ".openhands", "agent-canvas");
+    return path.join(homedir(), ".ice-flowers", "agent-canvas");
   } catch {
     // No home folder (HOME unset and no passwd entry, as with `agent-execution-module run
     // --user <uid>`): sign-ins stay in memory rather than Canvas not starting.

@@ -1,4 +1,4 @@
-import { ServerClient } from "@openhands/typescript-client/clients";
+import { ServerClient } from "@ice-flowers/typescript-client/clients";
 import { getAgentServerClientOptions } from "#/api/agent-server-client-options";
 import { getActiveBackend } from "#/api/backend-registry/active-store";
 import type { ResolvedActiveBackend } from "#/api/backend-registry/types";

@@ -42,7 +42,7 @@ export function getSessionLastActivity(
 export function useSessionActivityLabel(
   session: MarsSession | undefined,
 ): string | null {
-  const { t, i18n } = useTranslation("openhands");
+  const { t, i18n } = useTranslation("ice-flowers");
   const at = getSessionLastActivity(session);
   return at ? formatRelativeTime(at, i18n.language, t) : null;
 }
@@ -64,7 +64,7 @@ export function useSessionMeta(
   session: MarsSession,
   stage: MarsConnectStage | null = null,
 ): SessionMeta {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const phase = getSessionPhase(session.status);
   const phaseLabel = t(PHASE_LABEL_KEY[phase]);
   const activity = useSessionActivityLabel(session);

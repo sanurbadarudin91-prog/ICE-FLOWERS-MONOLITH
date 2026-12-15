@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Clock, LayoutGrid, Zap, type LucideIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { INTEGRATION_CATALOG as MCP_MARKETPLACE } from "@openhands/extensions/integrations";
+import { INTEGRATION_CATALOG as MCP_MARKETPLACE } from "@ice-flowers/extensions/integrations";
 import { HorizontalScrollFade } from "#/components/shared/horizontal-scroll-fade";
 import { McpLogoBadge } from "#/components/features/mcp-logo-badge";
 import { I18nKey } from "#/i18n/declaration";
@@ -83,7 +83,7 @@ export function TemplateFilterChips({
   filters,
   onChange,
 }: TemplateFilterChipsProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   return (
     <HorizontalScrollFade

@@ -24,7 +24,7 @@ export function AccountBar({
   onAddConnection,
   onSignOut,
 }: AccountBarProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const connections = authState?.connections ?? [];
 
   return (

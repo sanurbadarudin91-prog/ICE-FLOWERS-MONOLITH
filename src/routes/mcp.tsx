@@ -23,7 +23,7 @@ import {
 import {
   INTEGRATION_CATALOG as MCP_MARKETPLACE,
   type IntegrationCatalogEntry as MarketplaceEntry,
-} from "@openhands/extensions/integrations";
+} from "@ice-flowers/extensions/integrations";
 import { MCPServerConfig } from "#/types/mcp-server";
 import { flattenMcpConfig } from "#/utils/mcp-installed-servers";
 import { useUnifiedAgentProfilesAvailability } from "#/hooks/use-agent-profile-availability";
@@ -44,7 +44,7 @@ import {
 // drive both kinds.
 
 export function MCPPage() {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { data: settings, isLoading } = useSettings();
   const { mutate: updateMcpServer } = useUpdateMcpServer();
   // On an ICE-FLOWERS Enterprise instance with organization MCP servers, they

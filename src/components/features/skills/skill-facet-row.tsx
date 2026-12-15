@@ -26,7 +26,7 @@ export function SkillFacetRow({
   testId,
   onToggle,
 }: SkillFacetRowProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const label = literalLabel ?? t(labelKey);
 
   return (

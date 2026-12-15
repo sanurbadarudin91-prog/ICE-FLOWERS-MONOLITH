@@ -12,7 +12,7 @@ interface SettingsNavLinkProps {
 }
 
 export function SettingsNavLink({ item, onClick }: SettingsNavLinkProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { to, icon, text } = item;
 
   return (

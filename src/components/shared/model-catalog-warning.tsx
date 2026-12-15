@@ -7,7 +7,7 @@ export function ModelCatalogWarning({
 }: {
   compact?: boolean;
 }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const explanation = t(I18nKey.SETTINGS$MODEL_NOT_LISTED_HELP);
 
   return (

@@ -40,7 +40,7 @@ function getDotStatus(health: McpServerHealth): string {
 }
 
 function getStatusLabel(
-  t: TFunction<"openhands">,
+  t: TFunction<"ice-flowers">,
   health: McpServerHealth,
   serverType: MCPServerConfig["type"],
 ): string {
@@ -73,7 +73,7 @@ export function McpServerHealthSection({
   catalog,
   onEdit,
 }: McpServerHealthSectionProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { backend } = useActiveBackend();
   const { health, probe, reauthorize } = useMcpServerHealth(server);
   const { mutate: updateMcpServer } = useUpdateMcpServer();

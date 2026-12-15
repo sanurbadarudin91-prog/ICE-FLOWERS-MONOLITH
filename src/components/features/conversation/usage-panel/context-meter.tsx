@@ -36,7 +36,7 @@ export function ContextMeter({
   perTurnToken,
   contextWindow,
 }: ContextMeterProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   // Some models (e.g. via OpenRouter) report no context window size; show the
   // raw token count without a misleading "x / 0" or "0.0% used" readout.

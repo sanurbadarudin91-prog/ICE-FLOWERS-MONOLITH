@@ -78,7 +78,7 @@ function cloudPageUrl(
  * enterprise app link back to it; progress is read from the server.
  */
 export default function SuperAdminSetupGuide() {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { currentPath, navigate } = useNavigation();
   const { backend } = useActiveBackend();
   const {

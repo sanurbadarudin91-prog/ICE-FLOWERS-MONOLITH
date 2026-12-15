@@ -1,8 +1,8 @@
-import { ACPClient, BashClient } from "@openhands/typescript-client/clients";
+import { ACPClient, BashClient } from "@ice-flowers/typescript-client/clients";
 import type {
   ACPModelDiscovery,
   BashOutput,
-} from "@openhands/typescript-client";
+} from "@ice-flowers/typescript-client";
 import { buildCustomSecrets } from "../agent-server-adapter";
 import { getAgentServerClientOptions } from "../agent-server-client-options";
 

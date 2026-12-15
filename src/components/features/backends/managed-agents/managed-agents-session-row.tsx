@@ -44,7 +44,7 @@ export function ManagedAgentsSessionRow({
   onPause,
   onStop,
 }: ManagedAgentsSessionRowProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { name, phase, meta, stageLabel } = useSessionMeta(
     session,
     connectStage,

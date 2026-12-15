@@ -11,7 +11,7 @@ interface WorkspacePathProps {
 }
 
 export function WorkspacePath({ path }: WorkspacePathProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const [isCopied, setIsCopied] = React.useState(false);
   const workspacePath = path?.trim();
 

@@ -56,7 +56,7 @@ export function FactoryPage({
 }: {
   section?: FactorySection;
 }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { factoryId = "" } = useParams();
   const { canManage, isLoading: isPermissionsLoading } =
     useAutomationPermissions();

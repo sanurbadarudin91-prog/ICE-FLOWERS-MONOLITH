@@ -60,7 +60,7 @@ export function ToolsContextMenu({
   showAgentProfileSwitch = false,
   footerActions = [],
 }: ToolsContextMenuProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { data: conversation } = useActiveConversation();
   const { providers } = useUserProviders();
   const isArchivedConversation = useIsArchivedConversation();

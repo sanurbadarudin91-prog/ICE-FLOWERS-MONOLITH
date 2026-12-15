@@ -22,7 +22,7 @@ export function PluginFilesSection({
   basePath,
   files,
 }: PluginFilesSectionProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const [selectedPath, setSelectedPath] = React.useState<string | null>(null);
 
   // Derived rather than synced: a refetch that drops the selected file cannot

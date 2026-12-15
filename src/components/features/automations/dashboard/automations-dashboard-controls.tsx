@@ -94,7 +94,7 @@ export function AutomationsDashboardControls({
   onSortChange,
   factoryAutomations,
 }: AutomationsDashboardControlsProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const [open, setOpen] = useState(false);
   const agent-execution-moduleRef = useClickOutsideElement<HTMLDivElement>(() =>
     setOpen(false),

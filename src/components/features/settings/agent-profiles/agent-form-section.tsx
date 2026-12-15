@@ -20,7 +20,7 @@ export function AgentFormSection({
   open,
   onToggle,
 }: AgentFormSectionProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   return (
     <details
       data-testid={testId}

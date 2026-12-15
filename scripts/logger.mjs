@@ -18,11 +18,11 @@ import { join } from "node:path";
 import process from "node:process";
 
 // Mirror the state-directory logic from dev-safe.mjs so log files live
-// alongside all other agent-canvas runtime state (e.g. ~/.openhands/agent-canvas).
+// alongside all other agent-canvas runtime state (e.g. ~/.ice-flowers/agent-canvas).
 // The same env var (OH_CANVAS_SAFE_STATE_DIR) overrides both.
 const stateDir =
   process.env.OH_CANVAS_SAFE_STATE_DIR ||
-  join(homedir(), ".openhands", "agent-canvas");
+  join(homedir(), ".ice-flowers", "agent-canvas");
 const logDir = join(stateDir, "logs");
 
 // Matches any ANSI CSI escape sequence (colors, cursor movement, etc.).

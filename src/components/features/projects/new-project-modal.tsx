@@ -48,7 +48,7 @@ interface NewProjectModalProps {
  * message names that conversation, and the dialog lands on the coordinator.
  */
 export function NewProjectModal({ onClose, onCreated }: NewProjectModalProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const queryClient = useQueryClient();
   const { data: profiles } = useAgentProfiles();
   const isProjectAgentProfile = useIsProjectAgentProfile();

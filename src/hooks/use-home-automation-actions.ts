@@ -38,7 +38,7 @@ export function useHomeAutomationActions(
   automation: Automation,
   latestRun: AutomationRun | null,
 ) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { navigate } = useNavigation();
   const { canManage, canEdit } = useAutomationAccess(automation);
   const isDemo = isHomeAutomationsDemoEnabled();

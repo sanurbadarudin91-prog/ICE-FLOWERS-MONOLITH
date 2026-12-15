@@ -34,7 +34,7 @@ interface SidebarOnboardingChecklistDismissedState {
 }
 
 export function useSidebarOnboardingChecklistDismissed(): SidebarOnboardingChecklistDismissedState {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const active = useActiveBackend();
   const usesAgentServer =
     active.backend.kind === "local" && !isNoBackend(active.backend);

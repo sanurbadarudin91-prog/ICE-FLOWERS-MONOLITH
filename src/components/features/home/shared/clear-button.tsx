@@ -13,7 +13,7 @@ export function ClearButton({
   onClear,
   testId = "dropdown-clear",
 }: ClearButtonProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   return (
     <button

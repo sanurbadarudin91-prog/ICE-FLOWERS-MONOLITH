@@ -1,4 +1,4 @@
-import { MarketplacesClient } from "@openhands/typescript-client/clients";
+import { MarketplacesClient } from "@ice-flowers/typescript-client/clients";
 import { getAgentServerClientOptions } from "#/api/agent-server-client-options";
 import type {
   AddMarketplaceRequest,

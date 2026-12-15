@@ -58,7 +58,7 @@ export function AgentCanvasVersionModal({
   onCheckForUpdates,
   onClose,
 }: AgentCanvasVersionModalProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const [selectedTab, setSelectedTab] = React.useState<UpdateCommandTab>("npm");
   const [copied, setCopied] = React.useState(false);
   const copiedTimeoutRef = React.useRef<number | null>(null);

@@ -1,6 +1,6 @@
 import i18n from "#/i18n";
 import { I18nKey } from "#/i18n/declaration";
-import { ServerClient } from "@openhands/typescript-client/clients";
+import { ServerClient } from "@ice-flowers/typescript-client/clients";
 import {
   getAgentServerClientOptions,
   type AgentServerClientOverrides,
@@ -100,7 +100,7 @@ export async function resolveNewConversationWorkspace(options: {
 }
 
 /**
- * Workspace root whose `.openhands/hooks.json` a host-workspace conversation
+ * Workspace root whose `.ice-flowers/hooks.json` a host-workspace conversation
  * loads: the folder the user attached, else the backend's workspace root,
  * never the per-conversation working dir or worktree (#16907).
  */

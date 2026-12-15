@@ -23,7 +23,7 @@ export function GitControlBarBranchButton({
   gitProvider,
   providerHost: providerHostProp,
 }: GitControlBarBranchButtonProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { data: settings } = useSettings();
 
   const providerHost =

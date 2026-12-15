@@ -119,7 +119,7 @@ export interface SetupDialogProps {
  * manifest-authored or host chrome.
  */
 export function SetupDialog({ entry, onClose }: SetupDialogProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const diagram = getEntryDiagram(entry);
   const navigate = useNavigate();
 

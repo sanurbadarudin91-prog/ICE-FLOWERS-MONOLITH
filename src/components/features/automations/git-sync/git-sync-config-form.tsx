@@ -47,7 +47,7 @@ export function GitSyncConfigForm({
   canManage,
   onSyncNow,
 }: GitSyncConfigFormProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { mutate: updateConfig, isPending } = useUpdateGitSyncConfig();
   const { mutateAsync: checkConfig, isPending: isChecking } =
     useCheckGitSyncConfig();

@@ -59,7 +59,7 @@ export function SkillReadyContentList({
   items,
   titleKey = I18nKey.SKILLS$TRIGGERED_SKILL_KNOWLEDGE,
 }: SkillReadyContentListProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   return (
     <div className="flex flex-col gap-1 mt-1">

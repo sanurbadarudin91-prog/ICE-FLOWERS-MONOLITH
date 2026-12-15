@@ -68,7 +68,7 @@ export function AutomationListRow({
 }: AutomationListRowProps) {
   const { navigate } = useNavigation();
   const factoryContext = useFactoryContext();
-  const { t, i18n } = useTranslation("openhands");
+  const { t, i18n } = useTranslation("ice-flowers");
   const { canManage, canEdit, canToggle } = useAutomationAccess(automation);
   const isDraft = isDraftAutomation(automation);
 

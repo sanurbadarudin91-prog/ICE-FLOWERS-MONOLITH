@@ -1,7 +1,7 @@
 import {
   FileClient,
   PluginsClient,
-} from "@openhands/typescript-client/clients";
+} from "@ice-flowers/typescript-client/clients";
 import { getActiveBackend } from "./backend-registry/active-store";
 import { getAgentServerClientOptions } from "./agent-server-client-options";
 
@@ -112,7 +112,7 @@ class PluginsService {
    * Fetch the locally-discovered ("ambient") plugins from the agent-server.
    *
    * Only user-level plugins are requested (`~/.agents/plugins`,
-   * `~/.openhands/plugins`, plus enabled installed plugins): the Plugins page is
+   * `~/.ice-flowers/plugins`, plus enabled installed plugins): the Plugins page is
    * global, so there is no project workspace to scope project plugins to.
    *
    * Local backend only — a cloud backend has no local plugin directories, so an

@@ -9,7 +9,7 @@ const i18nMocks = vi.hoisted(() => ({
 const useTranslationMock = vi.hoisted(() =>
   vi.fn((namespace: string) => ({
     t: (key: string) =>
-      namespace === "openhands" ? `translated:${key}` : `missing:${key}`,
+      namespace === "ice-flowers" ? `translated:${key}` : `missing:${key}`,
   })),
 );
 

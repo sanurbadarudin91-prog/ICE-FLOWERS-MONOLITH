@@ -1,5 +1,5 @@
 import React from "react";
-import { HttpError, isAskUserAnswerEvent } from "@openhands/typescript-client";
+import { HttpError, isAskUserAnswerEvent } from "@ice-flowers/typescript-client";
 import { useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { Check } from "lucide-react";
@@ -40,7 +40,7 @@ export const DecisionCard = React.memo(function DecisionCard({
   /** A shared, read-only view: the card shows its state but takes no answer. */
   readOnly?: boolean;
 }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { conversationId } = useOptionalConversationId();
   const { data: conversation } = useActiveConversation();
   const { backend } = useActiveBackend();

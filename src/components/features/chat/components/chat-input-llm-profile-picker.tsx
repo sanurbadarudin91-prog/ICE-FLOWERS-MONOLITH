@@ -53,7 +53,7 @@ export function ChatInputLlmProfileMenuContent({
   settingsIconClassName,
   onAddProfileToConversation,
 }: ChatInputLlmProfileMenuContentProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const freeModels = useFreeModels();
   const isModelUnlisted = useModelCatalogWarning();
   const {
@@ -231,7 +231,7 @@ function ChatInputHomeProfilesMenuContent({
   selectLlmProfile,
   onClose,
 }: ChatInputHomeProfilesMenuContentProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const freeModels = useFreeModels();
   const isModelUnlisted = useModelCatalogWarning();
   const {
@@ -386,7 +386,7 @@ interface ChatInputLlmProfilePickerProps {
 export function ChatInputLlmProfilePicker({
   onAddProfileToConversation,
 }: ChatInputLlmProfilePickerProps = {}) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { conversationId } = useOptionalConversationId();
   const llmProfileState = useChatInputLlmProfileState();
   const {

@@ -44,7 +44,7 @@ export function SetupRepositoryList({
   onChange,
   onBlur,
 }: SetupRepositoryListProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const [draft, setDraft] = useState("");
 
   const add = (value: string) => {

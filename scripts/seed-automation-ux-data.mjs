@@ -7,7 +7,7 @@
  *
  * Env:
  *   AUTOMATION_BASE_URL  Ingress origin (default http://localhost:8100)
- *   SESSION_API_KEY      X-Session-API-Key (default ~/.openhands/agent-canvas/api-key.txt)
+ *   SESSION_API_KEY      X-Session-API-Key (default ~/.ice-flowers/agent-canvas/api-key.txt)
  *   AUTOMATION_DB        SQLite path (default .tmp/automation/automations.db)
  */
 
@@ -30,7 +30,7 @@ const DB_PATH =
 const API_KEY =
   process.env.SESSION_API_KEY ||
   readFileSync(
-    join(homedir(), ".openhands/agent-canvas/api-key.txt"),
+    join(homedir(), ".ice-flowers/agent-canvas/api-key.txt"),
     "utf8",
   ).trim();
 
@@ -391,7 +391,7 @@ const SEEDS = [
   {
     name: "Review Comment Resolver",
     prompt:
-      "When a reviewer leaves a comment containing '@openhands please fix', apply the requested change and reply with a summary of the edit.",
+      "When a reviewer leaves a comment containing '@ice-flowers please fix', apply the requested change and reply with a summary of the edit.",
     model: "review-fast",
     timeout: 1500,
     enabled: true,
@@ -400,7 +400,7 @@ const SEEDS = [
       type: "event",
       source: "github",
       on: "pull_request_review_comment.created",
-      filter: "icontains(comment.body, '@openhands please fix')",
+      filter: "icontains(comment.body, '@ice-flowers please fix')",
     },
     lastTriggeredHoursAgo: 7,
     runs: [

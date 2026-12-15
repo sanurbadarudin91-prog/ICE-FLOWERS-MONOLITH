@@ -34,7 +34,7 @@ export function AgentGroupSection({
   onDeleteAgent,
   children,
 }: AgentGroupSectionProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { config, sessions, totalSessions, liveSessions } = group;
   const deleteTitle =
     liveSessions > 0

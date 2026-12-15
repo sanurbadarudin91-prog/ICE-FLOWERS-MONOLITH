@@ -33,7 +33,7 @@ const TAB_CONFIG = {
 };
 
 export function ConversationTabContent() {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { selectedTab: storedTab, shouldShownAgentLoading } =
     useConversationStore();
   const { conversationId } = useConversationId();

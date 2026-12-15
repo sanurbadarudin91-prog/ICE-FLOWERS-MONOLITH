@@ -36,7 +36,7 @@ export interface PendingMarsSignIn {
 export function useMarsSignIn({
   onAuthChanged,
 }: { onAuthChanged?: () => void } = {}) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const queryClient = useQueryClient();
   const [error, setError] = React.useState<string | null>(null);
   const [pending, setPending] = React.useState<PendingMarsSignIn | null>(null);

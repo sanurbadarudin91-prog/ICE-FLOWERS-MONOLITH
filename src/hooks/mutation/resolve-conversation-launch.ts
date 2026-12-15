@@ -1,7 +1,7 @@
 import { assertActiveEnvironment } from "#/utils/assert-active-environment";
 import { getActiveBackend } from "#/api/backend-registry/active-store";
 import type { QueryClient } from "@tanstack/react-query";
-import type { AgentKind } from "@openhands/typescript-client";
+import type { AgentKind } from "@ice-flowers/typescript-client";
 import AgentProfilesService, {
   WELL_KNOWN_DEFAULT_AGENT_PROFILE_NAME,
   type AgentProfileListResponse,
@@ -110,14 +110,14 @@ export async function resolveConversationLaunch(
       agentProfileId: requestedAgentProfileId,
       agentProfileKind: profile?.agent_kind,
       llmProfile:
-        profile?.agent_kind === "openhands"
+        profile?.agent_kind === "ice-flowers"
           ? (profile.llm_profile_ref ?? undefined)
           : undefined,
     };
   }
 
   let llmProfileOverride: string | undefined;
-  if (profile?.agent_kind === "openhands" && profile.llm_profile_ref) {
+  if (profile?.agent_kind === "ice-flowers" && profile.llm_profile_ref) {
     // Await the list rather than a render snapshot: a send fired before the
     // LLM-profile query loads must still validate the ref.
     const llm = await queryClient
@@ -168,11 +168,11 @@ export async function resolveConversationLaunch(
     agentProfileKind: profile?.agent_kind,
     llmProfileOverride,
     llmProfile:
-      profile?.agent_kind === "openhands"
+      profile?.agent_kind === "ice-flowers"
         ? (llmProfileOverride ?? profile.llm_profile_ref ?? undefined)
         : undefined,
     profileHasRouter:
-      stored?.agent_kind === "openhands" && profileHasRouter(stored),
+      stored?.agent_kind === "ice-flowers" && profileHasRouter(stored),
     acpServer: stored?.agent_kind === "acp" ? stored.acp_server : undefined,
   };
 }
@@ -186,7 +186,7 @@ async function cloudFallsBackToDefault(
   { queryClient, backendId, orgId }: ResolveConversationLaunchOptions,
   profile: AgentProfileSummary | undefined,
 ): Promise<boolean> {
-  if (profile?.agent_kind !== "openhands" || !profile.llm_profile_ref) {
+  if (profile?.agent_kind !== "ice-flowers" || !profile.llm_profile_ref) {
     return false;
   }
   const llm = await queryClient

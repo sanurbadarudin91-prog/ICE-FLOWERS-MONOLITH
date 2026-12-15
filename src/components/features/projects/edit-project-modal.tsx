@@ -36,7 +36,7 @@ export function EditProjectModal({
   onDeleted,
   confirmingDelete = false,
 }: EditProjectModalProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const queryClient = useQueryClient();
   const { backend } = useActiveBackend();
   const [name, setName] = React.useState(project.name);

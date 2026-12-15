@@ -76,7 +76,7 @@ export function RepositorySelectionForm({
 
   const isCreatingConversationElsewhere = useIsCreatingConversation();
 
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   // Auto-select provider logic
   React.useEffect(() => {

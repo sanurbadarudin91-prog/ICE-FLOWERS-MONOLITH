@@ -10,7 +10,7 @@ import {
 } from "#/themes/color-themes";
 
 export function ThemeInput() {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   const handleSelectionChange = React.useCallback((key: React.Key | null) => {
     if (!key) return;

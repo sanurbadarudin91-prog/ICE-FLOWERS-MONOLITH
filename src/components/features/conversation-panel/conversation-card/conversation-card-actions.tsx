@@ -60,7 +60,7 @@ export function ConversationCardActions({
   conversationId,
   showOptions,
 }: ConversationCardActionsProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const isPaused = isExecutionPaused(executionStatus);
   const canStop = canStopRuntime(executionStatus, tactical-layerStatus);
   const anchorRef = useRef<HTMLButtonElement>(null);

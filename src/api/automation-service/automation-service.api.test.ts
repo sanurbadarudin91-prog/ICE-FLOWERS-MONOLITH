@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { HttpError } from "@openhands/typescript-client";
+import { HttpError } from "@ice-flowers/typescript-client";
 import {
   setActiveSelection,
   setRegisteredBackends,
@@ -76,9 +76,9 @@ const spec: AutomationSpec = {
     schedule_human: "Daily at 09:00",
   },
   enabled: true,
-  repository: "openhands/agent-canvas",
+  repository: "ice-flowers/agent-canvas",
   branch: "main",
-  plugins: ["github:openhands/extensions"],
+  plugins: ["github:ice-flowers/extensions"],
   model: "fast",
   timezone: "America/Los_Angeles",
 };
@@ -467,7 +467,7 @@ describe("AutomationService.createAutomation", () => {
       type: "event",
       source: "github",
       on: ["pull_request.opened", "pull_request.synchronize"],
-      filter: "repository.full_name == 'openhands/agent-canvas'",
+      filter: "repository.full_name == 'ice-flowers/agent-canvas'",
     };
 
     await AutomationService.createAutomation({

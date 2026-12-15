@@ -30,7 +30,7 @@ export function AutomationPageHeader({
   actionsRef,
   testId,
 }: AutomationPageHeaderProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const backLabel = t(I18nKey.COMMON$BACK);
 
   return (

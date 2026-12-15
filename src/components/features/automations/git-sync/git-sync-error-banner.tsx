@@ -13,7 +13,7 @@ export function GitSyncErrorBanner({
   error,
   errorAt,
 }: GitSyncErrorBannerProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   return (
     <div

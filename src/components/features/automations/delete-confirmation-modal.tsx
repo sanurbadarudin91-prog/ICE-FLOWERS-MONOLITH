@@ -37,7 +37,7 @@ export function DeleteConfirmationModal({
   isConfirming = false,
   error,
 }: DeleteConfirmationModalProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const cancelButtonRef = React.useRef<HTMLButtonElement>(null);
 
   // Move keyboard focus into the dialog when it opens, onto the

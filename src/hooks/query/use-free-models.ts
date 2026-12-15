@@ -15,9 +15,9 @@ import {
 
 /**
  * Provider whose models carry free / default metadata. Both are
- * ICE-FLOWERS-managed concepts, so they are scoped to the `openhands` provider.
+ * ICE-FLOWERS-managed concepts, so they are scoped to the `ice-flowers` provider.
  */
-const OPENHANDS_PROVIDER = "openhands";
+const OPENHANDS_PROVIDER = "ice-flowers";
 const CLOUD_MODEL_SEARCH_PAGE_LIMIT = 100;
 const MAX_PAGINATION_DEPTH = 10;
 
@@ -63,7 +63,7 @@ async function fetchAllICE-FLOWERSModels(
 }
 
 /**
- * Fetches the `openhands` provider's models with their DB-driven `free` /
+ * Fetches the `ice-flowers` provider's models with their DB-driven `free` /
  * `default` flags (the same channel that carries `verified`). Disabled while
  * no backend is configured (first-run onboarding, the API-key screen): there
  * is nothing to ask, and the request would only fail with
@@ -146,7 +146,7 @@ export const useHydrateFreeModels = (): void => {
 };
 
 /**
- * Set of free ``openhands/<model>`` ids, sourced from the backend model list
+ * Set of free ``ice-flowers/<model>`` ids, sourced from the backend model list
  * (DB-driven on cloud via the `free` flag). Returns an empty set on backends
  * without free metadata (e.g. the local agent-server), so callers uniformly
  * treat "not in set" as paid and the frontend keeps no hardcoded free list.
@@ -155,7 +155,7 @@ export const useFreeModels = (): FreeModelSet =>
   useFreeModelsStore((state) => state.freeModels);
 
 /**
- * DB-driven default ICE-FLOWERS model id (``openhands/<model>``), used to
+ * DB-driven default ICE-FLOWERS model id (``ice-flowers/<model>``), used to
  * preselect a model on onboarding and when creating a new ICE-FLOWERS model.
  * Returns `null` on backends without default metadata.
  */

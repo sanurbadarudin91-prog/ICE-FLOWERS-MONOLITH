@@ -17,7 +17,7 @@ interface AddCanvasExtensionModalProps {
 export function AddCanvasExtensionModal({
   onClose,
 }: AddCanvasExtensionModalProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const install = useInstallCanvasExtension();
   const [source, setSource] = React.useState("");
   const [ref, setRef] = React.useState("");

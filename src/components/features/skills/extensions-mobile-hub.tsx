@@ -14,7 +14,7 @@ import {
 import { useVisibleExtensionNavItems } from "./extensions-navigation";
 
 export function ExtensionsMobileHub() {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const items = useVisibleExtensionNavItems();
 
   return (

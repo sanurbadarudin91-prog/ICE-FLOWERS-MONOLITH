@@ -22,7 +22,7 @@ export function UploadedImage({
   uploadAsFileActive = false,
   onToggleUploadAsFile,
 }: UploadedImageProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const [imageUrl, setImageUrl] = React.useState<string>("");
 
   React.useEffect(() => {

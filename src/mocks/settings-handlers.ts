@@ -44,7 +44,7 @@ const llmDefaults = (DEFAULT_AGENT_SETTINGS as Record<string, unknown>).llm as
 const DEFAULT_MODEL =
   typeof llmDefaults?.model === "string"
     ? llmDefaults.model
-    : "openhands/claude-opus-4-5-20251101";
+    : "ice-flowers/claude-opus-4-5-20251101";
 
 const MOCK_AGENT_SETTINGS_SCHEMA: NonNullable<
   Settings["agent_settings_schema"]
@@ -322,7 +322,7 @@ const MOCK_AGENT_SETTINGS_SCHEMA: NonNullable<
       fields: [
         {
           description:
-            "The agent keeps notes under .openhands/memory/ and loads them at the start of each new conversation, learning your codebase and preferences over time.",
+            "The agent keeps notes under .ice-flowers/memory/ and loads them at the start of each new conversation, learning your codebase and preferences over time.",
           key: "agent_context.load_memory",
           label: "Persistent memory",
           section: "agent_context",
@@ -485,7 +485,7 @@ const MOCK_CONVERSATION_SETTINGS_SCHEMA: NonNullable<
           section: "runtime",
           section_label: "Runtime",
           value_type: "string",
-          default: "openhands/",
+          default: "ice-flowers/",
           choices: [],
           depends_on: ["default_runtime=worktree"],
           prominence: "major",
@@ -685,14 +685,14 @@ const MOCK_MODELS = [
   "openai/gpt-5.5",
   "openai/gpt-4o",
   "openai/gpt-4o-mini",
-  "openhands/claude-sonnet-4-20250514",
-  "openhands/claude-sonnet-4-5-20250929",
-  "openhands/claude-haiku-4-5-20251001",
-  "openhands/claude-opus-4-5-20251101",
+  "ice-flowers/claude-sonnet-4-20250514",
+  "ice-flowers/claude-sonnet-4-5-20250929",
+  "ice-flowers/claude-haiku-4-5-20251001",
+  "ice-flowers/claude-opus-4-5-20251101",
   "openai/gpt-5.6-sol",
   "openai/gpt-6-astra",
-  "openhands/deepseek-v4-flash",
-  "openhands/glm-5.2",
+  "ice-flowers/deepseek-v4-flash",
+  "ice-flowers/glm-5.2",
   "sambanova/Meta-Llama-3.1-8B-Instruct",
 ];
 
@@ -703,22 +703,22 @@ const MOCK_VERIFIED_MODELS = new Set([
   "anthropic/claude-opus-4-8",
   "anthropic/claude-sonnet-4-5-20250929",
   "openai/gpt-5.5",
-  "openhands/claude-opus-4-5-20251101",
-  "openhands/claude-sonnet-4-5-20250929",
+  "ice-flowers/claude-opus-4-5-20251101",
+  "ice-flowers/claude-sonnet-4-5-20250929",
   "openai/gpt-5.6-sol",
   "openai/gpt-6-astra",
-  "openhands/deepseek-v4-flash",
-  "openhands/glm-5.2",
+  "ice-flowers/deepseek-v4-flash",
+  "ice-flowers/glm-5.2",
 ]);
 
 // DB-driven free / default flags for the ICE-FLOWERS provider. Mirrors the
 // enterprise verified-models seed used to render the "Free" badge and preselect
 // the default model.
-const MOCK_FREE_MODELS = new Set(["openhands/glm-5.2"]);
-const MOCK_DEFAULT_MODEL = "openhands/glm-5.2";
+const MOCK_FREE_MODELS = new Set(["ice-flowers/glm-5.2"]);
+const MOCK_DEFAULT_MODEL = "ice-flowers/glm-5.2";
 
 const MOCK_VERIFIED_PROVIDERS = [
-  "openhands",
+  "ice-flowers",
   "anthropic",
   "openai",
   "mistral",
@@ -749,7 +749,7 @@ const MOCK_VERIFIED_MODELS_BY_PROVIDER = MOCK_MODELS.reduce<
   return acc;
 }, {});
 
-// Matches the pinned `@openhands/typescript-client`, so mock mode models a
+// Matches the pinned `@ice-flowers/typescript-client`, so mock mode models a
 // server that actually ships this schema.
 const MOCK_AGENT_SERVER_VERSION = "1.64.0";
 

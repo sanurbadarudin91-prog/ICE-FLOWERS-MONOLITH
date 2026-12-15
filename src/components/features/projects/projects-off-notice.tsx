@@ -4,7 +4,7 @@ import { I18nKey } from "#/i18n/declaration";
 
 /** Shown on the Projects pages while the `projects` experimental feature is off. */
 export function ProjectsOffNotice() {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   return (
     <div
       data-testid="projects-off"

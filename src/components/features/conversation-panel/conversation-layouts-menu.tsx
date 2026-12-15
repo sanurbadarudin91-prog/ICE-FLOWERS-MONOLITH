@@ -133,7 +133,7 @@ export function ConversationLayoutsMenu({
   totalConversationsCount,
   onRequestDeleteAll,
 }: ConversationLayoutsMenuProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const preferences = useConversationPanelPreferencesStore();
   const [tagSectionExpanded, setTagSectionExpanded] = React.useState(false);
   const [advancedOpen, setAdvancedOpen] = React.useState(false);

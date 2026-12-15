@@ -62,7 +62,7 @@ export function AdvancedConversationOptionsModal({
   backendKind,
   automationNameFacets,
 }: AdvancedConversationOptionsModalProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const preferences = useConversationPanelPreferencesStore();
   const scrollRef = React.useRef<HTMLDivElement>(null);
   const [scrollEdges, setScrollEdges] = React.useState({

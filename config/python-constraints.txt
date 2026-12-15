@@ -1,7 +1,7 @@
 # Exact versions of every Python package the default agent-server and
 # automation launches install. Passed to uvx as --constraints.
 # Written by scripts/gen-python-constraints.mjs; do not edit.
-# requirements: openhands-agent-server==1.69.0 openhands-sdk==1.69.0 openhands-tools==1.69.0 openhands-workspace==1.69.0 posthog>=6,<7 openhands-automation==1.40.0
+# requirements: ice-flowers-agent-server==1.69.0 ice-flowers-sdk==1.69.0 ice-flowers-tools==1.69.0 ice-flowers-workspace==1.69.0 posthog>=6,<7 ice-flowers-automation==1.40.0
 # exclude-newer: 2026-12-05T00:00:00Z
 agent-client-protocol==1.0.0
 aiofile==3.12.3
@@ -119,11 +119,11 @@ oauthlib==4.0.1
 ollama==0.6.5
 openai==2.54.0
 openapi-pydantic==0.6.0
-openhands-agent-server==1.69.0
-openhands-automation==1.40.0
-openhands-sdk==1.69.0
-openhands-tools==1.69.0
-openhands-workspace==1.69.0
+ice-flowers-agent-server==1.69.0
+ice-flowers-automation==1.40.0
+ice-flowers-sdk==1.69.0
+ice-flowers-tools==1.69.0
+ice-flowers-workspace==1.69.0
 opentelemetry-api==1.46.1
 opentelemetry-exporter-http-transport==0.67b1
 opentelemetry-exporter-otlp-common==0.67b1

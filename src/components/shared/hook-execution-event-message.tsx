@@ -33,7 +33,7 @@ function getStatusClassName(blocked: boolean): string {
 export function HookExecutionEventMessage({
   event,
 }: HookExecutionEventMessageProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const standaloneRowClass = useStandaloneEventRowClass();
 
   if (!isHookExecutionEvent(event)) {

@@ -1,6 +1,6 @@
 import { useCallback } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { HttpError } from "@openhands/typescript-client";
+import { HttpError } from "@ice-flowers/typescript-client";
 import AgentProfilesService, {
   WELL_KNOWN_DEFAULT_AGENT_PROFILE_NAME,
   type AgentProfile,
@@ -16,7 +16,7 @@ import { ensureDefaultAgentProfileMigrated } from "#/hooks/use-migrate-default-a
 type AcpSaveInput = Extract<AgentProfileSaveInput, { agent_kind: "acp" }>;
 
 export type OnboardingAgentProfile =
-  | Extract<AgentProfileSaveInput, { agent_kind: "openhands" }>
+  | Extract<AgentProfileSaveInput, { agent_kind: "ice-flowers" }>
   | (AcpSaveInput & { acp_server: NonNullable<AcpSaveInput["acp_server"]> });
 
 const MAX_ACP_PROFILE_NAMES = 10;

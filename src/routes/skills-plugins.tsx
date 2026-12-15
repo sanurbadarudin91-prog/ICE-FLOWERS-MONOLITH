@@ -36,7 +36,7 @@ import {
 } from "#/utils/extension-module-card-classes";
 
 export default function SkillsPluginsScreen() {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { backend } = useActiveBackend();
   const { navigate } = useNavigation();
   const isLocal = backend.kind === "local";

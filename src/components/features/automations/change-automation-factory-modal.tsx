@@ -27,7 +27,7 @@ export function ChangeAutomationFactoryModal({
   onClose,
   onChanged,
 }: ChangeAutomationFactoryModalProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const factoriesQuery = useFactories();
   const changeFactory = useChangeAutomationFactory();
 

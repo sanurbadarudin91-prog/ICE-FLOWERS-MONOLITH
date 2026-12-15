@@ -12,7 +12,7 @@ const NOT_COPIED_FROM_DEFAULT = [
 export function newProfileSeed(
   defaultProfile: AgentProfile | null | undefined,
 ): AgentProfile | null {
-  if (defaultProfile?.agent_kind !== "openhands") return null;
+  if (defaultProfile?.agent_kind !== "ice-flowers") return null;
   const seed: Record<string, unknown> = { ...defaultProfile };
   NOT_COPIED_FROM_DEFAULT.forEach((key) => delete seed[key]);
   return seed as unknown as AgentProfile;

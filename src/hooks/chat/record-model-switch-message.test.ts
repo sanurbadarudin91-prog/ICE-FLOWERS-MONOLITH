@@ -45,7 +45,7 @@ const switchObservation = (
 const classifySwitchObservation = (
   id: string,
   profileName: string,
-  activeModel = "openhands/kimi-k2.6",
+  activeModel = "ice-flowers/kimi-k2.6",
   isError = false,
   timestamp = "2024-01-01T00:00:00Z",
 ): ICE-FLOWERSEvent =>
@@ -390,11 +390,11 @@ describe("seedModelSwitchesFromHistory", () => {
 
   describe("router-driven ClassifyAndSwitchLLMObservation", () => {
     it("records the inline switch and stamps the profile from `model`, not `active_model`", () => {
-      // `active_model` is the underlying model string ("openhands/kimi-k2.6");
+      // `active_model` is the underlying model string ("ice-flowers/kimi-k2.6");
       // the stamp and inline message must use the saved profile name in `model`.
       seedModelSwitchesFromHistory("c1", [
         userMessage("u1"),
-        classifySwitchObservation("o1", "kimi-k2.6", "openhands/kimi-k2.6"),
+        classifySwitchObservation("o1", "kimi-k2.6", "ice-flowers/kimi-k2.6"),
       ]);
 
       const entries = entriesFor("c1");
@@ -413,7 +413,7 @@ describe("seedModelSwitchesFromHistory", () => {
     it("ignores a router switch that has no `model` even if `active_model` is present", () => {
       seedModelSwitchesFromHistory("c1", [
         userMessage("u1"),
-        classifySwitchObservation("o1", "", "openhands/kimi-k2.6"),
+        classifySwitchObservation("o1", "", "ice-flowers/kimi-k2.6"),
       ]);
 
       expect(entriesFor("c1")).toHaveLength(0);
@@ -427,7 +427,7 @@ describe("seedModelSwitchesFromHistory", () => {
         classifySwitchObservation(
           "e1",
           "kimi-k2.6",
-          "openhands/kimi-k2.6",
+          "ice-flowers/kimi-k2.6",
           true,
         ),
       ]);

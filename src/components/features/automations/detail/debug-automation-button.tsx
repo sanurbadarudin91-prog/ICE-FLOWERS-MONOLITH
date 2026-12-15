@@ -26,7 +26,7 @@ export function DebugAutomationButton({
   automation,
   stderr,
 }: DebugAutomationButtonProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { navigate } = useNavigation();
   const createConversation = useCreateConversation();
 

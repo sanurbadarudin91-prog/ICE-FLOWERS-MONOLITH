@@ -54,7 +54,7 @@ const PHASE_ORDER_WITHOUT_BACKEND: readonly OnboardingPhase[] = [
  * rerenders, remounts and the lazy/Suspense flip so the event fires at most
  * once per onboarding session.
  */
-const ONBOARDING_STARTED_TRACKED_KEY = "openhands-onboarding-started";
+const ONBOARDING_STARTED_TRACKED_KEY = "ice-flowers-onboarding-started";
 
 interface SlideProps {
   /** Index of this slide in the step sequence. */
@@ -135,7 +135,7 @@ export function OnboardingModal({
   initialStep = 0,
   isPreview = false,
 }: OnboardingModalProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { data: settings } = useSettings();
   const analyticsEnabled = settings?.user_consents_to_analytics === true;
   const {
@@ -178,7 +178,7 @@ export function OnboardingModal({
       ],
   );
   const [selectedAgentId, setSelectedAgentId] =
-    React.useState<OnboardingAgentId>("openhands");
+    React.useState<OnboardingAgentId>("ice-flowers");
   const {
     isDismissed: skipGettingStartedChecklist,
     isLoading: isChecklistPreferenceLoading,
@@ -215,7 +215,7 @@ export function OnboardingModal({
     noBackendSelected ||
     healthByBackendId[backend.id]?.isConnected !== undefined;
 
-  const isICE-FLOWERS = selectedAgentId === "openhands";
+  const isICE-FLOWERS = selectedAgentId === "ice-flowers";
   const hideSkip = currentStep === 0 && getLockedCloudHost() !== null;
   const goNext = React.useCallback(() => {
     setPhase((prev) => {

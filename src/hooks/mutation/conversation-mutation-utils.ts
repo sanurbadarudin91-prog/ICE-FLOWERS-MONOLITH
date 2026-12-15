@@ -4,8 +4,8 @@ import {
   useSessionActivityStore,
 } from "#/stores/session-activity-store";
 import { QueryClient } from "@tanstack/react-query";
-import { ConversationClient } from "@openhands/typescript-client/clients";
-import type { StartGoalRequest } from "@openhands/typescript-client";
+import { ConversationClient } from "@ice-flowers/typescript-client/clients";
+import type { StartGoalRequest } from "@ice-flowers/typescript-client";
 import { getActiveBackend } from "#/api/backend-registry/active-store";
 import {
   pauseCloudSandbox,

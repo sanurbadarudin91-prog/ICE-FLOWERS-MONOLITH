@@ -74,7 +74,7 @@ type OverviewPanelBlock =
   | { kind: "git"; key: "git" };
 
 export function ConversationOverviewPanel() {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const stats = useConversationOverviewStats();
   const { conversationId } = useConversationId();
   const { state } = useConversationLocalStorageState(conversationId);

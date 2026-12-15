@@ -18,7 +18,7 @@ export function ConversationPlannerBuildBar({
 }: {
   className?: string;
 }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const planContent = useConversationStore((state) => state.planContent);
   const { isTabActive } = useSelectConversationTab();
   const { handleBuildPlanClick } = useHandleBuildPlanClick();

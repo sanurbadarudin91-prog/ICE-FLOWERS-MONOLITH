@@ -2,7 +2,7 @@ import React from "react";
 import { useParams } from "react-router";
 import { useTranslation } from "react-i18next";
 import { ArrowLeft, MessageSquare, Pencil } from "lucide-react";
-import { HttpError } from "@openhands/typescript-client";
+import { HttpError } from "@ice-flowers/typescript-client";
 import { I18nKey } from "#/i18n/declaration";
 import { NavigationLink } from "#/components/shared/navigation-link";
 import { ProjectBoard } from "#/components/features/projects/project-board";
@@ -36,7 +36,7 @@ function ProjectLoadError({
   isRetrying: boolean;
   onRetry: () => void;
 }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   return (
     <div className="flex flex-wrap items-center gap-3">
       <p role="alert" className="text-sm text-danger">
@@ -57,7 +57,7 @@ function ProjectLoadError({
 
 /** /projects/:projectId: the coordinator, the board, the files and the memory. */
 export default function ProjectPage() {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { projectId } = useParams();
   const enabled = useProjectsEnabled();
   const { data: project, error, isFetching, refetch } = useProject(projectId);

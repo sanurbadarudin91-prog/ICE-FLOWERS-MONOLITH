@@ -1,8 +1,8 @@
-import type { SecretObject } from "@openhands/typescript-client";
+import type { SecretObject } from "@ice-flowers/typescript-client";
 import {
   AgentServerClient,
   ConversationClient,
-} from "@openhands/typescript-client/clients";
+} from "@ice-flowers/typescript-client/clients";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { getActiveBackend } from "./backend-registry/active-store";
 import { callCloudProxy } from "./cloud/proxy";
@@ -35,7 +35,7 @@ vi.mock("./cloud/proxy", () => ({
   callCloudProxy: vi.fn(),
 }));
 
-vi.mock("@openhands/typescript-client/clients", () => ({
+vi.mock("@ice-flowers/typescript-client/clients", () => ({
   AgentServerClient: vi.fn(function AgentServerClient() {
     return {
       post: mocks.post,

@@ -43,7 +43,7 @@ export function GitProviderDropdown({
   toggleButtonClassName,
   itemClassName,
 }: GitProviderDropdownProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const [inputValue, setInputValue] = useState("");
   const [localSelectedItem, setLocalSelectedItem] =
     useState<GitProviderOption | null>(value || null);

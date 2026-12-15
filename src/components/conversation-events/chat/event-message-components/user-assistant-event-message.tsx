@@ -45,7 +45,7 @@ function UserAssistantEventMessageComponent({
   suppressReasoning = false,
   isFromPlanningAgent,
 }: UserAssistantEventMessageProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { conversationId } = useOptionalConversationId();
   const isCloud = useActiveBackend().backend.kind === "cloud";
   const { mutate: forkConversation } = useForkConversation(

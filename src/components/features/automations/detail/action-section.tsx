@@ -21,7 +21,7 @@ import { ScriptBody } from "./script-section";
  * it brings, shown the way the setup form shows them.
  */
 function AgentProfileFields({ id }: { id: string }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { data, isLoading } = useAgentProfiles();
   const { data: llmProfiles } = useLlmProfiles();
   const profile = data?.profiles?.find((candidate) => candidate.id === id);
@@ -65,7 +65,7 @@ function AgentProfileFields({ id }: { id: string }) {
  * action group.
  */
 export function ActionSection({ automation }: { automation: Automation }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const repositories = automation.repositories ?? [];
   const plugins = automation.plugins ?? [];
 

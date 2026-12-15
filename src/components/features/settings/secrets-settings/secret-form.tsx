@@ -59,7 +59,7 @@ export function SecretForm({
   mutationKey,
 }: SecretFormProps) {
   const queryClient = useQueryClient();
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   const { data: secrets } = useSearchSecrets();
 

@@ -19,7 +19,7 @@ type ProjectPanelView = "files" | "prs";
  * delete files, memory) stays on the project page.
  */
 export function ProjectPanel({ projectId }: { projectId: string }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { data: artifacts } = useProjectArtifacts(projectId);
   const { data: board } = useProjectConversations(projectId);
   // Two conversations can name the same pull request; count it once.

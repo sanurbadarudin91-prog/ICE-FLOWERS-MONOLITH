@@ -29,7 +29,7 @@ export function SetupReviewStep({
   values,
   selectedAction,
 }: SetupReviewStepProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   return (
     <div className="flex flex-col gap-4" data-testid="setup-review">

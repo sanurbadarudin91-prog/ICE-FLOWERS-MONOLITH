@@ -1,17 +1,17 @@
 {
-  "name": "@openhands/agent-canvas",
+  "name": "@ice-flowers/agent-canvas",
   "version": "1.54.0",
-  "description": "Agent Canvas UI for OpenHands - run AI coding agents with a visual interface",
+  "description": "Agent Canvas UI for ICE-FLOWERS - run AI coding agents with a visual interface",
   "license": "MIT",
   "private": false,
   "type": "module",
   "repository": {
     "type": "git",
-    "url": "https://github.com/OpenHands/OpenHands"
+    "url": "https://github.com/ICE-FLOWERS/ICE-FLOWERS"
   },
-  "homepage": "https://github.com/OpenHands/OpenHands#readme",
+  "homepage": "https://github.com/ICE-FLOWERS/ICE-FLOWERS#readme",
   "bugs": {
-    "url": "https://github.com/OpenHands/OpenHands/issues"
+    "url": "https://github.com/ICE-FLOWERS/ICE-FLOWERS/issues"
   },
   "bin": {
     "agent-canvas": "bin/agent-canvas.mjs"
@@ -24,8 +24,8 @@
     "@heroui/styles": "3.2.8",
     "@microlink/react-json-view": "1.31.53",
     "@monaco-editor/react": "4.7.0",
-    "@openhands/extensions": "0.46.0",
-    "@openhands/typescript-client": "1.69.0",
+    "@ice-flowers/extensions": "0.46.0",
+    "@ice-flowers/typescript-client": "1.69.0",
     "@react-router/node": "8.5.3",
     "@tailwindcss/vite": "4.3.5",
     "@tanstack/react-query": "5.108.4",
@@ -104,7 +104,7 @@
     "prelint": "npm run make-i18n",
     "lint": "npm run typecheck && npm run check:query-returns && oxlint --type-aware src && eslint src && prettier --check src/**/*.{ts,tsx}",
     "lint:fix": "oxlint --type-aware --fix src && eslint src --fix && prettier --write src/**/*.{ts,tsx}",
-    "postinstall": "node -e \"if (process.env.npm_config_global === 'true') { console.log('\\n\\x1b[32m\\x1b[1m\\u2713 @openhands/agent-canvas installed!\\x1b[0m\\n\\nTo start Agent Canvas, run:\\n\\n  \\x1b[36m\\x1b[1magent-canvas\\x1b[0m\\n\\nThis launches the full stack at \\x1b[36mhttp://localhost:8000\\x1b[0m.\\n\\nDocs: https://docs.openhands.dev/openhands/usage/agent-canvas/setup\\n') }\"",
+    "postinstall": "node -e \"if (process.env.npm_config_global === 'true') { console.log('\\n\\x1b[32m\\x1b[1m\\u2713 @ice-flowers/agent-canvas installed!\\x1b[0m\\n\\nTo start Agent Canvas, run:\\n\\n  \\x1b[36m\\x1b[1magent-canvas\\x1b[0m\\n\\nThis launches the full stack at \\x1b[36mhttp://localhost:8000\\x1b[0m.\\n\\nDocs: https://docs.ice-flowers.dev/ice-flowers/usage/agent-canvas/setup\\n') }\"",
     "prepare": "husky",
     "typecheck": "react-router typegen && tsc",
     "typecheck:staged": "react-router typegen && npx tsc --noEmit --skipLibCheck",

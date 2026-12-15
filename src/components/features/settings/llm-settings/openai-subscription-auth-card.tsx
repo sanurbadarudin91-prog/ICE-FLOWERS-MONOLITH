@@ -33,7 +33,7 @@ function openVerificationUrl(challenge: LLMSubscriptionDeviceChallenge) {
 export function OpenAISubscriptionAuthCard({
   isDisabled = false,
 }: OpenAISubscriptionAuthCardProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const status = useOpenAISubscriptionStatus();
   const startLogin = useStartOpenAISubscriptionLogin();
   const pollLogin = usePollOpenAISubscriptionLogin();

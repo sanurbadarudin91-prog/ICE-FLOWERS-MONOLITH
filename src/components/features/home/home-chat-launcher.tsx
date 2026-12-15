@@ -106,7 +106,7 @@ const CREATING_TOAST_DELAY_MS = 600;
 const CREATING_TOAST_MIN_VISIBLE_MS = 700;
 
 export function HomeChatLauncher() {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { backend, orgId } = useActiveBackend();
   const { navigate, currentPath } = useNavigation();
   const ownerKey = JSON.stringify([backend.id, orgId, currentPath]);

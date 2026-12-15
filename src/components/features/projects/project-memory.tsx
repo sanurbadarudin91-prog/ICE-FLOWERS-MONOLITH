@@ -16,7 +16,7 @@ function MemoryFile({
   name: string;
   revision: string;
 }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { data, isLoading, isError } = useProjectMemoryFile(
     projectId,
     name,
@@ -37,7 +37,7 @@ function MemoryFile({
 
 /** What the project's conversations remember: MEMORY.md and its topic files. */
 export function ProjectMemory({ projectId }: { projectId: string }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { data: files } = useProjectMemory(projectId);
   const [open, setOpen] = React.useState<string | null>(null);
   const openFile = (files ?? []).find((file) => file.name === open) ?? null;

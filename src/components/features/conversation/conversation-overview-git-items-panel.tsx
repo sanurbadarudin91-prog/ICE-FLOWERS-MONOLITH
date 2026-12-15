@@ -46,7 +46,7 @@ function useGitItemsExternalListUrl(kind: "pull_requests" | "issues") {
 export function ConversationOverviewGitItemsHeaderLink({
   kind,
 }: ConversationOverviewGitItemsPanelProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { provider } = useConversationPrimaryRepository();
   const externalListUrl = useGitItemsExternalListUrl(kind);
 
@@ -77,7 +77,7 @@ export function ConversationOverviewGitItemsHeaderLink({
 export function ConversationOverviewGitItemsPanel({
   kind,
 }: ConversationOverviewGitItemsPanelProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { repository, provider, remoteHost, isConnected } =
     useConversationPrimaryRepository();
   const { host, isResolved } = useGitProviderHost(provider, remoteHost);

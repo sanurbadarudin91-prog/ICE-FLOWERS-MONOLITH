@@ -3,7 +3,7 @@
  *
  * Tracks one MARS port-forward tunnel per attached session, since a user can
  * attach more than one MARS session as a backend at the same time (see
- * openhands-canvas-dataplane-design.md's "Session-to-port tracking"). Builds
+ * ice-flowers-canvas-dataplane-design.md's "Session-to-port tracking"). Builds
  * directly on scripts/tunnel-client.mjs's startPortForwardTunnel() — this
  * module owns the session_id -> tunnel map, not the tunnel mechanics
  * themselves.

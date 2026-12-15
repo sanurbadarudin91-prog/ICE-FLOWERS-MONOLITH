@@ -35,7 +35,7 @@ export function HomeGitControlBarPreview({
   onClear,
   onWorkspaceModeChange,
 }: HomeGitControlBarPreviewProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const workspaceName = workspace
     ? workspace.path.replace(/\/+$/, "").split("/").pop() || workspace.path
     : null;

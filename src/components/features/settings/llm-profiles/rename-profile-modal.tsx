@@ -23,7 +23,7 @@ export function RenameProfileModal({
   profile,
   onClose,
 }: RenameProfileModalProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const [newName, setNewName] = useState("");
   const renameProfile = useRenameLlmProfile();
   const inputRef = useRef<HTMLInputElement>(null);

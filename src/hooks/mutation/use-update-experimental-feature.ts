@@ -3,7 +3,7 @@ import {
   useQueryClient,
   type MutateOptions,
 } from "@tanstack/react-query";
-import type { ExperimentalFeature } from "@openhands/typescript-client/clients";
+import type { ExperimentalFeature } from "@ice-flowers/typescript-client/clients";
 import { experimentalFeaturesService } from "#/api/experimental-features-service/experimental-features-service.api";
 import type { Backend } from "#/api/backend-registry/types";
 import { experimentalFeaturesQueryKey } from "#/hooks/query/use-experimental-features";

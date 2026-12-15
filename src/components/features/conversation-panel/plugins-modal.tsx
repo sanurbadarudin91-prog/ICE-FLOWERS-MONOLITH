@@ -29,7 +29,7 @@ interface PluginsModalProps {
  * loaded plugins, so this reads that client-side snapshot.
  */
 export function PluginsModal({ onClose }: PluginsModalProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const plugins = useConversationPlugins();
 
   return (

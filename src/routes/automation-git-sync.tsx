@@ -50,7 +50,7 @@ const runningSince = (status: GitSyncStatus): SyncActivity => ({
 });
 
 export default function AutomationGitSync() {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   // Git sync is an org-level operation (not per-automation), so there is no
   // creator escape hatch: only users with manage_automations (org admins and
   // owners) may see, configure, check, or trigger a sync. Local backends

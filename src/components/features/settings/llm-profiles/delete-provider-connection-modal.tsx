@@ -21,7 +21,7 @@ export function DeleteProviderConnectionModal({
   connection,
   onClose,
 }: DeleteProviderConnectionModalProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const deleteConnection = useDeleteProviderConnection();
   const cancelButtonRef = useRef<HTMLButtonElement>(null);
 

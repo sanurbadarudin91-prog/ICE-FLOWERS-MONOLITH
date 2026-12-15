@@ -28,7 +28,7 @@ export function ConversationSubConversationGroup({
   renderParent,
   renderChild,
 }: ConversationSubConversationGroupProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const count = subConversations.length;
   const expanded = expandedIds.has(conversation.id);
   const label = t(I18nKey.CONVERSATION_PANEL$SUB_CONVERSATIONS, { count });

@@ -51,9 +51,9 @@ function getPlannerAgentContextSkillNames(payload: {
 describe("buildStartConversationRequest", () => {
   it("builds a raw planning agent request for local Planner", () => {
     const agentSettings = {
-      agent_kind: "openhands",
+      agent_kind: "ice-flowers",
       llm: {
-        model: "openhands/minimax-m2.7",
+        model: "ice-flowers/minimax-m2.7",
         api_key: "gAAAAAencrypted-llm-api-key",
       },
     };
@@ -73,7 +73,7 @@ describe("buildStartConversationRequest", () => {
         plan_structure: expect.stringContaining("OBJECTIVE"),
       },
       llm: {
-        model: "openhands/minimax-m2.7",
+        model: "ice-flowers/minimax-m2.7",
         api_key: "gAAAAAencrypted-llm-api-key",
       },
       tools: [
@@ -92,7 +92,7 @@ describe("buildStartConversationRequest", () => {
         max_size: 100,
         keep_first: 6,
         llm: {
-          model: "openhands/minimax-m2.7",
+          model: "ice-flowers/minimax-m2.7",
           usage_id: "planning_condenser",
         },
       },
@@ -142,8 +142,8 @@ describe("buildStartConversationRequest", () => {
   it("links the local planner to its parent server-side so the relationship survives storage loss", () => {
     const payload = buildStartPlanningConversationRequest({
       encryptedAgentSettings: {
-        agent_kind: "openhands",
-        llm: { model: "openhands/minimax-m2.7" },
+        agent_kind: "ice-flowers",
+        llm: { model: "ice-flowers/minimax-m2.7" },
       },
       workingDir: "/workspace/project",
       parentConversationId: "parent-1",
@@ -157,8 +157,8 @@ describe("buildStartConversationRequest", () => {
   it("requests DockerExecutionWorkspace for the planner on Docker execution servers", () => {
     const payload = buildStartPlanningConversationRequest({
       encryptedAgentSettings: {
-        agent_kind: "openhands",
-        llm: { model: "openhands/minimax-m2.7" },
+        agent_kind: "ice-flowers",
+        llm: { model: "ice-flowers/minimax-m2.7" },
       },
       workingDir: "/workspace",
       parentConversationId: "parent-1",
@@ -174,8 +174,8 @@ describe("buildStartConversationRequest", () => {
   it("defaults the planner to LocalWorkspace when executionRuntime is not agent-execution-module", () => {
     const payload = buildStartPlanningConversationRequest({
       encryptedAgentSettings: {
-        agent_kind: "openhands",
-        llm: { model: "openhands/minimax-m2.7" },
+        agent_kind: "ice-flowers",
+        llm: { model: "ice-flowers/minimax-m2.7" },
       },
       workingDir: "/host/workspace/project",
       parentConversationId: "parent-1",
@@ -190,8 +190,8 @@ describe("buildStartConversationRequest", () => {
   it("defaults the planner's max_iterations to 500 when not provided", () => {
     const payload = buildStartPlanningConversationRequest({
       encryptedAgentSettings: {
-        agent_kind: "openhands",
-        llm: { model: "openhands/minimax-m2.7" },
+        agent_kind: "ice-flowers",
+        llm: { model: "ice-flowers/minimax-m2.7" },
       },
       workingDir: "/workspace/project",
       parentConversationId: "parent-1",
@@ -203,8 +203,8 @@ describe("buildStartConversationRequest", () => {
   it("uses the caller-provided max_iterations instead of the hardcoded default", () => {
     const payload = buildStartPlanningConversationRequest({
       encryptedAgentSettings: {
-        agent_kind: "openhands",
-        llm: { model: "openhands/minimax-m2.7" },
+        agent_kind: "ice-flowers",
+        llm: { model: "ice-flowers/minimax-m2.7" },
       },
       workingDir: "/workspace/project",
       parentConversationId: "parent-1",
@@ -243,9 +243,9 @@ describe("buildStartConversationRequest", () => {
     // belong to skills a profile does not select — without this the card
     // would silently do nothing.
     const payload = buildStartConversationRequest({
-      settings: makeSettings({ agent_kind: "openhands" }),
+      settings: makeSettings({ agent_kind: "ice-flowers" }),
       agentProfileId: "profile-xyz",
-      agentProfileKind: "openhands",
+      agentProfileKind: "ice-flowers",
       query: "/standup-digest:setup",
     });
 
@@ -254,7 +254,7 @@ describe("buildStartConversationRequest", () => {
     ).toEqual(["slack-standup-digest"]);
   });
   it("sends the configured per-conversation budget", () => {
-    const settings = makeSettings({ agent_kind: "openhands" });
+    const settings = makeSettings({ agent_kind: "ice-flowers" });
     const payload = buildStartConversationRequest({
       settings: {
         ...settings,
@@ -264,7 +264,7 @@ describe("buildStartConversationRequest", () => {
         },
       },
       agentProfileId: "profile-xyz",
-      agentProfileKind: "openhands",
+      agentProfileKind: "ice-flowers",
     });
 
     expect(payload.max_budget_per_run).toBe(2.5);
@@ -275,7 +275,7 @@ describe("buildStartConversationRequest", () => {
     ["null", { max_budget_per_run: null }],
     ["zero", { max_budget_per_run: 0 }],
   ])("leaves the budget out when it is %s", (_, budgetSetting) => {
-    const settings = makeSettings({ agent_kind: "openhands" });
+    const settings = makeSettings({ agent_kind: "ice-flowers" });
     const payload = buildStartConversationRequest({
       settings: {
         ...settings,
@@ -285,7 +285,7 @@ describe("buildStartConversationRequest", () => {
         },
       },
       agentProfileId: "profile-xyz",
-      agentProfileKind: "openhands",
+      agentProfileKind: "ice-flowers",
     });
 
     expect(payload).not.toHaveProperty("max_budget_per_run");
@@ -293,9 +293,9 @@ describe("buildStartConversationRequest", () => {
 
   it("does not admit a skill named mid-sentence rather than invoked", () => {
     const payload = buildStartConversationRequest({
-      settings: makeSettings({ agent_kind: "openhands" }),
+      settings: makeSettings({ agent_kind: "ice-flowers" }),
       agentProfileId: "profile-xyz",
-      agentProfileKind: "openhands",
+      agentProfileKind: "ice-flowers",
       query: "tell me what /standup-digest:setup would do",
     });
 
@@ -306,7 +306,7 @@ describe("buildStartConversationRequest", () => {
     const payload = buildStartConversationRequest({
       settings: {
         ...makeSettings({ agent_kind: "acp" }),
-        enabled_skills: ["openhands-automation", "github"],
+        enabled_skills: ["ice-flowers-automation", "github"],
         disabled_skills: ["github"],
       },
       agentProfileId: "profile-acp",
@@ -315,7 +315,7 @@ describe("buildStartConversationRequest", () => {
 
     expect(
       payload.agent_launch_additions?.skills?.map((skill) => skill.name),
-    ).toEqual(["openhands-automation"]);
+    ).toEqual(["ice-flowers-automation"]);
   });
 
   it("sends no skills to an ACP agent when none are enabled", () => {
@@ -331,11 +331,11 @@ describe("buildStartConversationRequest", () => {
   it("does not send the enabled catalog to an ICE-FLOWERS profile, which selects its own", () => {
     const payload = buildStartConversationRequest({
       settings: {
-        ...makeSettings({ agent_kind: "openhands" }),
-        enabled_skills: ["openhands-automation"],
+        ...makeSettings({ agent_kind: "ice-flowers" }),
+        enabled_skills: ["ice-flowers-automation"],
       },
       agentProfileId: "profile-xyz",
-      agentProfileKind: "openhands",
+      agentProfileKind: "ice-flowers",
     });
 
     expect(payload.agent_launch_additions).toBeUndefined();
@@ -345,7 +345,7 @@ describe("buildStartConversationRequest", () => {
 describe("buildStartConversationRequest — execution runtime", () => {
   it("requests DockerExecutionWorkspace from Docker execution servers", () => {
     const payload = buildStartConversationRequest({
-      settings: makeSettings({ agent_kind: "openhands" }),
+      settings: makeSettings({ agent_kind: "ice-flowers" }),
       agentProfileId: "profile-xyz",
       workingDir: "/host/workspace",
       executionRuntime: "agent-execution-module",
@@ -360,7 +360,7 @@ describe("buildStartConversationRequest — execution runtime", () => {
 
   it("keeps LocalWorkspace for local and older servers", () => {
     const payload = buildStartConversationRequest({
-      settings: makeSettings({ agent_kind: "openhands" }),
+      settings: makeSettings({ agent_kind: "ice-flowers" }),
       agentProfileId: "profile-xyz",
       workingDir: "/host/workspace",
     });
@@ -375,9 +375,9 @@ describe("buildStartConversationRequest — execution runtime", () => {
 describe("buildStartPlanningConversationRequestWithEncryptedSettings", () => {
   const globallyActiveSettings = {
     agentSettings: {
-      agent_kind: "openhands",
+      agent_kind: "ice-flowers",
       llm: {
-        model: "openhands/globally-active-model",
+        model: "ice-flowers/globally-active-model",
         api_key: "gAAAAAglobal-key",
         base_url: "https://global.example.com",
       },
@@ -397,7 +397,7 @@ describe("buildStartPlanningConversationRequestWithEncryptedSettings", () => {
         {
           id: "profile-parent",
           name: "parent-profile",
-          agent_kind: "openhands",
+          agent_kind: "ice-flowers",
           revision: 1,
           llm_profile_ref: "parent-llm",
           mcp_server_refs: null,
@@ -409,7 +409,7 @@ describe("buildStartPlanningConversationRequestWithEncryptedSettings", () => {
       name: "parent-llm",
       api_key_set: true,
       config: {
-        model: "openhands/parent-profile-model",
+        model: "ice-flowers/parent-profile-model",
         api_key: "gAAAAAparent-key",
         base_url: "https://parent.example.com",
       },
@@ -429,7 +429,7 @@ describe("buildStartPlanningConversationRequestWithEncryptedSettings", () => {
       "encrypted",
     );
     expect(payload.agent.llm).toMatchObject({
-      model: "openhands/parent-profile-model",
+      model: "ice-flowers/parent-profile-model",
       api_key: "gAAAAAparent-key",
       base_url: "https://parent.example.com",
     });
@@ -445,7 +445,7 @@ describe("buildStartPlanningConversationRequestWithEncryptedSettings", () => {
 
     expect(ProfilesService.getProfile).not.toHaveBeenCalled();
     expect(payload.agent.llm).toMatchObject({
-      model: "openhands/globally-active-model",
+      model: "ice-flowers/globally-active-model",
     });
   });
 
@@ -459,7 +459,7 @@ describe("buildStartPlanningConversationRequestWithEncryptedSettings", () => {
             name: "switched-llm",
             api_key_set: true,
             config: {
-              model: "openhands/switched-model",
+              model: "ice-flowers/switched-model",
               api_key: "gAAAAAswitched-key",
               base_url: "https://switched.example.com",
             },
@@ -468,7 +468,7 @@ describe("buildStartPlanningConversationRequestWithEncryptedSettings", () => {
             name: "parent-llm",
             api_key_set: true,
             config: {
-              model: "openhands/parent-profile-model",
+              model: "ice-flowers/parent-profile-model",
               api_key: "gAAAAAparent-key",
               base_url: "https://parent.example.com",
             },
@@ -491,7 +491,7 @@ describe("buildStartPlanningConversationRequestWithEncryptedSettings", () => {
     // active_profile resolves successfully.
     expect(ProfilesService.getProfile).toHaveBeenCalledTimes(1);
     expect(payload.agent.llm).toMatchObject({
-      model: "openhands/switched-model",
+      model: "ice-flowers/switched-model",
       api_key: "gAAAAAswitched-key",
       base_url: "https://switched.example.com",
     });
@@ -504,7 +504,7 @@ describe("buildStartPlanningConversationRequestWithEncryptedSettings", () => {
         name: "parent-llm",
         api_key_set: true,
         config: {
-          model: "openhands/parent-profile-model",
+          model: "ice-flowers/parent-profile-model",
           api_key: "gAAAAAparent-key",
           base_url: "https://parent.example.com",
         },
@@ -520,7 +520,7 @@ describe("buildStartPlanningConversationRequestWithEncryptedSettings", () => {
       });
 
     expect(payload.agent.llm).toMatchObject({
-      model: "openhands/parent-profile-model",
+      model: "ice-flowers/parent-profile-model",
     });
   });
 
@@ -539,7 +539,7 @@ describe("buildStartPlanningConversationRequestWithEncryptedSettings", () => {
 
     expect(ProfilesService.getProfile).not.toHaveBeenCalled();
     expect(payload.agent.llm).toMatchObject({
-      model: "openhands/globally-active-model",
+      model: "ice-flowers/globally-active-model",
     });
   });
 
@@ -619,7 +619,7 @@ describe("buildStartPlanningConversationRequestWithEncryptedSettings", () => {
         id: "profile-parent",
         name: "parent-profile",
         revision: 1,
-        agent_kind: "openhands",
+        agent_kind: "ice-flowers",
         llm_profile_ref: "parent-llm",
         public_skills: ["add-javadoc"],
         disabled_skills: [],
@@ -669,14 +669,14 @@ describe("buildStartPlanningConversationRequestWithEncryptedSettings", () => {
 describe("buildStartConversationRequest — agentProfileId path", () => {
   it("sends agent_profile_id and omits agent_settings (mutually exclusive)", () => {
     const settings = makeSettings({
-      agent_kind: "openhands",
+      agent_kind: "ice-flowers",
       llm: { model: "litellm_proxy/openai/gpt-5.5", api_key: "sk-test" },
     });
 
     const payload = buildStartConversationRequest({
       settings,
       agentProfileId: "profile-xyz",
-      agentProfileKind: "openhands",
+      agentProfileKind: "ice-flowers",
     });
 
     expect(payload.agent_profile_id).toBe("profile-xyz");
@@ -691,9 +691,9 @@ describe("buildStartConversationRequest — agentProfileId path", () => {
 
   it("carries a per-launch LLM override", () => {
     const payload = buildStartConversationRequest({
-      settings: makeSettings({ agent_kind: "openhands" }),
+      settings: makeSettings({ agent_kind: "ice-flowers" }),
       agentProfileId: "profile-xyz",
-      agentProfileKind: "openhands",
+      agentProfileKind: "ice-flowers",
       llmProfileOverride: "fast",
     });
 
@@ -703,7 +703,7 @@ describe("buildStartConversationRequest — agentProfileId path", () => {
   });
   it("stamps the launched ACP profile's server as the ACP server tag", () => {
     const tagsFor = (
-      agentProfileKind: "acp" | "openhands",
+      agentProfileKind: "acp" | "ice-flowers",
       acpServer?: string,
     ) =>
       buildStartConversationRequest({
@@ -718,7 +718,7 @@ describe("buildStartConversationRequest — agentProfileId path", () => {
       [ACP_SERVER_TAG_KEY]: "claude-code",
       [CLIENT_SOURCE_TAG_KEY]: AGENT_CANVAS_SOURCE,
     });
-    expect(tagsFor("openhands")).toEqual({
+    expect(tagsFor("ice-flowers")).toEqual({
       [CLIENT_SOURCE_TAG_KEY]: AGENT_CANVAS_SOURCE,
     });
   });

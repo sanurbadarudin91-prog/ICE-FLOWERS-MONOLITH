@@ -38,7 +38,7 @@ export function ChangeFactoryModal({
   onConfirm,
   onCancel,
 }: ChangeFactoryModalProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const current = currentFactoryId ?? NO_FACTORY;
   const [target, setTarget] = React.useState(current);
 

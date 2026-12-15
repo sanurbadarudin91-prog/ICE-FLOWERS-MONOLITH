@@ -44,7 +44,7 @@ function getExtension(path: string): string {
  * binary keeps the generic "binary file" string so the pane is never blank.
  */
 function UnpreviewableFallback({ path }: { path: string }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const documentLabel = OFFICE_DOCUMENT_LABELS[getExtension(path)];
   return (
     <div
@@ -70,7 +70,7 @@ function UnpreviewableFallback({ path }: { path: string }) {
  * a fallback message for binaries).
  */
 export function FileContentViewer({ path, viewMode }: FileContentViewerProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const colorTheme = useColorTheme();
   const isLightTheme = COLOR_THEMES[colorTheme].appearance === "light";
   const query = useWorkspaceFileContent(path);

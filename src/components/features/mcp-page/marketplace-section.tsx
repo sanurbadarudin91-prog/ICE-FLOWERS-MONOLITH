@@ -3,7 +3,7 @@ import { I18nKey } from "#/i18n/declaration";
 import {
   INTEGRATION_CATALOG as MCP_MARKETPLACE,
   type IntegrationCatalogEntry as MarketplaceEntry,
-} from "@openhands/extensions/integrations";
+} from "@ice-flowers/extensions/integrations";
 import {
   getMarketplaceEntriesByPopularity,
   getMcpMarketplaceCatalog,
@@ -31,7 +31,7 @@ export function MarketplaceSection({
   onToggleEntry,
   query = "",
 }: MarketplaceSectionProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   const visibleEntries = getMarketplaceEntriesByPopularity(
     getMcpMarketplaceCatalog(MCP_MARKETPLACE),

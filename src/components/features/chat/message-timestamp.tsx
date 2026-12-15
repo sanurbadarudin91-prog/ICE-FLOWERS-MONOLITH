@@ -19,7 +19,7 @@ export function MessageTimestamp({
   active: boolean;
   align: "left" | "right";
 }) {
-  const { t, i18n } = useTranslation("openhands");
+  const { t, i18n } = useTranslation("ice-flowers");
   const [focused, setFocused] = React.useState(false);
   const [, refresh] = React.useReducer((value: number) => value + 1, 0);
   const exact = formatEventTimestamp(timestamp, i18n?.language);

@@ -9,7 +9,7 @@ import { BackNavButton } from "#/components/shared/buttons/back-nav-button";
  * (which also failed hydration of the prerendered SPA shell).
  */
 export default function NotFoundRoute() {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   return (
     <div

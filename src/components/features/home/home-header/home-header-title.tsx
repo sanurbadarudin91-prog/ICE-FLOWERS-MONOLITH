@@ -3,7 +3,7 @@ import { Typography } from "#/ui/typography";
 import { I18nKey } from "#/i18n/declaration";
 
 export function HomeHeaderTitle() {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   return (
     <div className="flex w-full flex-col items-center gap-2 py-2">

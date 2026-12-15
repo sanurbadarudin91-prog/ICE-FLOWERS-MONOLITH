@@ -43,7 +43,7 @@ const focusedFieldByToolCall = new Map<string, string>();
  * secrets store; the agent only learns the outcome.
  */
 export function SecretRequestCard({ request }: { request: SecretRequest }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const draft = useSecretRequestDraftStore((s) => s.drafts[request.toolCallId]);
   const setDraft = useSecretRequestDraftStore((s) => s.setDraft);
   const sectionRef = React.useRef<HTMLElement>(null);

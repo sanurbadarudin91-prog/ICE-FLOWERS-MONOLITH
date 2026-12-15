@@ -42,7 +42,7 @@ const GIT_ACTION_OVERLAY_CLASSNAME = cn(
 );
 
 export function ConversationOverviewDiffsRow() {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { navigateToChanges } = useSelectConversationTab();
   const overviewDrawer = useConversationOverviewDrawerOptional();
   const { data: conversation } = useActiveConversation();

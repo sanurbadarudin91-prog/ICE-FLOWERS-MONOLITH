@@ -38,7 +38,7 @@ function getSectionTitleKey(section: ConversationOverviewDrawerSection) {
 export function ConversationOverviewDrawerContent({
   className,
 }: ConversationOverviewDrawerContentProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { section, closeDrawer } = useConversationOverviewDrawer();
   const { workspaceName } = useConversationOverviewStats();
 

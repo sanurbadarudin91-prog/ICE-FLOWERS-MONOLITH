@@ -34,7 +34,7 @@ export function useStartAutomationSetup({
   /** Create the new automation in this factory. */
   factoryId?: string;
 } = {}) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const active = useActiveBackend();
   const { navigate } = useNavigation();
   const { startAutomationSetupConversation, isPending } =

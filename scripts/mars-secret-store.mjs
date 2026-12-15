@@ -45,7 +45,7 @@ export const SECRET_STORE_FILE = "encrypted-file";
 export const SECRET_STORE_MEMORY = "memory";
 
 /** Keychain service name; no spaces, so it needs no quoting for `security -i`. */
-export const KEYCHAIN_SERVICE = "openhands-agent-canvas";
+export const KEYCHAIN_SERVICE = "ice-flowers-agent-canvas";
 const KEYCHAIN_LABEL = "ICE-FLOWERS Agent Canvas";
 
 const SECRETS_FILENAME = "secrets.json";
@@ -229,7 +229,7 @@ export function createEncryptedFileStore({ dir, secretKey }) {
     hkdfSync(
       "sha256",
       secretKey,
-      "openhands-agent-canvas",
+      "ice-flowers-agent-canvas",
       "mars-secrets/v1",
       32,
     ),

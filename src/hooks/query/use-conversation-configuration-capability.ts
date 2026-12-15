@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { ServerClient } from "@openhands/typescript-client/clients";
+import { ServerClient } from "@ice-flowers/typescript-client/clients";
 import { getAgentServerClientOptions } from "#/api/agent-server-client-options";
 import { callCloudProxy } from "#/api/cloud/proxy";
 import { useActiveBackend } from "#/contexts/active-backend-context";

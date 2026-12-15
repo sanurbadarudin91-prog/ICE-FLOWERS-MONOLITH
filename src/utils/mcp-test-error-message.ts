@@ -13,7 +13,7 @@ import type {
  * no URL, its command failed to start. An unknown type reads as remote.
  */
 export function makeMcpTestErrorMessage(
-  t: TFunction<"openhands">,
+  t: TFunction<"ice-flowers">,
   errorKind: ExtendedMCPTestFailureKind,
   error: string,
   serverType: MCPServerType | undefined,

@@ -94,7 +94,7 @@ function getDesktopTabPanelClass(isRightPanelShown: boolean) {
 }
 
 export function ConversationMain({ children }: { children?: ReactNode } = {}) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { conversationId } = useConversationId();
   const { data: conversation } = useActiveConversation();
   const isMobile = useBreakpoint();

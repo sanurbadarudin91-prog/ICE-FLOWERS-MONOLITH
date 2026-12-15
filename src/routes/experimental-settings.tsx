@@ -12,7 +12,7 @@ import { displayApiErrorToast } from "#/utils/custom-toast-handlers";
  * new experimental feature needs no Canvas change to appear here.
  */
 function ExperimentalSettingsScreen() {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { data: features, isLoading, isError } = useExperimentalFeatures();
   const { mutate: updateExperimentalFeature, isPending } =
     useUpdateExperimentalFeature();

@@ -1,5 +1,5 @@
 import { Navigate } from "react-router";
-import { HttpError } from "@openhands/typescript-client";
+import { HttpError } from "@ice-flowers/typescript-client";
 import { BundledMarketplace } from "#/components/features/marketplaces/bundled-marketplace";
 import { LoadError } from "#/components/features/marketplaces/catalog-errors";
 import { ServerMarketplace } from "#/components/features/marketplaces/server-marketplace";

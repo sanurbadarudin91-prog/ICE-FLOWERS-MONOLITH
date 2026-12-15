@@ -22,7 +22,7 @@ export function DeleteMetaProfileModal({
   onClose,
   onDeleted,
 }: DeleteMetaProfileModalProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const deleteMetaProfile = useDeleteMetaProfile();
   const cancelButtonRef = useRef<HTMLButtonElement>(null);
 

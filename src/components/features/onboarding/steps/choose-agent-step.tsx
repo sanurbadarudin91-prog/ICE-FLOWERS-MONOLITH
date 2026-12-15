@@ -12,7 +12,7 @@ import {
   buildAcpAgentSettingsDiff,
   getAcpProvidersForBackend,
 } from "#/constants/acp-providers";
-import type { ACPProviderKey } from "@openhands/typescript-client";
+import type { ACPProviderKey } from "@ice-flowers/typescript-client";
 import type { BackendKind } from "#/api/backend-registry/types";
 import { useActiveBackend } from "#/contexts/active-backend-context";
 import {
@@ -25,10 +25,10 @@ import {
 } from "#/utils/custom-toast-handlers";
 import { retrieveAxiosErrorMessage } from "#/utils/retrieve-axios-error-message";
 
-export type OnboardingAgentId = "openhands" | ACPProviderKey;
+export type OnboardingAgentId = "ice-flowers" | ACPProviderKey;
 
 function getAgentOptionIcon(id: string): AgentBrandIconKind {
-  if (id === "openhands") return "openhands";
+  if (id === "ice-flowers") return "ice-flowers";
 
   return (
     ACP_PROVIDERS.find(({ key }) => key === id)?.icon ??
@@ -42,13 +42,13 @@ export function AgentOptionIcon({ id, muted }: { id: string; muted: boolean }) {
   // The ICE-FLOWERS wordmark is wider than the square brand marks (24×16 vs
   // 18×18) and dims via opacity rather than a muted text colour — its paths
   // inherit ``currentColor`` so it stays white on the tile.
-  if (icon === "openhands") {
+  if (icon === "ice-flowers") {
     return (
       <AgentBrandIcon
-        kind="openhands"
+        kind="ice-flowers"
         size={16}
         className={cn("text-contrast", muted && "opacity-55")}
-        data-testid="onboarding-agent-icon-openhands"
+        data-testid="onboarding-agent-icon-ice-flowers"
       />
     );
   }
@@ -76,7 +76,7 @@ interface AgentOption {
 function getAgentOptions(backendKind: BackendKind): AgentOption[] {
   return [
     {
-      id: "openhands",
+      id: "ice-flowers",
       label: "ICE-FLOWERS",
       descriptionKey: I18nKey.ONBOARDING$AGENT_OPENHANDS_DESCRIPTION,
     },
@@ -101,7 +101,7 @@ export function ChooseAgentStep({
   onBack,
   onNext,
 }: ChooseAgentStepProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { mutate: saveSettings, isPending: isSaving } = useSaveSettings();
   const backendKind = useActiveBackend().backend.kind;
   const options = getAgentOptions(backendKind);
@@ -110,13 +110,13 @@ export function ChooseAgentStep({
   // Switching to a backend that can't run the chosen agent (e.g. back to the
   // backend step, then to Cloud) must not leave a hidden tile selected.
   React.useEffect(() => {
-    if (!isSelectionOffered) onSelect("openhands");
+    if (!isSelectionOffered) onSelect("ice-flowers");
   }, [isSelectionOffered, onSelect]);
 
   const handleNext = () => {
     // Local launches read the active agent profile, so an ACP pick has nothing
     // to write here. ICE-FLOWERS still writes: it restores settings left on ACP.
-    if (backendKind !== "cloud" && selectedAgentId !== "openhands") {
+    if (backendKind !== "cloud" && selectedAgentId !== "ice-flowers") {
       onNext();
       return;
     }

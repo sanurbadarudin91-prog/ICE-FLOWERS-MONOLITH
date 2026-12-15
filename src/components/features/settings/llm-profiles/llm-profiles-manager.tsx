@@ -32,7 +32,7 @@ export function LlmProfilesManager({
   onAddProfile,
   onEditProfile,
 }: LlmProfilesManagerProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { data, isLoading, error } = useLlmProfiles();
   const isModelUnlisted = useModelCatalogWarning();
   const activateProfile = useActivateLlmProfile();

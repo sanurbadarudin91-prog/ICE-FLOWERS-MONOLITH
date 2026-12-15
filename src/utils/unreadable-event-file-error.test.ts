@@ -1,4 +1,4 @@
-import { HttpError } from "@openhands/typescript-client";
+import { HttpError } from "@ice-flowers/typescript-client";
 import { describe, expect, it } from "vitest";
 import { getUnreadableEventFileReason } from "./unreadable-event-file-error";
 

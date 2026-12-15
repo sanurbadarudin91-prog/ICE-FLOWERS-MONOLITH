@@ -21,7 +21,7 @@ export function ProjectMessageHeaderLine({
 }: {
   header: ProjectMessageHeader;
 }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const title = header.title || header.conversationId?.slice(0, 8) || "";
   return (
     <div

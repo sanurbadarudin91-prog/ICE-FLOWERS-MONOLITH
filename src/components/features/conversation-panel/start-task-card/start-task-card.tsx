@@ -23,7 +23,7 @@ export function StartTaskCard({
   isActive,
   showRepositoryMetadata = false,
 }: StartTaskCardProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const prompt =
     initialMessage ||
     task.request.initial_message?.content

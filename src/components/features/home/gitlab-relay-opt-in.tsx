@@ -28,7 +28,7 @@ export function GitLabRelayOptIn({
   onUseRelayChange,
   onAllowPushChange,
 }: GitLabRelayOptInProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const descriptionId = useId();
 
   return (

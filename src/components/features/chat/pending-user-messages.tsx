@@ -30,7 +30,7 @@ export function PendingUserMessages({
   pendingLabel?: string;
   showPendingStatus?: boolean;
 } = {}) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { conversationId } = useOptionalConversationId();
   const pendingMessages = useOptimisticUserMessageStore(
     (state) => state.pendingMessages,

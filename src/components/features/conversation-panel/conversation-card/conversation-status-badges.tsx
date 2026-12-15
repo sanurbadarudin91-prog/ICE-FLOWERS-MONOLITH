@@ -4,7 +4,7 @@ import CircleErrorIcon from "#/icons/circle-error.svg?react";
 
 /** Error tactical-layer pill beside the conversation title (archived uses the status column icon only). */
 export function ConversationStatusBadges() {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   return (
     <span

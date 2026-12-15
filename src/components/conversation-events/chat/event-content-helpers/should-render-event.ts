@@ -16,7 +16,7 @@ import {
 } from "#/types/agent-server/type-guards";
 
 // Prefixes of the SDK goal-loop re-prompts (FOLLOWUP_PROMPT / RESUME_PROMPT in
-// openhands.sdk .../conversation/goal/prompts.py). The goal loop injects these
+// ice-flowers.sdk .../conversation/goal/prompts.py). The goal loop injects these
 // as `user` messages each round to steer the agent, and FOLLOWUP_PROMPT embeds
 // the judge's verdict — which the goal banner already surfaces. The persisted
 // event carries no marker distinguishing them from real user input, so we match

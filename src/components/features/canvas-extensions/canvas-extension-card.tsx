@@ -32,7 +32,7 @@ export function CanvasExtensionCard({
   onRefresh,
   onUninstall,
 }: CanvasExtensionCardProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { backend } = useActiveBackend();
   const pages = extension.manifest?.contributes?.pages ?? [];
   const displayName = extension.manifest?.display_name || extension.name;
@@ -171,7 +171,7 @@ function CanvasBackendControls({
   extension: InstalledCanvasExtensionInfo;
   backend: Backend;
 }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const [status, setStatus] = useState<CanvasAppBackendStatus | null>(null);
   const [busy, setBusy] = useState(false);
   const mounted = useRef(false);

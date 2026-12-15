@@ -1,6 +1,6 @@
 /**
  * ProjectsService talks to the agent-server's Projects API (`/api/projects`)
- * through the typed `ProjectsClient` of `@openhands/typescript-client`.
+ * through the typed `ProjectsClient` of `@ice-flowers/typescript-client`.
  *
  * A project is a named group of conversations led by an optional coordinator
  * conversation. Membership is the conversation's ``project`` tag, which holds
@@ -21,7 +21,7 @@ import {
   type ProjectMemoryFileContent,
   type ProjectPullRequest,
   type UpdateProjectRequest,
-} from "@openhands/typescript-client/clients";
+} from "@ice-flowers/typescript-client/clients";
 
 import { getAgentServerClientOptions } from "../agent-server-client-options";
 import { artifactMediaType } from "#/utils/project-artifact-kind";

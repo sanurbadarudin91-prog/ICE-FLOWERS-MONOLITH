@@ -4,7 +4,7 @@ import { useSidebarOnboardingChecklistDismissed } from "#/components/features/si
 import { I18nKey } from "#/i18n/declaration";
 
 export function GettingStartedChecklistSwitch() {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { isDismissed, isLoading, isPending, setDismissed } =
     useSidebarOnboardingChecklistDismissed();
 

@@ -44,7 +44,7 @@ export function ActiveStatusBadge({
   automation,
   compact = false,
 }: ActiveStatusBadgeProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const display = STATUS_DISPLAY[getAutomationLifecycleState(automation)];
 
   return (

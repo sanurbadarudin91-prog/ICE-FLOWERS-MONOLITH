@@ -13,7 +13,7 @@ import { ConfigField } from "./config-field";
 const FILTER_TRUNCATE_LENGTH = 60;
 
 function FilterExpression({ filter }: { filter: string }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const [expanded, setExpanded] = useState(false);
   const isLong = filter.length > FILTER_TRUNCATE_LENGTH;
 
@@ -45,7 +45,7 @@ function FilterExpression({ filter }: { filter: string }) {
  * uses, with the exact cron or filter underneath for whoever needs it.
  */
 export function TriggerSection({ automation }: { automation: Automation }) {
-  const { t, i18n } = useTranslation("openhands");
+  const { t, i18n } = useTranslation("ice-flowers");
   const { trigger } = automation;
   const isEvent = trigger.type === "event";
   const timezone = automation.timezone ?? trigger.timezone;

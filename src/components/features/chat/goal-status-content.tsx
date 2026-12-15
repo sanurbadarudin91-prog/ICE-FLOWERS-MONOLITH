@@ -73,7 +73,7 @@ export function GoalStatusContent({
   status: GoalStatus;
   eventId?: string;
 }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { conversationId } = useOptionalConversationId();
   // Whether *some* goal loop is currently live for this conversation. Used to
   // hide a stale inline Resume button once the user has resumed (or started a

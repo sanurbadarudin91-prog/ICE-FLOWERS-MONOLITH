@@ -12,7 +12,7 @@ import { displayApiErrorToast } from "#/utils/custom-toast-handlers";
  */
 export function useSetPluginEnabled() {
   const queryClient = useQueryClient();
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   return useMutation({
     // This hook toasts the server's reason itself; skip the global toast.

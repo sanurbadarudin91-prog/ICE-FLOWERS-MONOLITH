@@ -54,7 +54,7 @@ function ChecklistItem({
   isComplete: boolean;
   onActivate?: () => void;
 }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { trackOnboardingLinkClicked } = useTracking();
   const labelKey = SIDEBAR_ONBOARDING_CHECKLIST_I18N_KEYS[id];
   const disableAnimation = import.meta.env.MODE === "test";
@@ -142,7 +142,7 @@ function ChecklistItem({
 export function SidebarOnboardingChecklist({
   collapsed,
 }: SidebarOnboardingChecklistProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const {
     items,
     completedCount,

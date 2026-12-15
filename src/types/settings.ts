@@ -1,6 +1,6 @@
-import type { MCPConfig } from "@openhands/typescript-client";
-export type { MCPConfig } from "@openhands/typescript-client";
-import type { SkillCategoryId } from "@openhands/extensions/skills";
+import type { MCPConfig } from "@ice-flowers/typescript-client";
+export type { MCPConfig } from "@ice-flowers/typescript-client";
+import type { SkillCategoryId } from "@ice-flowers/extensions/skills";
 import type { WorkspaceFileDiscovery } from "#/utils/workspace-file-discovery";
 
 export const ProviderOptions = {
@@ -77,7 +77,7 @@ export type SkillInfo = {
   description?: string | null;
   triggers?: string[];
   /**
-   * Topical category from the bundled `@openhands/extensions` catalog.
+   * Topical category from the bundled `@ice-flowers/extensions` catalog.
    * Always absent for user/project skills: the agent-server's `/api/skills` response drops SKILL.md frontmatter metadata, so a local `category` cannot reach us.
    */
   category?: SkillCategoryId | null;
@@ -96,7 +96,7 @@ export type SettingsScope = "personal";
 /**
  * Agent kind stored on ``Settings.agent_settings.agent_kind``.
  *
- * - ``"openhands"`` (default): the conversation runs through ICE-FLOWERS' built-in
+ * - ``"ice-flowers"`` (default): the conversation runs through ICE-FLOWERS' built-in
  *   LLM-driven Agent. The other agent_settings fields (``llm``, ``condenser``,
  *   ``mcp_config``, ``tools``) apply.
  * - ``"acp"``: the conversation is driven by an external ACP subprocess
@@ -106,7 +106,7 @@ export type SettingsScope = "personal";
  *   ``acp_server`` apply instead. Provider credentials are supplied through the
  *   Secrets panel (``request.secrets``), never through a per-agent env channel.
  */
-export type AgentKind = "openhands" | "acp";
+export type AgentKind = "ice-flowers" | "acp";
 
 export type Settings = {
   workspace_file_discovery?: Record<string, WorkspaceFileDiscovery | null>;
@@ -153,7 +153,7 @@ export type Settings = {
   /** Deny-list over user- and project-authored skills. */
   disabled_skills?: string[];
   /**
-   * Allow-list over the bundled `@openhands/extensions` catalog. `undefined`
+   * Allow-list over the bundled `@ice-flowers/extensions` catalog. `undefined`
    * means "never migrated", the only signal `migrateSkillEnablement` has, so
    * it is deliberately absent from `DEFAULT_SETTINGS`.
    */

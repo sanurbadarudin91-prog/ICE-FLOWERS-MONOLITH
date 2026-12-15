@@ -19,7 +19,7 @@ export function WorklogEntries({
   worklog,
   includeJson,
 }: WorklogEntriesProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const {
     data,
     isLoading,

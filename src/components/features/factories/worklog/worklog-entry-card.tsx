@@ -7,13 +7,13 @@ import { extensionModuleCardSurfaceClassName } from "#/utils/extension-module-ca
 import { formatRelativeTime } from "#/utils/format-relative-time";
 
 function UserAuthorName({ userId }: { userId: string | null }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { data: member } = useCloudOrgMember(userId ?? undefined);
   return <>{member?.email ?? t(I18nKey.WORKLOGS$AUTHOR_USER)}</>;
 }
 
 function AuthorName({ author }: { author: WorklogEntry["author"] }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   if (author.kind === "automation") {
     return <>{author.name ?? t(I18nKey.WORKLOGS$AUTHOR_AUTOMATION)}</>;
   }
@@ -21,7 +21,7 @@ function AuthorName({ author }: { author: WorklogEntry["author"] }) {
 }
 
 export function WorklogEntryCard({ entry }: { entry: WorklogEntry }) {
-  const { t, i18n } = useTranslation("openhands");
+  const { t, i18n } = useTranslation("ice-flowers");
 
   return (
     <li

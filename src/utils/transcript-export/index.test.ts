@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import type {
   AskUserAnswerEvent,
   AskUserObservation,
-} from "@openhands/typescript-client";
+} from "@ice-flowers/typescript-client";
 import type {
   AskUserAction,
   ExecuteBashAction,
@@ -122,7 +122,7 @@ const terminalObservation = (
     metadata: {
       exit_code: 0,
       pid: 123,
-      username: "openhands",
+      username: "ice-flowers",
       hostname: "tactical-layer",
       working_dir: "/workspace/project",
       py_interpreter_path: null,

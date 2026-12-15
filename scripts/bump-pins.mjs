@@ -8,8 +8,8 @@
  * request open for it. What gets written:
  *
  * - config/defaults.json: versions.agentServer and versions.automation
- * - package.json: @openhands/typescript-client (always the agent-server
- *   version, see check-sdk-version-sync.mjs) and @openhands/extensions
+ * - package.json: @ice-flowers/typescript-client (always the agent-server
+ *   version, see check-sdk-version-sync.mjs) and @ice-flowers/extensions
  * - package-lock.json: the two packages' entries, from the npm registry
  * - the documented agent-server version examples, which
  *   __tests__/scripts/docs-version-sync.test.ts and dev-safe.test.ts assert
@@ -32,8 +32,8 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const projectRoot = join(__dirname, "..");
 
 const VERSION = /^[0-9]+\.[0-9]+\.[0-9]+$/;
-const CLIENT_PACKAGE = "@openhands/typescript-client";
-const EXTENSIONS_PACKAGE = "@openhands/extensions";
+const CLIENT_PACKAGE = "@ice-flowers/typescript-client";
+const EXTENSIONS_PACKAGE = "@ice-flowers/extensions";
 const DEPENDENCY_FIELDS = [
   "dependencies",
   "optionalDependencies",

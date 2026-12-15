@@ -81,7 +81,7 @@ export function SetupFormField({
   onRepositoryChange,
   onBlur,
 }: SetupFormFieldProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { backend } = useActiveBackend();
   const { providers: connectedProviders } = useUserProviders();
   const providerHosts = useSettings().data?.provider_tokens_set;

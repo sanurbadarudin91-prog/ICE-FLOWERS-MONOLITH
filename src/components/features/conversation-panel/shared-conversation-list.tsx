@@ -52,7 +52,7 @@ const toggled = (ids: ReadonlySet<string>, id: string) => {
 export function SharedConversationList({
   onClose,
 }: SharedConversationListProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { conversationId: currentConversationId } = useNavigation();
   const backendScopedPath = useBackendScopedPath();
   const { userId } = useAutomationPermissions();

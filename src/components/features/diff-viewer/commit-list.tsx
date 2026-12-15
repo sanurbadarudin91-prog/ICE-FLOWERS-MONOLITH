@@ -30,7 +30,7 @@ export function CommitList({
   autoExpandUncommitted = false,
   onAutoExpandHandled,
 }: CommitListProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const [expandedKey, setExpandedKey] = React.useState<string | null>(null);
 
   React.useEffect(() => {

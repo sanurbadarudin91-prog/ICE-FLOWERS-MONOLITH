@@ -198,7 +198,7 @@ export const MARS_QUERY_KEYS = {
 } as const;
 
 export const APP_UPDATE_QUERY_KEYS = {
-  /** Latest published @openhands/agent-canvas version (npm `latest` dist-tag). */
+  /** Latest published @ice-flowers/agent-canvas version (npm `latest` dist-tag). */
   latestVersion: ["agent-canvas-latest-version"] as const,
 } as const;
 

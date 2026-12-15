@@ -23,7 +23,7 @@ interface SettingsDesktopSidebarProps {
 export function SettingsDesktopSidebar({
   navigationItems,
 }: SettingsDesktopSidebarProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   return (
     <aside
@@ -50,7 +50,7 @@ export function SettingsDesktopSidebar({
 function SettingsNavigationLinks({
   navigationItems,
 }: SettingsDesktopSidebarProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const desktopNavItems = navigationItems.filter(
     (item): item is Extract<SettingsNavRenderedItem, { type: "item" }> =>
       item.type === "item",
@@ -75,7 +75,7 @@ function SettingsNavigationLinks({
 export function SettingsCompactNavigation({
   navigationItems,
 }: SettingsDesktopSidebarProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { currentPath } = useNavigation();
   const currentItem = navigationItems.find(
     (item) =>

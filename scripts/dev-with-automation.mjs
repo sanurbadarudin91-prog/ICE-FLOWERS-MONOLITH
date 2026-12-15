@@ -31,8 +31,8 @@
  *   - OH_AUTOMATION_GIT_REF: Git ref for automation (overrides default version)
  *   - OH_AGENT_SERVER_LOCAL_PATH: Absolute path to a local software-agent-sdk
  *     checkout. Highest precedence for agent-server source selection: rebuilds
- *     the agent-server from local source and installs openhands-sdk,
- *     openhands-tools and openhands-workspace as editable so source edits are
+ *     the agent-server from local source and installs ice-flowers-sdk,
+ *     ice-flowers-tools and ice-flowers-workspace as editable so source edits are
  *     picked up without manual reinstall.
  *   - OH_AGENT_SERVER_GIT_REF: Git ref for agent-server
  * Secrets:
@@ -386,7 +386,7 @@ function buildAutomationCommand(env = process.env, uvVersion) {
         "--project",
         localPath,
         "uvicorn",
-        "openhands.automation.app:app",
+        "ice-flowers.automation.app:app",
       ],
       source: `local (${localPath})`,
     };
@@ -400,7 +400,7 @@ function buildAutomationCommand(env = process.env, uvVersion) {
       "--from",
       gitUrl,
       "uvicorn",
-      "openhands.automation.app:app",
+      "ice-flowers.automation.app:app",
     );
     source = `git (${gitRef})`;
   } else if (version) {
@@ -409,7 +409,7 @@ function buildAutomationCommand(env = process.env, uvVersion) {
       "--from",
       `${DEFAULT_AUTOMATION_PACKAGE}==${version}`,
       "uvicorn",
-      "openhands.automation.app:app",
+      "ice-flowers.automation.app:app",
     );
     source = `PyPI (${version})`;
   } else {
@@ -419,7 +419,7 @@ function buildAutomationCommand(env = process.env, uvVersion) {
       "--from",
       `${DEFAULT_AUTOMATION_PACKAGE}==${DEFAULT_AUTOMATION_VERSION}`,
       "uvicorn",
-      "openhands.automation.app:app",
+      "ice-flowers.automation.app:app",
     );
     source = `PyPI (${DEFAULT_AUTOMATION_VERSION}, default)`;
   }
@@ -510,7 +510,7 @@ async function buildConfig(args, env = process.env) {
   // used directly; otherwise one is auto-generated and persisted.
   const stateDir =
     env.OH_CANVAS_SAFE_STATE_DIR ||
-    join(homedir(), ".openhands", "agent-canvas");
+    join(homedir(), ".ice-flowers", "agent-canvas");
 
   const safeConfig = buildSafeDevConfig(projectRoot, {
     ...env,
@@ -1315,7 +1315,7 @@ function startAutomationBackend(config) {
             }
           : {}),
         AUTOMATION_AGENT_SERVER_API_KEY: config.sessionApiKey,
-        // ~/.openhands/automation/automations.db — matches agent-execution-module/entrypoint.sh.
+        // ~/.ice-flowers/automation/automations.db — matches agent-execution-module/entrypoint.sh.
         AUTOMATION_DB_URL: `sqlite+aiosqlite:///${join(dirname(config.stateDir), SHARED_DEFAULTS.paths.automationDb)}`,
         // The automation backend uses this as its publicly-reachable base
         // URL: it's appended to callback URLs and injected into each
@@ -1857,7 +1857,7 @@ async function main(options = {}) {
     // before continuing. Defaults to 60 s, which is fine for warm-cache dev
     // workflows. The Electron desktop launcher bumps this to several minutes
     // because first-launch on a fresh machine runs `uvx` to download Python
-    // and install `openhands-agent-server` from PyPI, which can take much
+    // and install `ice-flowers-agent-server` from PyPI, which can take much
     // longer than 60 s on a slow network.
     agentServerReadyTimeoutMs = 60_000,
     // Optional `(name, line, level)` callback that receives every service log
@@ -1999,7 +1999,7 @@ async function main(options = {}) {
   // Readiness timeout defaults to 60 s, which is fine for `npm run dev` against
   // a warm uvx cache. The Electron desktop launcher overrides this via the
   // `agentServerReadyTimeoutMs` option because first-launch on a fresh machine
-  // runs `uvx` to download Python + install `openhands-agent-server` from PyPI,
+  // runs `uvx` to download Python + install `ice-flowers-agent-server` from PyPI,
   // which can take several minutes. Dropping the user into a half-booted UI
   // before that completes triggers axios "Request timeout" popups on the first
   // SPA fetch that hits an unbound port 18000.

@@ -6,7 +6,7 @@ import { copyToClipboard } from "#/utils/copy-to-clipboard";
 import { displayErrorToast } from "#/utils/custom-toast-handlers";
 import { getAcpErrorHeaderKey } from "#/utils/acp-error-codes";
 import { cn } from "#/utils/utils";
-import type { ErrorClassification } from "@openhands/typescript-client";
+import type { ErrorClassification } from "@ice-flowers/typescript-client";
 
 interface ErrorMessageBannerProps {
   message: string;
@@ -32,14 +32,14 @@ export function ErrorMessageBanner({
   link,
   classification,
 }: ErrorMessageBannerProps) {
-  const { t, i18n } = useTranslation("openhands");
+  const { t, i18n } = useTranslation("ice-flowers");
   const headerKey = getAcpErrorHeaderKey(code);
   const [isExpanded, setIsExpanded] = React.useState(false);
   const [isMultiLine, setIsMultiLine] = React.useState(false);
   const [isCopied, setIsCopied] = React.useState(false);
   const contentRef = React.useRef<HTMLDivElement>(null);
 
-  const isI18nKey = i18n.exists(message, { ns: "openhands" });
+  const isI18nKey = i18n.exists(message, { ns: "ice-flowers" });
   const displayTextForLength = isI18nKey ? String(t(message)) : message;
   const shouldShowToggle =
     displayTextForLength.length > DEFAULT_MAX_COLLAPSED_CHARS;
@@ -137,7 +137,7 @@ export function ErrorMessageBanner({
           )}
           data-testid="error-message-banner-content"
         >
-          {isI18nKey ? <Trans ns="openhands" i18nKey={message} /> : message}
+          {isI18nKey ? <Trans ns="ice-flowers" i18nKey={message} /> : message}
         </div>
 
         {onReauth && (

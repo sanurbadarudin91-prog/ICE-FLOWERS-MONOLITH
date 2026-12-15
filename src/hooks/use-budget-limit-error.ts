@@ -34,7 +34,7 @@ export interface BudgetLimitError {
 export function useBudgetLimitError(
   errorMessage: string | null,
 ): BudgetLimitError | null {
-  const { t, i18n } = useTranslation("openhands");
+  const { t, i18n } = useTranslation("ice-flowers");
   const { backend, orgId } = useActiveBackend();
   const scope = getExceededBudgetScope(errorMessage);
   const { data: budget } = useCloudMyBudget({ enabled: scope !== null });

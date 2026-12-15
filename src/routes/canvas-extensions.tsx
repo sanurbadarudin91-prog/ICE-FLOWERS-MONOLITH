@@ -45,11 +45,11 @@ type PendingAction =
   | { type: "uninstall"; extension: InstalledCanvasExtensionInfo };
 
 const CANVAS_EXTENSIONS_DOCS_URL =
-  "https://docs.openhands.dev/openhands/usage/agent-canvas/canvas-extensions";
+  "https://docs.ice-flowers.dev/ice-flowers/usage/agent-canvas/canvas-extensions";
 
 // @spec WN-001 — Apps trust notice uses theme-aware warning feedback
 export default function CanvasExtensionsScreen() {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { backend } = useActiveBackend();
   const [showAddModal, setShowAddModal] = React.useState(false);
   const [pendingAction, setPendingAction] =

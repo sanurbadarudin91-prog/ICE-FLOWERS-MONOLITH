@@ -5,19 +5,19 @@
  *
  * Verifies two things against versions.agentServer in config/defaults.json:
  *
- * 1. The local @openhands/typescript-client pin in package.json. Canvas renders
+ * 1. The local @ice-flowers/typescript-client pin in package.json. Canvas renders
  *    the ACP provider picker from that generated registry mirror but launches
  *    the adapter through the agent-server image, so a skew ships a picker
  *    offering models and launch commands agent-server does not implement.
  *
- * 2. That the released automation package (openhands-automation on PyPI)
+ * 2. That the released automation package (ice-flowers-automation on PyPI)
  *    uses the SDK version expected for that automation release for all agent SDK libraries:
- *   - openhands-sdk
- *   - openhands-tools
- *   - openhands-workspace
- *   - openhands-agent-server
+ *   - ice-flowers-sdk
+ *   - ice-flowers-tools
+ *   - ice-flowers-workspace
+ *   - ice-flowers-agent-server
  *
- * This script checks the RELEASED PyPI version of openhands-automation (as specified
+ * This script checks the RELEASED PyPI version of ice-flowers-automation (as specified
  * by versions.automation in config/defaults.json), not the main branch.
  * The expected SDK dependency version is versions.agentServer — the two must
  * always match, so this script catches any drift.
@@ -31,7 +31,7 @@
  *
  * Environment variables:
  *   EXPECTED_SDK_VERSION      - Override the expected version (instead of reading from config/defaults.json)
- *   AUTOMATION_PACKAGE_NAME   - Override the automation package name (default: openhands-automation)
+ *   AUTOMATION_PACKAGE_NAME   - Override the automation package name (default: ice-flowers-automation)
  *   AUTOMATION_PACKAGE_VERSION - Override the automation package version (instead of reading from config/defaults.json)
  *
  * Options:
@@ -60,7 +60,7 @@ if (showHelp) {
   console.log(`
 SDK Version Sync Check
 
-Verifies that the released openhands-automation package on PyPI uses the
+Verifies that the released ice-flowers-automation package on PyPI uses the
 SDK version expected for that automation release.
 
 The automation version is read from config/defaults.json (versions.automation).
@@ -75,7 +75,7 @@ Options:
 
 Environment variables:
   EXPECTED_SDK_VERSION        Override the expected SDK version (instead of reading from config/defaults.json)
-  AUTOMATION_PACKAGE_NAME     Override the automation package name (default: openhands-automation)
+  AUTOMATION_PACKAGE_NAME     Override the automation package name (default: ice-flowers-automation)
   AUTOMATION_PACKAGE_VERSION  Override the automation package version (instead of reading from config/defaults.json)
 
 Triggering from other repos:
@@ -102,19 +102,19 @@ const colors = {
 
 // SDK packages that must have matching versions
 const SDK_PACKAGES = [
-  "openhands-sdk",
-  "openhands-tools",
-  "openhands-workspace",
-  "openhands-agent-server",
+  "ice-flowers-sdk",
+  "ice-flowers-tools",
+  "ice-flowers-workspace",
+  "ice-flowers-agent-server",
 ];
 
 // Mirrors the SDK's ACP provider registry. Must track versions.agentServer:
 // the picker is rendered from this pin but the adapter is launched by that
 // image, so a skew advertises models the running agent-server cannot run.
-const CLIENT_PACKAGE_NAME = "@openhands/typescript-client";
+const CLIENT_PACKAGE_NAME = "@ice-flowers/typescript-client";
 
 // Configurable automation package (can be overridden via env)
-const AUTOMATION_PACKAGE_NAME = process.env.AUTOMATION_PACKAGE_NAME || "openhands-automation";
+const AUTOMATION_PACKAGE_NAME = process.env.AUTOMATION_PACKAGE_NAME || "ice-flowers-automation";
 
 // Default retry configuration
 const RETRY_COUNT = 3;
@@ -300,9 +300,9 @@ async function fetchPyPIDependencies(packageName, version) {
  * Parse PyPI requires_dist array and extract SDK package versions
  *
  * PyPI returns dependencies in PEP 508 format like:
- *   "openhands-sdk>=1.69.0,<2.0.0"
- *   "openhands-tools==1.69.0"
- *   "openhands-workspace (>=1.69.0)"
+ *   "ice-flowers-sdk>=1.69.0,<2.0.0"
+ *   "ice-flowers-tools==1.69.0"
+ *   "ice-flowers-workspace (>=1.69.0)"
  */
 function parseSdkVersionsFromRequiresDist(requiresDist) {
   const versions = {};

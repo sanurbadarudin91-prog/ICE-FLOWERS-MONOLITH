@@ -56,7 +56,7 @@ function RunningAutomationRow({
   automation,
   runState,
 }: RunningAutomationRowProps) {
-  const { t, i18n } = useTranslation("openhands");
+  const { t, i18n } = useTranslation("ice-flowers");
   const { isPinned, togglePin } = useHomePinnedAutomations();
   const actions = useHomeAutomationActions(automation, runState.latestRun);
   const pinned = isPinned(item.id);
@@ -205,7 +205,7 @@ function RunningAutomationRow({
  * service is unavailable or there are no enabled automations.
  */
 export function RunningAutomationsList() {
-  const { t, i18n } = useTranslation("openhands");
+  const { t, i18n } = useTranslation("ice-flowers");
   const [isExpanded, setIsExpanded] = useState(false);
   const {
     isBackendHealthy,

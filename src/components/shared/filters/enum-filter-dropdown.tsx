@@ -41,7 +41,7 @@ export function EnumFilterDropdown<T extends string>({
   fullWidth = false,
   emphasizeNonDefault = true,
 }: EnumFilterDropdownProps<T>) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const [open, setOpen] = React.useState(false);
   const agent-execution-moduleRef = useClickOutsideElement<HTMLDivElement>(() =>
     setOpen(false),

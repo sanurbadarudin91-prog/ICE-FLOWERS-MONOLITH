@@ -31,7 +31,7 @@ export function ChatInputField({
   onFocus,
   onBlur,
 }: ChatInputFieldProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   const conversationMode = useConversationStore(
     (state) => state.conversationMode,

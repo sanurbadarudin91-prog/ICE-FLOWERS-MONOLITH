@@ -25,7 +25,7 @@ function useInvalidateCanvasExtensions() {
 
 export function useInstallCanvasExtension() {
   const invalidate = useInvalidateCanvasExtensions();
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   return useMutation({
     // The default toast prints the client's raw `HTTP 400: {...}` message;
     // the server's `detail` says which of Source/Ref/Path is actually wrong.
@@ -54,7 +54,7 @@ export function useInstallCanvasExtension() {
  */
 export function useRefreshCanvasExtension() {
   const invalidate = useInvalidateCanvasExtensions();
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   return useMutation({
     meta: { disableToast: true },
     mutationFn: (extension: InstalledCanvasExtensionInfo) =>
@@ -92,7 +92,7 @@ export function useSetCanvasExtensionEnabled() {
 
 export function useUninstallCanvasExtension() {
   const invalidate = useInvalidateCanvasExtensions();
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   return useMutation({
     mutationFn: (name: string) => CanvasExtensionsService.uninstall(name),
     onSuccess: () => {

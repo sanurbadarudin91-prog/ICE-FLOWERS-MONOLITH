@@ -41,7 +41,7 @@ export function ConversationGitActionsMenu({
   gitProvider,
   testIdPrefix = "conversation-git-actions",
 }: ConversationGitActionsMenuProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const menuRef = useClickOutsideElement<HTMLUListElement>(onClose);
   const setMessageToSend = useConversationStore(
     (state) => state.setMessageToSend,

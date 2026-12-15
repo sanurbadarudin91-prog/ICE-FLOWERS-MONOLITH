@@ -5,7 +5,7 @@ import { I18nKey } from "#/i18n/declaration";
 import { McpLogoBadge } from "#/components/features/mcp-logo-badge";
 import { CirclePlusCheckToggle } from "#/components/shared/buttons/circle-plus-check-toggle";
 import { MCPServerConfig } from "#/types/mcp-server";
-import { INTEGRATION_CATALOG as MCP_MARKETPLACE } from "@openhands/extensions/integrations";
+import { INTEGRATION_CATALOG as MCP_MARKETPLACE } from "@ice-flowers/extensions/integrations";
 import {
   findCatalogEntryForServer,
   getMcpMarketplaceCatalog,
@@ -51,7 +51,7 @@ export function InstalledServerCard({
   onEdit,
   onToggleEnabled,
 }: InstalledServerCardProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const catalog = findCatalogEntryForServer(
     server,
     getMcpMarketplaceCatalog(MCP_MARKETPLACE),

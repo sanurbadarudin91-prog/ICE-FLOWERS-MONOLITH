@@ -74,7 +74,7 @@ export function useLlmConfigured(): LlmConfiguredResult {
       ? profilesData?.profiles.find((profile) => profile.name === name)
       : undefined;
   const referencedProfile = findLlmProfile(
-    activeAgentProfile?.agent_kind === "openhands"
+    activeAgentProfile?.agent_kind === "ice-flowers"
       ? activeAgentProfile.llm_profile_ref
       : undefined,
   );

@@ -1,5 +1,5 @@
-import { AUTOMATION_CATALOG } from "@openhands/extensions/automations";
-import customAutomationFixture from "@openhands/extensions/testing/automations/custom-automation.json";
+import { AUTOMATION_CATALOG } from "@ice-flowers/extensions/automations";
+import customAutomationFixture from "@ice-flowers/extensions/testing/automations/custom-automation.json";
 import { describe, expect, it } from "vitest";
 import {
   buildCreatePayload,
@@ -139,19 +139,19 @@ describe("custom automation setup actions", () => {
         {
           source: "github",
           on: "issue_comment.created",
-          mention: "@openhands",
+          mention: "@ice-flowers",
         },
         undefined,
         "event",
       ),
     ).toEqual({
       name: "Mention responder",
-      prompt: "Handle @openhands.",
+      prompt: "Handle @ice-flowers.",
       trigger: {
         type: "event",
         source: "github",
         on: "issue_comment.created",
-        filter: "icontains(comment.body, '@openhands')",
+        filter: "icontains(comment.body, '@ice-flowers')",
       },
     });
   });

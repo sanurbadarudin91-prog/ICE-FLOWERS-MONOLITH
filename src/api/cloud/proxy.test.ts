@@ -11,7 +11,7 @@ const { CloudClientMock, requestMock, getActiveBackendMock } = vi.hoisted(
   }),
 );
 
-vi.mock("@openhands/typescript-client/clients", () => ({
+vi.mock("@ice-flowers/typescript-client/clients", () => ({
   CloudClient: CloudClientMock,
 }));
 

@@ -13,7 +13,7 @@ export function TabNavigation({
   onTabChange,
   hasTools,
 }: TabNavigationProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   return (
     <div className="mb-2 flex border-b border-border" role="tablist">

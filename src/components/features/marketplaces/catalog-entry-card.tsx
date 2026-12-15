@@ -31,7 +31,7 @@ export function useCatalogEntryPills(
   entry: MarketplaceCardEntry,
   prefix: string,
 ): SkillCardPill[] {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const testId = `${entry.kind}-${entry.name}`;
   return React.useMemo<SkillCardPill[]>(() => {
     const result: SkillCardPill[] = [];
@@ -98,7 +98,7 @@ export function CatalogEntryCard({
   blockedReason,
   onAction,
 }: CatalogEntryCardProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const testId = `${entry.kind}-${entry.name}`;
 
   const pills = useCatalogEntryPills(entry, "catalog-entry");

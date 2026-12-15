@@ -38,7 +38,7 @@ export function ChatInputProfileMenuContent({
   settingsLinkClassName,
   settingsIconClassName,
 }: ChatInputProfileMenuContentProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const {
     profiles,
     currentProfileId,
@@ -144,7 +144,7 @@ export function ChatInputProfileMenuContent({
 
 /** Names the agent profile a new conversation will run, and switches it. */
 export function ChatInputAgentProfilePicker() {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { profiles, currentProfileName, isLoading, isSwitching } =
     useChatInputProfileState();
   const [isOpen, setIsOpen] = React.useState(false);

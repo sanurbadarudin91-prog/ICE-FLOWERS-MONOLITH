@@ -158,7 +158,7 @@ export function BackendSelector({
   sidebarCollapsed = false,
   onMenuOpenChange,
 }: BackendSelectorProps = {}) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { backends, active, setActive } = useActiveBackendContext();
   const featurePolicy = useFeaturePolicy();
   const cloudOrgs = useAllCloudOrganizations();

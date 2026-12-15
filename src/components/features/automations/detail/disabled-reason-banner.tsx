@@ -26,7 +26,7 @@ interface DisabledReasonBannerProps {
 export function DisabledReasonBanner({
   automation,
 }: DisabledReasonBannerProps) {
-  const { t, i18n } = useTranslation("openhands");
+  const { t, i18n } = useTranslation("ice-flowers");
 
   if (isDraftAutomation(automation)) return null;
 

@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import type { VSCodeStatusResponse } from "@openhands/typescript-client";
+import type { VSCodeStatusResponse } from "@ice-flowers/typescript-client";
 import { useTranslation } from "react-i18next";
 import { useConversationId } from "#/hooks/use-conversation-id";
 import { I18nKey } from "#/i18n/declaration";
@@ -23,7 +23,7 @@ interface VSCodeUrlResult {
 const VSCODE_EXPOSED_URL_NAME = "VSCODE";
 
 export const useUnifiedVSCodeUrl = () => {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { conversationId } = useConversationId();
   const runtimeIsReady = useRuntimeIsReady({ allowAgentError: true });
   const { data: conversation } = useActiveConversation();

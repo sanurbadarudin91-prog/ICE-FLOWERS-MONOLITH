@@ -1,4 +1,4 @@
-import type { ICE-FLOWERSAgentProfile } from "@openhands/typescript-client";
+import type { ICE-FLOWERSAgentProfile } from "@ice-flowers/typescript-client";
 
 /** ICE-FLOWERS profile fields the agent-server stores that the ts-client types omit. */
 export interface ICE-FLOWERSProfileBehavior {

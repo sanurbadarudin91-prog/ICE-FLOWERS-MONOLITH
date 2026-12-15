@@ -160,7 +160,7 @@ export function ConversationOverviewContextMenu({
     top: number;
     right: number;
   }>();
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { conversationId } = useConversationId();
   const { state, setUnpinnedOverviewSections, setUnpinnedOverviewGitParts } =
     useConversationLocalStorageState(conversationId);

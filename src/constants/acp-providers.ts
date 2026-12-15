@@ -4,7 +4,7 @@ import {
   type ACPEffortOption,
   type ACPModelInfo,
   type AgentProfile,
-} from "@openhands/typescript-client";
+} from "@ice-flowers/typescript-client";
 import type { BackendKind } from "#/api/backend-registry/types";
 import { I18nKey } from "#/i18n/declaration";
 
@@ -71,9 +71,9 @@ export function resolveEffectiveAcpModel(inputs: {
 /**
  * Shape of a built-in ACP (Agent Client Protocol) provider as Canvas consumes
  * it. The data fields (display name, launch command) are sourced at module
- * load from ``@openhands/typescript-client``'s ACP
+ * load from ``@ice-flowers/typescript-client``'s ACP
  * registry — the generated mirror of the Python source of truth
- * ``openhands.sdk.settings.acp_providers``. This config only adds the
+ * ``ice-flowers.sdk.settings.acp_providers``. This config only adds the
  * Canvas-specific UI fields ({@link ACPProviderConfig.icon} +
  * {@link ACPProviderConfig.description_key}); see {@link ACP_PROVIDER_UI}.
  */
@@ -157,7 +157,7 @@ const orderedProviderKeys = [
   ),
 ];
 
-// Built-in ACP providers from ``@openhands/typescript-client`` (Python SDK
+// Built-in ACP providers from ``@ice-flowers/typescript-client`` (Python SDK
 // mirror), enriched with optional Canvas UI metadata above.
 export const ACP_PROVIDERS: ACPProviderConfig[] = orderedProviderKeys.map(
   (key) => {
@@ -231,7 +231,7 @@ export interface ACPProviderSecretField {
  *
  * The blob *names* (``CODEX_AUTH_JSON`` / ``GOOGLE_APPLICATION_CREDENTIALS_JSON``)
  * duplicate the SDK registry's ``file_secrets`` specs; derive them from the
- * client registry once the pinned ``@openhands/typescript-client`` mirrors that
+ * client registry once the pinned ``@ice-flowers/typescript-client`` mirrors that
  * field (same bump that unblocks ``acp_isolate_data_dir``, see #1019).
  */
 const ACP_RESERVED_CREDENTIALS: Record<string, ACPProviderSecretField[]> = {
@@ -372,7 +372,7 @@ export function getAcpPreferredDefaultModel(
  * List the credentials Canvas should prompt for when onboarding the given ACP
  * provider. The API-key and base-URL field *names* track the SDK registry's
  * ``api_key_env_var`` / ``base_url_env_var`` (mirrored via
- * ``@openhands/typescript-client``) so they can't drift as providers are added
+ * ``@ice-flowers/typescript-client``) so they can't drift as providers are added
  * or renamed; the per-provider agent-execution-module credentials (subscription / Vertex
  * blobs) come from {@link ACP_RESERVED_CREDENTIALS}, since those are a
  * agent-execution-moduleized-deployment concern with no model-registry entry. Each field
@@ -558,12 +558,12 @@ export function acpEffortOf(
 export function buildAcpAgentSettingsDiff(
   providerKey: string,
 ): Record<string, unknown> | null {
-  if (providerKey === "openhands") {
+  if (providerKey === "ice-flowers") {
     // Switching back to ICE-FLOWERS. The agent-server's ``Settings.update``
     // applies a fresh ``{'agent_kind': ...}`` base whenever the kind
     // flips, so any ``acp_*`` fields would be discarded before
     // validation. Send the kind alone.
-    return { agent_kind: "openhands" };
+    return { agent_kind: "ice-flowers" };
   }
 
   const isCustom = providerKey === ACP_CUSTOM_PRESET_KEY;
@@ -594,8 +594,8 @@ export function buildAcpAgentSettingsDiff(
 export function buildAgentSettingsDiffForProfile(
   profile: AgentProfile,
 ): Record<string, unknown> {
-  if (profile.agent_kind === "openhands") {
-    return { agent_kind: "openhands" };
+  if (profile.agent_kind === "ice-flowers") {
+    return { agent_kind: "ice-flowers" };
   }
 
   return {

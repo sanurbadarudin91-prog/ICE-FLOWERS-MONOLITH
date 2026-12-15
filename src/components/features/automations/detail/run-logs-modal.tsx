@@ -6,7 +6,7 @@ import {
   useBashCommandLogs,
   type SandboxIssue,
 } from "#/hooks/query/use-bash-command-logs";
-import type { BashOutput } from "@openhands/typescript-client";
+import type { BashOutput } from "@ice-flowers/typescript-client";
 import { modalTitleLgMediumClassName } from "#/utils/modal-classes";
 import {
   AutomationRunStatus,
@@ -100,7 +100,7 @@ function formatStatusDetail(
 }
 
 function RunInspectionSummary({ run }: { run: AutomationRun | undefined }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   if (!run) return null;
 
   const display = getAutomationRunDisplay(run);
@@ -205,7 +205,7 @@ export function RunLogsModal({
   run,
   automation,
 }: RunLogsModalProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const [activeTab, setActiveTab] = useState<LogTab>("stdout");
 
   const {

@@ -4,7 +4,7 @@ import ExclamationCircleIcon from "#/icons/exclamation-circle.svg?react";
 import { BackLink } from "#/components/features/automations/detail/back-link";
 
 export function GitSyncNoAccessState() {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   return (
     <div className="flex flex-col items-center justify-center py-20">

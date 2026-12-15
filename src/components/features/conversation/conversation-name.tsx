@@ -20,7 +20,7 @@ import { ProjectBadge } from "./project-badge";
 import { useTurnIntoProjectCommand } from "#/hooks/mutation/use-turn-into-project";
 
 export function ConversationName() {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { conversationId } = useConversationId();
   const { data: conversation } = useActiveConversation();
   const getTitle = useConversationDisplayTitleState();

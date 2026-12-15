@@ -55,15 +55,15 @@ const normalizeBasePath = (value?: string) => {
 // resolve bundled skill resources like scripts/ and references/).
 const _require = createRequire(import.meta.url);
 const EXTENSIONS_PACKAGE_VERSION = resolvePackageVersion(
-  "@openhands/extensions",
-  _require.resolve("@openhands/extensions"),
+  "@ice-flowers/extensions",
+  _require.resolve("@ice-flowers/extensions"),
 );
 const TYPESCRIPT_CLIENT_PACKAGE_VERSION = resolvePackageVersion(
-  "@openhands/typescript-client",
-  _require.resolve("@openhands/typescript-client"),
+  "@ice-flowers/typescript-client",
+  _require.resolve("@ice-flowers/typescript-client"),
 );
 const EXTENSIONS_SKILLS_DIR = resolve(
-  dirname(_require.resolve("@openhands/extensions/package.json")),
+  dirname(_require.resolve("@ice-flowers/extensions/package.json")),
   "skills",
 );
 const PUBLIC_LOCALES_DIR = resolve(process.cwd(), "public", "locales");
@@ -280,7 +280,7 @@ export default defineConfig(({ command, mode }) => {
           lib: {
             entry: LIB_ENTRY,
             formats: ["es"],
-            // Exported as @openhands/agent-canvas/styles.css.
+            // Exported as @ice-flowers/agent-canvas/styles.css.
             cssFileName: "styles",
           },
           rollupOptions: {
@@ -362,13 +362,13 @@ export default defineConfig(({ command, mode }) => {
         "@xterm/addon-fit",
         "@xterm/xterm",
         "@xterm/xterm/css/xterm.css",
-        // OpenHands typescript client
-        "@openhands/typescript-client",
-        "@openhands/typescript-client/client/http-client",
-        "@openhands/typescript-client/client/device-flow-client",
-        "@openhands/typescript-client/clients",
-        "@openhands/typescript-client/events/remote-events-list",
-        "@openhands/typescript-client/workspace/remote-workspace",
+        // ICE-FLOWERS typescript client
+        "@ice-flowers/typescript-client",
+        "@ice-flowers/typescript-client/client/http-client",
+        "@ice-flowers/typescript-client/client/device-flow-client",
+        "@ice-flowers/typescript-client/clients",
+        "@ice-flowers/typescript-client/events/remote-events-list",
+        "@ice-flowers/typescript-client/workspace/remote-workspace",
         // Additional dependencies discovered at runtime
         "class-variance-authority",
         "downshift",
@@ -573,7 +573,7 @@ export default defineConfig(({ command, mode }) => {
       hookTimeout: 30000,
       server: {
         deps: {
-          inline: ["@openhands/typescript-client"],
+          inline: ["@ice-flowers/typescript-client"],
         },
       },
       coverage: {

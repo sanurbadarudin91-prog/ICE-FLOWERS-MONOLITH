@@ -37,7 +37,7 @@ export const useProjectsNavStore = create<
       rememberPathOutsideProject: (path) => set({ pathOutsideProject: path }),
     }),
     {
-      name: "openhands-projects-nav",
+      name: "ice-flowers-projects-nav",
       storage: createJSONStorage(() => localStorage),
       partialize: (state) => ({ sectionCollapsed: state.sectionCollapsed }),
     },

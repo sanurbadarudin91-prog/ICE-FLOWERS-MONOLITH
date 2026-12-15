@@ -8,7 +8,7 @@ import {
   Server,
   Settings,
 } from "lucide-react";
-import { ICE-FLOWERSLogoButton } from "#/components/shared/buttons/openhands-logo-button";
+import { ICE-FLOWERSLogoButton } from "#/components/shared/buttons/ice-flowers-logo-button";
 import { NavigationLink } from "#/components/shared/navigation-link";
 import { getLockedCloudHost } from "#/api/agent-server-config";
 import {
@@ -109,7 +109,7 @@ export function SidebarRailBody({
   onOpenAddBackend,
   onOpenManageBackends,
 }: SidebarRailBodyProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const agentProfilesAvailable = useUnifiedAgentProfilesAvailability();
   const projectsEnabled = useProjectsEnabled();
   const inProject = useProjectView() !== undefined;

@@ -1,6 +1,6 @@
 import { useQuery, type QueryClient } from "@tanstack/react-query";
-import { HttpError } from "@openhands/typescript-client";
-import type { ExperimentalFeature } from "@openhands/typescript-client/clients";
+import { HttpError } from "@ice-flowers/typescript-client";
+import type { ExperimentalFeature } from "@ice-flowers/typescript-client/clients";
 import { experimentalFeaturesService } from "#/api/experimental-features-service/experimental-features-service.api";
 import type { Backend } from "#/api/backend-registry/types";
 import { useActiveBackend } from "#/contexts/active-backend-context";

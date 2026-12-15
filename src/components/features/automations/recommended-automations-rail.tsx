@@ -6,11 +6,11 @@ import {
   useState,
 } from "react";
 import { useTranslation } from "react-i18next";
-import type { RecommendedAutomation } from "@openhands/extensions/automations";
+import type { RecommendedAutomation } from "@ice-flowers/extensions/automations";
 import {
   INTEGRATION_CATALOG as MCP_MARKETPLACE,
   type IntegrationCatalogEntry as MarketplaceEntry,
-} from "@openhands/extensions/integrations";
+} from "@ice-flowers/extensions/integrations";
 import { I18nKey } from "#/i18n/declaration";
 import { McpLogoBadge } from "#/components/features/mcp-logo-badge";
 import { getMarketplaceEntryById } from "#/utils/mcp-marketplace-utils";
@@ -120,7 +120,7 @@ export function RecommendedAutomationsRail({
   dismissible = false,
   onDismiss,
 }: RecommendedAutomationsRailProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const items = flattenRecommendedRailGroups(
     getRecommendedRailGroups(
       installedAutomations,

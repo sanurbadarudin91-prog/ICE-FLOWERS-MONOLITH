@@ -27,7 +27,7 @@ export function PluginsToolbar({
   statusFilter,
   onStatusFilterChange,
 }: PluginsToolbarProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   return (
     <div

@@ -29,7 +29,7 @@ export function SidebarOnboardingChecklistItemPreview({
   onActionClick,
   onDocsClick,
 }: SidebarOnboardingChecklistItemPreviewProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const titleKey = SIDEBAR_ONBOARDING_CHECKLIST_I18N_KEYS[id];
   const descriptionKey = SIDEBAR_ONBOARDING_CHECKLIST_DESCRIPTION_I18N_KEYS[id];
   const actionKey = SIDEBAR_ONBOARDING_CHECKLIST_ACTION_I18N_KEYS[id];

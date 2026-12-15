@@ -11,7 +11,7 @@ describe("buildRelativeConversationWorkingDir", () => {
   afterEach(() => vi.unstubAllEnvs());
 
   it("ignores a baked absolute VITE_WORKING_DIR and stays relative", () => {
-    vi.stubEnv("VITE_WORKING_DIR", "/Users/someone/.openhands/workspaces");
+    vi.stubEnv("VITE_WORKING_DIR", "/Users/someone/.ice-flowers/workspaces");
     expect(buildRelativeConversationWorkingDir("abc-123")).toBe(
       `${DEFAULT_WORKING_DIR}/abc123`,
     );
@@ -76,11 +76,11 @@ describe("buildConversationWorkingDirForBackend", () => {
     vi.stubEnv("VITE_BACKEND_BASE_URL", "http://127.0.0.1:8000");
     vi.stubEnv(
       "VITE_WORKING_DIR",
-      "/Users/me/.openhands/agent-canvas/workspaces",
+      "/Users/me/.ice-flowers/agent-canvas/workspaces",
     );
     expect(
       buildConversationWorkingDirForBackend("abc-123", "http://127.0.0.1:8000"),
-    ).toBe("/Users/me/.openhands/agent-canvas/workspaces/abc123");
+    ).toBe("/Users/me/.ice-flowers/agent-canvas/workspaces/abc123");
   });
 
   // Regression for the reviewed bug: the seeded `default-local` backend is
@@ -92,7 +92,7 @@ describe("buildConversationWorkingDirForBackend", () => {
     vi.stubEnv("VITE_BACKEND_BASE_URL", "http://127.0.0.1:8000");
     vi.stubEnv(
       "VITE_WORKING_DIR",
-      "/Users/me/.openhands/agent-canvas/workspaces",
+      "/Users/me/.ice-flowers/agent-canvas/workspaces",
     );
     // The user edited the seeded `default-local` entry to a remote Linux VM
     // (home /home/daytona); its host no longer matches the served origin.

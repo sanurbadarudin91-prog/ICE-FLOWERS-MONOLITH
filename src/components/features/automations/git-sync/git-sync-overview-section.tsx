@@ -98,7 +98,7 @@ export function GitSyncOverviewSection({
   syncStartedAt,
   canManage,
 }: GitSyncOverviewSectionProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const repoHref = browseUrlFor(status.repo_url);
   const repoLabel = displayUrlFor(status.repo_url);
 

@@ -1,4 +1,4 @@
-import { GitClient } from "@openhands/typescript-client/clients";
+import { GitClient } from "@ice-flowers/typescript-client/clients";
 import { RepositoryPage, BranchPage, InstallationPage } from "#/types/git";
 import { Provider } from "#/types/settings";
 import { getAgentServerClientOptions } from "../agent-server-client-options";

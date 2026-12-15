@@ -159,7 +159,7 @@ export function MarkdownFilePreview({
   path,
   onView,
 }: MarkdownFilePreviewProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const fileName = path.split("/").pop() || path;
 
   return (

@@ -20,7 +20,7 @@ import type {
 import { readAutomationRepositories } from "#/utils/automation-preset-sources";
 
 const AUTOMATION_FORM_SESSION_CHANGED_EVENT =
-  "openhands:automation-form-session-changed";
+  "ice-flowers:automation-form-session-changed";
 
 export const PENDING_AUTOMATION_SETUP_ID = "pending-new-automation";
 

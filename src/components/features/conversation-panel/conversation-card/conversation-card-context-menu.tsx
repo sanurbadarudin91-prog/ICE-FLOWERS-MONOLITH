@@ -90,7 +90,7 @@ export function ConversationCardContextMenu({
   floatingPosition,
   ignoreOutsideClickRef,
 }: ConversationCardContextMenuProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { backend } = useActiveBackend();
   const ref = useClickOutsideElement<HTMLUListElement>(
     onClose,

@@ -46,7 +46,7 @@ export function AcpAuthStatusBanner({
   credentialsConfigured = false,
   testIdPrefix,
 }: AcpAuthStatusBannerProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   const display = resolveAcpAuthDisplay({
     status,

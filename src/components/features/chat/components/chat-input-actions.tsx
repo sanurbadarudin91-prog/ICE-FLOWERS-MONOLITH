@@ -86,7 +86,7 @@ export function ChatInputActions({
   onDictationTranscript,
   isDictationDisabled = false,
 }: ChatInputActionsProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const isComposerDockedMinimal = useComposerDockedMinimal();
   const unifiedPauseMutation = useUnifiedPauseConversation();
   const pauseConversationMutation = usePauseConversation();

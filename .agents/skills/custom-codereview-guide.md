@@ -1,14 +1,14 @@
 ---
 name: custom-codereview-guide
-description: Repository-specific triage and review rules for the OpenHands Agent Canvas frontend.
+description: Repository-specific triage and review rules for the ICE-FLOWERS Agent Canvas frontend.
 triggers:
   - /codereview
 ---
 
-# OpenHands Agent Canvas Code Review Guidelines
+# ICE-FLOWERS Agent Canvas Code Review Guidelines
 
 This guide supplements the public `code-review` skill with rules specific to
-`OpenHands/OpenHands`, the Agent Canvas frontend. Read `AGENTS.md` first; it is
+`ICE-FLOWERS/ICE-FLOWERS`, the Agent Canvas frontend. Read `AGENTS.md` first; it is
 the detailed source of truth for current architecture and test conventions.
 
 ## Repository and Product Scope
@@ -20,11 +20,11 @@ SDK and automation capabilities.
 Out of scope here, because another repository owns it:
 
 - reusable agent-server, runtime, SDK, and client contracts
-  (`OpenHands/software-agent-sdk`);
+  (`ICE-FLOWERS/software-agent-sdk`);
 - generic automation scheduling, state, dispatch, and profile machinery
-  (`OpenHands/automation`); and
+  (`ICE-FLOWERS/automation`); and
 - reusable extensions, skills, plugins, and automation bundles
-  (`OpenHands/extensions`).
+  (`ICE-FLOWERS/extensions`).
 
 Cross-repository work is acceptable when the PR contains only the Canvas-owned
 integration and depends on public interfaces from the owning repository. When a
@@ -110,10 +110,10 @@ maintainability.
 
 | Repository                     | Owns                                                                                                            |
 | ------------------------------ | --------------------------------------------------------------------------------------------------------------- |
-| `OpenHands/OpenHands`          | Agent Canvas UI, frontend state, backend selection, frontend service integration, and local-stack orchestration |
-| `OpenHands/software-agent-sdk` | Agent Server, SDK, canonical server API, and browser-compatible client in `clients/typescript/`                 |
-| `OpenHands/extensions`         | Reusable skills, plugins, and integrations                                                                      |
-| `OpenHands/automation`         | Scheduling, webhooks, run history, and automation dispatch                                                      |
+| `ICE-FLOWERS/ICE-FLOWERS`          | Agent Canvas UI, frontend state, backend selection, frontend service integration, and local-stack orchestration |
+| `ICE-FLOWERS/software-agent-sdk` | Agent Server, SDK, canonical server API, and browser-compatible client in `clients/typescript/`                 |
+| `ICE-FLOWERS/extensions`         | Reusable skills, plugins, and integrations                                                                      |
+| `ICE-FLOWERS/automation`         | Scheduling, webhooks, run history, and automation dispatch                                                      |
 
 The normal dependency direction is Agent Server contract → TypeScript client →
 Canvas. Submit **COMMENT** for raw endpoint reimplementations, Canvas-local copies
@@ -127,7 +127,7 @@ Apply this checkpoint when a change calls or models an Agent Server, Cloud, or
 runtime-sandbox API.
 
 - `src/api/no-direct-agent-server-calls.test.ts` is the executable source of
-  truth. Agent Server access must use `@openhands/typescript-client` with options
+  truth. Agent Server access must use `@ice-flowers/typescript-client` with options
   from `src/api/agent-server-client-options.ts`.
 - Cloud **App-API** requests must use `callCloudProxy` (now a direct browser
   call, since the SaaS permits CORS for API-key-authenticated requests). Per-
@@ -169,7 +169,7 @@ builder, setting, state selector, or presentation helper.
 Enumerate the affected consumers across these dimensions:
 
 - Local and Cloud backends;
-- OpenHands and ACP agents;
+- ICE-FLOWERS and ACP agents;
 - standard, planning, and delegated conversations; and
 - standalone and embedded Canvas.
 
@@ -289,7 +289,7 @@ correctness, security, compatibility, or architecture defect.
 - Treat dependency exemptions, git pins, and security overrides as policy
   changes. `__tests__/package-library.test.ts` is the executable source of truth.
 - Scrutinize newly published third-party versions for supply-chain risk.
-  First-party OpenHands packages are exempt from a waiting period, not from
+  First-party ICE-FLOWERS packages are exempt from a waiting period, not from
   contract and release-order review.
 - Package version changes belong in explicit release PRs and must match release
   workflow expectations.
@@ -332,9 +332,9 @@ correctness, security, compatibility, or architecture defect.
   Dismiss privacy, consent, onboarding, cookie, tooltip, and other overlays before
   capture; an obscured target is not evidence even if the underlying app is real.
 - When unsure what genuine product evidence looks like, compare it with these
-  official OpenHands documentation captures: [first-time setup](https://github.com/OpenHands/docs/blob/2409e927af05a40acc27190383a424615fc0f807/openhands/static/img/agent-canvas-setup-step-1.png),
-  [LLM profiles manager](https://github.com/OpenHands/docs/blob/2409e927af05a40acc27190383a424615fc0f807/openhands/static/img/agent-canvas-llm-profiles-manager.png),
-  and [`/model` interaction](https://github.com/OpenHands/docs/blob/2409e927af05a40acc27190383a424615fc0f807/openhands/static/img/model-command-agent-canvas.png).
+  official ICE-FLOWERS documentation captures: [first-time setup](https://github.com/ICE-FLOWERS/docs/blob/2409e927af05a40acc27190383a424615fc0f807/ice-flowers/static/img/agent-canvas-setup-step-1.png),
+  [LLM profiles manager](https://github.com/ICE-FLOWERS/docs/blob/2409e927af05a40acc27190383a424615fc0f807/ice-flowers/static/img/agent-canvas-llm-profiles-manager.png),
+  and [`/model` interaction](https://github.com/ICE-FLOWERS/docs/blob/2409e927af05a40acc27190383a424615fc0f807/ice-flowers/static/img/model-command-agent-canvas.png).
 - Lifecycle fixes must also verify resulting process or resource state, such as
   the parent exit code and remaining child services or listening ports.
 - Tests must exercise real logic and observable state. A claimed regression test

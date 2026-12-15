@@ -33,7 +33,7 @@ export function ViewToggle({
   showAll,
   isDisabled = false,
 }: ViewToggleProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   const visibleTabs = [showBasic, showAdvanced, showAll].filter(Boolean).length;
   if (visibleTabs <= 1) return null;

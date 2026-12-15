@@ -88,7 +88,7 @@ export function SessionActivityDetails({
   session: SessionActivity;
   nested?: boolean;
 }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { conversationId } = useOptionalConversationId();
   const { key } = useSessionActivities(conversationId);
   const open = session.detailsOpen ?? false;

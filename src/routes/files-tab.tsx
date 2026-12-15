@@ -51,7 +51,7 @@ import { useActiveConversation } from "#/hooks/query/use-active-conversation";
  * conversation tab — this surface is only the file tree / content viewer.
  */
 function FilesTab() {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   // Keep the list / content caches fresh as the agent writes files.
   useAutoRefreshFilesOnEdit();

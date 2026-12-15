@@ -115,7 +115,7 @@ function ErrorShell({ children }: { children: React.ReactNode }) {
 
 export function ErrorBoundary() {
   const error = useRouteError();
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   if (isRouteErrorResponse(error)) {
     return (

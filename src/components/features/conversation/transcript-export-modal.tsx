@@ -40,7 +40,7 @@ export function TranscriptExportModal({
   model,
   onClose,
 }: TranscriptExportModalProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { trackConversationExported } = useTracking();
   const [format, setFormat] =
     React.useState<TranscriptExportFormat>("markdown");

@@ -11,7 +11,7 @@ const NEO_WHITE_BUTTON_TOKENS: Partial<
   "--oh-warning": "#ffffff",
 };
 
-export const openhandsNeo: ColorThemeDefinition = {
+export const ice-flowersNeo: ColorThemeDefinition = {
   label: "ICE-FLOWERS-Neo",
   appearance: "dark",
   scale: NEUTRAL_SCALE,

@@ -69,7 +69,7 @@ export function WorkspaceSelectionForm({
   isLoadingSettings = false,
   onConfirm,
 }: WorkspaceSelectionFormProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { navigate } = useNavigation();
 
   const { data: workspacesData, error: workspacesError } = useLocalWorkspaces();

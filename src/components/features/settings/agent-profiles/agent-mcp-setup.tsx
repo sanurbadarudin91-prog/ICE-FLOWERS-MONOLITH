@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import type { IntegrationCatalogEntry } from "@openhands/extensions/integrations";
+import type { IntegrationCatalogEntry } from "@ice-flowers/extensions/integrations";
 import { BrandButton } from "#/components/features/settings/brand-button";
 import {
   CustomServerEditor,
@@ -19,7 +19,7 @@ export function AgentMcpSetup({
   servers: MCPServerConfig[];
   onServerDeleted?: (serverId: string) => void;
 }) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { mutate: updateServer } = useUpdateMcpServer();
   const [installEntry, setInstallEntry] =
     useState<IntegrationCatalogEntry | null>(null);

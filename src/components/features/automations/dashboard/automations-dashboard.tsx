@@ -207,7 +207,7 @@ function SavedDraftsGroup({
   deletingDraftId,
   testingDraftId,
 }: SavedDraftsGroupProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   if (drafts.length === 0) return null;
 
   return (
@@ -324,7 +324,7 @@ export function AutomationsDashboard({
   factoryId,
   embedded = false,
 }: AutomationsDashboardProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const interfaceCopy = getInterfaceCopy();
   // Admission is stable for the session; memo just keeps one identity.
   const dashboardSpec = useMemo(() => getDashboardSpec(), []);

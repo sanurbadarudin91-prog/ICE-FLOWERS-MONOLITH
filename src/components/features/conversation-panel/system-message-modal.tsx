@@ -50,7 +50,7 @@ export function SystemMessageModal({
         >
           <SystemMessageHeader
             agentClass={systemMessage.agent_class}
-            openhandsVersion={systemMessage.openhands_version}
+            ice-flowersVersion={systemMessage.ice-flowers_version}
             onClose={onClose}
           />
 

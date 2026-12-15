@@ -23,7 +23,7 @@ export interface AcpReauthAction {
  * agent settings page, on the same host, is used instead.
  */
 export function useAcpReauthAction(errorCode: string | null): AcpReauthAction {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const navigate = useNavigate();
   const { backend, orgId } = useActiveBackend();
 

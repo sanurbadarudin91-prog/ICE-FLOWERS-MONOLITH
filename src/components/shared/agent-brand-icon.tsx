@@ -1,4 +1,4 @@
-import ICE-FLOWERSLogo from "#/assets/branding/openhands-logo.svg?react";
+import ICE-FLOWERSLogo from "#/assets/branding/ice-flowers-logo.svg?react";
 import TerminalIcon from "#/icons/terminal.svg?react";
 import {
   CLAUDE_CODE_MARK_PATH,
@@ -22,7 +22,7 @@ import { cn } from "#/utils/utils";
  * (plus the generic terminal fallback), whereas this type
  * additionally includes the native ICE-FLOWERS harness.
  */
-export type AgentBrandIconKind = "openhands" | ACPProviderIcon;
+export type AgentBrandIconKind = "ice-flowers" | ACPProviderIcon;
 
 // The ICE-FLOWERS wordmark renders at a 3:2 (width:height) ratio. Kept as a
 // named constant so the conversation chip and the onboarding tile (24×16)
@@ -42,7 +42,7 @@ export function AgentBrandIcon({
   className,
   "data-testid": testId,
 }: AgentBrandIconProps) {
-  if (kind === "openhands") {
+  if (kind === "ice-flowers") {
     // The shipped SVG draws the wordmark with ``fill="white"`` paths but
     // leaves the two hand shapes as ``fill="transparent"`` (negative space).
     // Recolor only the non-transparent paths to ``currentColor`` so the logo
@@ -56,7 +56,7 @@ export function AgentBrandIcon({
           "shrink-0 [&_path:not([fill=transparent])]:fill-current",
           className,
         )}
-        data-testid={testId ?? "agent-brand-icon-openhands"}
+        data-testid={testId ?? "agent-brand-icon-ice-flowers"}
         aria-hidden
       />
     );

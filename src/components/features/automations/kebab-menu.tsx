@@ -22,7 +22,7 @@ interface KebabMenuProps {
 }
 
 export function KebabMenu({ items, triggerClassName }: KebabMenuProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const [open, setOpen] = useState(false);
   const [portalPosition, setPortalPosition] = useState<{
     top?: number;

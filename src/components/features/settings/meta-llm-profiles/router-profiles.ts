@@ -45,7 +45,7 @@ export function parseModelTableNames(
  *
  * Convention (intentionally simple so this can ship; extend per-provider in a
  * later PR if needed): ``<provider>.toLowerCase()/<name>``. This holds for
- * openhands, anthropic, gemini, openai and similar litellm providers.
+ * ice-flowers, anthropic, gemini, openai and similar litellm providers.
  */
 export function buildRouterModel(provider: string, name: string): string {
   return `${provider.toLowerCase()}/${name}`;

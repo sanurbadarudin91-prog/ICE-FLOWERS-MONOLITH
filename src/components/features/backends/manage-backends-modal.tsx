@@ -75,7 +75,7 @@ export function ManageBackendsModal({
   recoveryMode = false,
   initialView = "backends",
 }: ManageBackendsModalProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { backends, active, removeBackend, setActive, updateBackend } =
     useActiveBackendContext();
   const healthByBackendId = useBackendsHealth(backends, {

@@ -42,14 +42,14 @@ interface CreateInstructionsProps {
 }
 
 export function CreateInstructionsContent() {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { startSetup, isPending } = useStartAutomationSetup();
 
   return (
     <div className="flex flex-col gap-5">
       <p className="text-sm leading-relaxed text-tertiary-light">
         <Trans
-          ns="openhands"
+          ns="ice-flowers"
           i18nKey={I18nKey.AUTOMATIONS$EMPTY_OPTION_CONVERSATION_DESC}
           components={CREATE_INSTRUCTIONS_INLINE_COMPONENTS}
         />{" "}
@@ -85,7 +85,7 @@ export function CreateInstructionsContent() {
 export function CreateInstructions({
   collapsible = false,
 }: CreateInstructionsProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const [isExpanded, setIsExpanded] = useState(!collapsible);
 
   if (collapsible) {

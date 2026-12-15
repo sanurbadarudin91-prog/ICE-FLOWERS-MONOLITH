@@ -8,14 +8,14 @@ export const SKILL_SCOPE_ORDER: SkillScope[] = [
   "public",
 ];
 
-// `.openhands/microagents/` is the pre-rename skills directory. The SDK still
+// `.ice-flowers/microagents/` is the pre-rename skills directory. The SDK still
 // loads skills from it for backward compatibility, so it keeps reporting those
 // paths as a skill's `source` — this marker is what maps them to a scope.
 // Dropping it would silently misfile legacy skills as "public".
 const USER_SKILL_DIR_MARKERS = [
   "/.agents/skills/",
-  "/.openhands/skills/",
-  "/.openhands/microagents/",
+  "/.ice-flowers/skills/",
+  "/.ice-flowers/microagents/",
 ] as const;
 
 function normalizePath(path: string): string {
@@ -28,16 +28,16 @@ function isPublicSource(source: string): boolean {
     return true;
   }
   return (
-    norm.includes("public-skills") || norm.includes("/.openhands/cache/skills/")
+    norm.includes("public-skills") || norm.includes("/.ice-flowers/cache/skills/")
   );
 }
 
 function isUserHomeSkillPath(source: string): boolean {
   const norm = normalizePath(source);
-  if (/^\/Users\/[^/]+\/\.(agents|openhands)\//.test(norm)) {
+  if (/^\/Users\/[^/]+\/\.(agents|ice-flowers)\//.test(norm)) {
     return true;
   }
-  if (/^\/home\/[^/]+\/\.(agents|openhands)\//.test(norm)) {
+  if (/^\/home\/[^/]+\/\.(agents|ice-flowers)\//.test(norm)) {
     return true;
   }
 

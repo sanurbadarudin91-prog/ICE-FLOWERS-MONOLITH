@@ -1,7 +1,7 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
 import { CircleCheck } from "lucide-react";
-import type { IntegrationCatalogEntry as MarketplaceEntry } from "@openhands/extensions/integrations";
+import type { IntegrationCatalogEntry as MarketplaceEntry } from "@ice-flowers/extensions/integrations";
 import { BrandButton } from "#/components/features/settings/brand-button";
 import { BrandBadge } from "#/components/shared/badge";
 import { useActiveBackend } from "#/contexts/active-backend-context";
@@ -29,7 +29,7 @@ export function NativeIntegrationPanel({
   native,
   onConnected,
 }: NativeIntegrationPanelProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { backend, orgId } = useActiveBackend();
   const { refetch: refetchSettings } = useSettings();
   const [hasOpenedIntegrations, setHasOpenedIntegrations] =

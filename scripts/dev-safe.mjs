@@ -47,10 +47,10 @@ const DEFAULT_WAIT_TIMEOUT_MS = 30_000;
 const DEFAULT_AGENT_SERVER_PACKAGE = SHARED_DEFAULTS.packages.agentServer;
 const AGENT_SERVER_GIT_REPO = "https://github.com/ICE-FLOWERS/software-agent-sdk";
 const LOCAL_AGENT_SERVER_SUBDIRS = [
-  "openhands-agent-server",
-  "openhands-sdk",
-  "openhands-tools",
-  "openhands-workspace",
+  "ice-flowers-agent-server",
+  "ice-flowers-sdk",
+  "ice-flowers-tools",
+  "ice-flowers-workspace",
 ];
 const DEFAULT_AGENT_SERVER_VERSION = SHARED_DEFAULTS.versions.agentServer;
 const DEFAULT_AGENT_SERVER_TELEMETRY_POSTHOG_API_KEY =
@@ -74,14 +74,14 @@ export function generateRandomApiKey() {
 // Where the auto-generated API key is persisted so it stays stable across
 // `npm run dev` restarts. Keeping the key stable means the value baked into
 // the frontend (VITE_SESSION_API_KEY) and the persisted backend-registry entry
-// (`openhands-backends` localStorage) stay in sync without users needing to
+// (`ice-flowers-backends` localStorage) stay in sync without users needing to
 // set anything in `.env`.
 //
 // To rotate the key, delete this file. To pin a key explicitly, export
 // LOCAL_BACKEND_API_KEY — it takes precedence over the persisted file.
 export const DEFAULT_API_KEY_PATH = path.join(
   homedir(),
-  ".openhands",
+  ".ice-flowers",
   "agent-canvas",
   "api-key.txt",
 );
@@ -90,7 +90,7 @@ export const DEFAULT_API_KEY_PATH = path.join(
 export const DEFAULT_SESSION_API_KEY_PATH = DEFAULT_API_KEY_PATH;
 
 // Where the OH_SECRET_KEY is persisted so dev mode and Docker mode share the
-// same encryption key when both use ~/.openhands as their state directory.
+// same encryption key when both use ~/.ice-flowers as their state directory.
 // agent-execution-module/entrypoint.sh reads and writes this same file, so whichever mode runs
 // first generates the key and the other picks it up automatically.
 //
@@ -98,7 +98,7 @@ export const DEFAULT_SESSION_API_KEY_PATH = DEFAULT_API_KEY_PATH;
 // explicitly, export OH_SECRET_KEY — that takes precedence over the file.
 export const DEFAULT_SECRET_KEY_PATH = path.join(
   homedir(),
-  ".openhands",
+  ".ice-flowers",
   "agent-canvas",
   "secret-key.txt",
 );
@@ -450,7 +450,7 @@ export function validateFrontendDependencies(
  * Modules the agent-server imports at startup (`--import-modules`). They are
  * resolved from `tools/`, which `buildAgentServerEnv` exposes through
  * OH_EXTRA_PYTHON_PATH. Importing `canvas_ui_tool` eagerly registers the SDK's
- * builtin FinishTool so automation presets (openhands-automation >= 1.9.0) can
+ * builtin FinishTool so automation presets (ice-flowers-automation >= 1.9.0) can
  * resolve it on the remote conversations they dispatch — see the note at the
  * bottom of tools/canvas_ui_tool.py.
  */
@@ -546,7 +546,7 @@ export function buildUvxConstraintsArgs(
  * Environment variables (highest precedence first):
  * - OH_AGENT_SERVER_LOCAL_PATH: Absolute path to a software-agent-sdk checkout.
  *   Runs the local checkout via uvx with editable installs of the workspace
- *   packages (openhands-sdk, openhands-tools, openhands-workspace) so source
+ *   packages (ice-flowers-sdk, ice-flowers-tools, ice-flowers-workspace) so source
  *   edits are picked up without a manual reinstall. The agent-server itself
  *   is rebuilt from local source on each invocation (--reinstall).
  * - OH_AGENT_SERVER_GIT_REF: Git commit SHA or branch name
@@ -584,13 +584,13 @@ export function buildAgentServerCommand(env = process.env, uvVersion) {
     uvxArgs.push(
       "--reinstall",
       "--from",
-      path.join(localPath, "openhands-agent-server"),
+      path.join(localPath, "ice-flowers-agent-server"),
       "--with-editable",
-      path.join(localPath, "openhands-sdk"),
+      path.join(localPath, "ice-flowers-sdk"),
       "--with-editable",
-      path.join(localPath, "openhands-tools"),
+      path.join(localPath, "ice-flowers-tools"),
       "--with-editable",
-      path.join(localPath, "openhands-workspace"),
+      path.join(localPath, "ice-flowers-workspace"),
       "--with",
       AGENT_SERVER_POSTHOG_CONSTRAINT,
       "agent-server",
@@ -599,7 +599,7 @@ export function buildAgentServerCommand(env = process.env, uvVersion) {
   } else if (gitRef) {
     // Use git ref with subdirectory syntax for uv workspace monorepo.
     // The software-agent-sdk repo has packages in subdirectories:
-    // openhands-agent-server/, openhands-sdk/, openhands-tools/, openhands-workspace/
+    // ice-flowers-agent-server/, ice-flowers-sdk/, ice-flowers-tools/, ice-flowers-workspace/
     // All four must come from the same ref so inter-package APIs stay in sync.
     //
     // --reinstall is required because the git branch may carry the same version
@@ -610,31 +610,31 @@ export function buildAgentServerCommand(env = process.env, uvVersion) {
     uvxArgs.push(
       "--reinstall",
       "--from",
-      `${baseGitUrl}#subdirectory=openhands-agent-server`,
+      `${baseGitUrl}#subdirectory=ice-flowers-agent-server`,
       "--with",
-      `${baseGitUrl}#subdirectory=openhands-sdk`,
+      `${baseGitUrl}#subdirectory=ice-flowers-sdk`,
       "--with",
-      `${baseGitUrl}#subdirectory=openhands-tools`,
+      `${baseGitUrl}#subdirectory=ice-flowers-tools`,
       "--with",
-      `${baseGitUrl}#subdirectory=openhands-workspace`,
+      `${baseGitUrl}#subdirectory=ice-flowers-workspace`,
       "--with",
       AGENT_SERVER_POSTHOG_CONSTRAINT,
       "agent-server",
     );
     source = `git (${gitRef})`;
   } else if (version) {
-    // Use specific PyPI version: uvx --from openhands-agent-server==version agent-server
+    // Use specific PyPI version: uvx --from ice-flowers-agent-server==version agent-server
     // The package name differs from the executable name, so we need --from syntax
     // Pin all SDK packages to the same version for consistency
     uvxArgs.push(
       "--from",
       `${DEFAULT_AGENT_SERVER_PACKAGE}==${version}`,
       "--with",
-      `openhands-sdk==${version}`,
+      `ice-flowers-sdk==${version}`,
       "--with",
-      `openhands-tools==${version}`,
+      `ice-flowers-tools==${version}`,
       "--with",
-      `openhands-workspace==${version}`,
+      `ice-flowers-workspace==${version}`,
     );
     uvxArgs.push("--with", AGENT_SERVER_POSTHOG_CONSTRAINT);
     uvxArgs.push("agent-server");
@@ -647,11 +647,11 @@ export function buildAgentServerCommand(env = process.env, uvVersion) {
       "--from",
       `${DEFAULT_AGENT_SERVER_PACKAGE}==${DEFAULT_AGENT_SERVER_VERSION}`,
       "--with",
-      `openhands-sdk==${DEFAULT_AGENT_SERVER_VERSION}`,
+      `ice-flowers-sdk==${DEFAULT_AGENT_SERVER_VERSION}`,
       "--with",
-      `openhands-tools==${DEFAULT_AGENT_SERVER_VERSION}`,
+      `ice-flowers-tools==${DEFAULT_AGENT_SERVER_VERSION}`,
       "--with",
-      `openhands-workspace==${DEFAULT_AGENT_SERVER_VERSION}`,
+      `ice-flowers-workspace==${DEFAULT_AGENT_SERVER_VERSION}`,
     );
     uvxArgs.push("--with", AGENT_SERVER_POSTHOG_CONSTRAINT);
     uvxArgs.push("agent-server");
@@ -775,7 +775,7 @@ export async function buildSafeDevConfigAsync(
  */
 
 /**
- * The installed `@openhands/extensions` package, so the agent-server reads the
+ * The installed `@ice-flowers/extensions` package, so the agent-server reads the
  * same public skills Canvas bundles instead of cloning the repository.
  * @returns {string | null}
  */
@@ -783,7 +783,7 @@ export function resolveExtensionsDir() {
   try {
     return path.dirname(
       createRequire(import.meta.url).resolve(
-        "@openhands/extensions/package.json",
+        "@ice-flowers/extensions/package.json",
       ),
     );
   } catch {
@@ -803,21 +803,21 @@ function buildConfigFromPorts(ports, cwd, env) {
   const stateDir = path.resolve(
     cwd,
     env.OH_CANVAS_SAFE_STATE_DIR ||
-      path.join(homedir(), ".openhands", "agent-canvas"),
+      path.join(homedir(), ".ice-flowers", "agent-canvas"),
   );
   const conversationsPath = path.join(stateDir, "dev_conversations");
   const workspacesPath = path.join(stateDir, "workspaces");
   // Use provided secret key, or read/generate one persisted to
-  // ~/.openhands/agent-canvas/secret-key.txt. Persisting ensures dev mode
+  // ~/.ice-flowers/agent-canvas/secret-key.txt. Persisting ensures dev mode
   // and Docker mode share the same encryption key when they mount the same
-  // ~/.openhands directory (agent-execution-module/entrypoint.sh reads/writes the same file).
+  // ~/.ice-flowers directory (agent-execution-module/entrypoint.sh reads/writes the same file).
   const secretKeyPath = env.OH_SECRET_KEY_PATH || DEFAULT_SECRET_KEY_PATH;
   const secretKey =
     env.OH_SECRET_KEY || getOrCreatePersistedApiKey(secretKeyPath, "secret");
   // Use the user-provided LOCAL_BACKEND_API_KEY or fall back to a key
-  // persisted to ~/.openhands/agent-canvas/api-key.txt. Persisting on disk
+  // persisted to ~/.ice-flowers/agent-canvas/api-key.txt. Persisting on disk
   // keeps the agent-server, the Vite-baked VITE_SESSION_API_KEY, and any
-  // `openhands-backends` localStorage entries the frontend has cached all
+  // `ice-flowers-backends` localStorage entries the frontend has cached all
   // pointing at the same value across dev restarts.
   //
   // LOCAL_BACKEND_API_KEY is the single user-facing env var for the API key.
@@ -839,7 +839,7 @@ function buildConfigFromPorts(ports, cwd, env) {
     vscodeBasePath: VSCODE_BASE_PATH,
     stateDir,
     // tmux socket directory. Defaults to <stateDir>/tmux (under
-    // ~/.openhands/agent-canvas), matching where the rest of dev state lives
+    // ~/.ice-flowers/agent-canvas), matching where the rest of dev state lives
     // and persisting across restarts.
     //
     // Do NOT use os.tmpdir() here: on macOS it resolves to the per-user
@@ -847,7 +847,7 @@ function buildConfigFromPorts(ports, cwd, env) {
     // (com.apple.bsd.dirhelper deletes entries untouched for a few days).
     // Reaping deletes the live tmux socket while the server process keeps
     // running, orphaning it — every later new-window then fails with
-    // "error connecting to .../openhands (No such file or directory)".
+    // "error connecting to .../ice-flowers (No such file or directory)".
     //
     // The only hosts where <stateDir>/tmux can't hold the socket are those
     // whose $HOME is a network/overlay mount without Unix-domain-socket
@@ -1108,7 +1108,7 @@ export function buildAgentServerEnv(config, options = {}) {
     // This is a no-op on Linux/macOS where the locale is already UTF-8.
     PYTHONUTF8: "1",
     TMUX_TMPDIR: config.tmuxTmpDir,
-    // Parent of stateDir (= ~/.openhands) so settings/secrets match Docker.
+    // Parent of stateDir (= ~/.ice-flowers) so settings/secrets match Docker.
     OH_PERSISTENCE_DIR: path.dirname(config.stateDir),
     OH_CONVERSATIONS_PATH: config.conversationsPath,
     OH_BASH_EVENTS_DIR: config.bashEventsDir,

@@ -1,4 +1,4 @@
-import { isAskUserAnswerEvent } from "@openhands/typescript-client";
+import { isAskUserAnswerEvent } from "@ice-flowers/typescript-client";
 import type { OHEvent } from "#/stores/use-event-store";
 import type { MessageEvent } from "#/types/agent-server/core";
 import {

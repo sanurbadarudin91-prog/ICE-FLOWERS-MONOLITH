@@ -62,16 +62,16 @@ const STATUS_MAP: Record<GitChangeStatus, string | IconType> = {
 };
 
 const MONACO_THEME_NAMES: Record<ColorThemeKey, string> = {
-  "openhands-deepsea": "openhands-diff-dark",
-  "openhands-neutral": "openhands-diff-dark",
-  "openhands-neo": "openhands-diff-dark",
-  "light-plus": "openhands-diff-light-plus",
-  "solarized-light": "openhands-diff-solarized-light",
-  paper: "openhands-diff-paper",
+  "ice-flowers-deepsea": "ice-flowers-diff-dark",
+  "ice-flowers-neutral": "ice-flowers-diff-dark",
+  "ice-flowers-neo": "ice-flowers-diff-dark",
+  "light-plus": "ice-flowers-diff-light-plus",
+  "solarized-light": "ice-flowers-diff-solarized-light",
+  paper: "ice-flowers-diff-paper",
 };
 
 const beforeMount = (monaco: Monaco) => {
-  monaco.editor.defineTheme("openhands-diff-dark", {
+  monaco.editor.defineTheme("ice-flowers-diff-dark", {
     base: "vs-dark",
     inherit: true,
     rules: [
@@ -91,7 +91,7 @@ const beforeMount = (monaco: Monaco) => {
     },
   });
 
-  monaco.editor.defineTheme("openhands-diff-light-plus", {
+  monaco.editor.defineTheme("ice-flowers-diff-light-plus", {
     base: "vs",
     inherit: true,
     rules: [
@@ -113,7 +113,7 @@ const beforeMount = (monaco: Monaco) => {
     },
   });
 
-  monaco.editor.defineTheme("openhands-diff-solarized-light", {
+  monaco.editor.defineTheme("ice-flowers-diff-solarized-light", {
     base: "vs",
     inherit: true,
     rules: [
@@ -135,7 +135,7 @@ const beforeMount = (monaco: Monaco) => {
     },
   });
 
-  monaco.editor.defineTheme("openhands-diff-paper", {
+  monaco.editor.defineTheme("ice-flowers-diff-paper", {
     base: "vs",
     inherit: true,
     rules: [
@@ -239,7 +239,7 @@ export function FileDiffViewer({
   isExpanded: controlledExpanded,
   onToggle,
 }: FileDiffViewerProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const colorTheme = useColorTheme();
   const monacoTheme = MONACO_THEME_NAMES[colorTheme];
   const isLightTheme = COLOR_THEMES[colorTheme].appearance === "light";

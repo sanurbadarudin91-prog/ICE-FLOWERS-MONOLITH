@@ -14,7 +14,7 @@ export function useAttachProjectFile(
   projectId: string,
   { onSuccess }: { onSuccess?: () => void } = {},
 ) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { handleUpload } = useChatAttachmentUpload();
   return useMutation({
     mutationFn: async (name: string) => {

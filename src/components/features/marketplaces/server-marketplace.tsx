@@ -1,6 +1,6 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
-import type { IntegrationCatalogEntry } from "@openhands/extensions/integrations";
+import type { IntegrationCatalogEntry } from "@ice-flowers/extensions/integrations";
 import { InstallServerModal } from "#/components/features/mcp-page";
 import { BrandButton } from "#/components/features/settings/brand-button";
 import { ConfirmationModal } from "#/components/shared/modals/confirmation-modal";
@@ -76,7 +76,7 @@ interface ServerMarketplaceProps {
  * its credentials, and a template opens its setup in the automation service.
  */
 export function ServerMarketplace({ marketplaces }: ServerMarketplaceProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { navigate } = useNavigation();
   const unifiedAgentProfilesAvailable = useUnifiedAgentProfilesAvailability();
   const { data: settings } = useSettings();

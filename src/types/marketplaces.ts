@@ -1,4 +1,4 @@
-import type { MarketplaceInstallState } from "@openhands/typescript-client";
+import type { MarketplaceInstallState } from "@ice-flowers/typescript-client";
 
 /**
  * The Customize marketplace catalog.
@@ -78,4 +78,4 @@ export type {
   MarketplaceScope,
   MarketplaceSource,
   UpdateMarketplaceRequest,
-} from "@openhands/typescript-client";
+} from "@ice-flowers/typescript-client";

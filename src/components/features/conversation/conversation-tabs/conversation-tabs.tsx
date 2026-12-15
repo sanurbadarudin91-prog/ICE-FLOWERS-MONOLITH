@@ -94,7 +94,7 @@ export function ConversationTabs({
     handlePanelVisibilityChange();
   }, [isRightPanelShown, selectedTab, onTabChange]);
 
-  const { t, i18n } = useTranslation("openhands");
+  const { t, i18n } = useTranslation("ice-flowers");
 
   // `files` is intentionally the leftmost of the conversation's own tabs —
   // it's the primary entry point for inspecting agent output (workspace

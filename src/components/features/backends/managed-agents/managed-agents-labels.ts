@@ -51,7 +51,7 @@ export function agentLabel(config: MarsAgentConfig): string {
 
 export function getSessionDisplayName(
   session: MarsSession,
-  t: TFunction<"openhands">,
+  t: TFunction<"ice-flowers">,
 ): string {
   return (
     session.name?.trim() ||
@@ -65,7 +65,7 @@ export function getSessionDisplayName(
  */
 export function buildMarsBackendName(
   session: MarsSession,
-  t: TFunction<"openhands">,
+  t: TFunction<"ice-flowers">,
 ): string {
   return getSessionDisplayName(session, t);
 }

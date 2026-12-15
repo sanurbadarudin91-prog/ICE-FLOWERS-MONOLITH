@@ -23,7 +23,7 @@ export function useOwnerSections(
   automations: readonly Automation[],
   { enabled }: { enabled: boolean },
 ): OwnerSection[] {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { userId: currentUserId } = useAutomationPermissions();
   const serviceAccounts = useServiceAccounts().data;
 

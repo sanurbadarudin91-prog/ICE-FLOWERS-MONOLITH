@@ -31,7 +31,7 @@ export function ProfileChoiceList({
   onDelete,
   disabled = false,
 }: ProfileChoiceListProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
 
   return (
     <fieldset data-testid={testId} className="min-w-0">

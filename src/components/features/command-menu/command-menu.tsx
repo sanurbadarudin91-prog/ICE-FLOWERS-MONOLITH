@@ -97,7 +97,7 @@ export function CommandMenu() {
 }
 
 function CommandMenuDialog() {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { navigate } = useNavigation();
   const { backend } = useActiveBackend();
   const close = useCommandMenuStore((state) => state.close);

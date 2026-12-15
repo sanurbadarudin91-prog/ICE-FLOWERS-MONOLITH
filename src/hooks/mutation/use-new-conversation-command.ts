@@ -18,7 +18,7 @@ import { launchConversation } from "#/hooks/mutation/resolve-conversation-launch
 export const useNewConversationCommand = () => {
   const queryClient = useQueryClient();
   const { navigate } = useNavigation();
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { data: conversation } = useActiveConversation();
   const { data: settings } = useSettings();
   const { data: metaProfiles } = useMetaProfiles();

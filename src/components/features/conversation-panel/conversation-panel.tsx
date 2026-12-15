@@ -115,7 +115,7 @@ export function ConversationPanel({
   onClose,
   compact = false,
 }: ConversationPanelProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   const { conversationId: currentConversationId, navigate } = useNavigation();
   const { backend: activeBackend, orgId } = useActiveBackend();
   const { userId } = useAutomationPermissions();

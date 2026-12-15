@@ -15,7 +15,7 @@ export function AutomationsFilteredEmptyState({
   onClear,
   message,
 }: AutomationsFilteredEmptyStateProps) {
-  const { t } = useTranslation("openhands");
+  const { t } = useTranslation("ice-flowers");
   return (
     <div
       data-testid="automations-filtered-empty"
