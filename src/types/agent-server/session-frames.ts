@@ -1,4 +1,4 @@
-import { ICE-FLOWERSEvent } from "./core";
+import { IceFlowersEvent } from "./core";
 
 /**
  * Frames of `/sockets/session/{conversation_id}` (agent-server
@@ -22,13 +22,13 @@ export interface SyncFrame {
 export interface DurableFrame {
   type: "durable";
   seq: number;
-  event: ICE-FLOWERSEvent;
+  event: IceFlowersEvent;
 }
 
 /** An event that is published but never persisted, so it carries no `seq`. */
 export interface TransientFrame {
   type: "transient";
-  event: ICE-FLOWERSEvent;
+  event: IceFlowersEvent;
 }
 
 /**

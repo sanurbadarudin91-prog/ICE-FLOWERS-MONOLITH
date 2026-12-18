@@ -10,7 +10,7 @@ import React from "react";
 import { useVirtualizer, type VirtualItem } from "@tanstack/react-virtual";
 import { useTranslation } from "react-i18next";
 import { LoaderCircle } from "lucide-react";
-import { ICE-FLOWERSEvent } from "#/types/agent-server/core";
+import { IceFlowersEvent } from "#/types/agent-server/core";
 import type { OHEvent } from "#/stores/use-event-store";
 import { I18nKey } from "#/i18n/declaration";
 import { useAgentState, usePlanningAgentState } from "#/hooks/use-agent-state";
@@ -63,8 +63,8 @@ import {
 } from "#/components/features/conversation/secret-request-card";
 
 interface MessagesProps {
-  messages: ICE-FLOWERSEvent[]; // UI events (actions replaced by observations)
-  allEvents: ICE-FLOWERSEvent[]; // Full event history (for action lookup)
+  messages: IceFlowersEvent[]; // UI events (actions replaced by observations)
+  allEvents: IceFlowersEvent[]; // Full event history (for action lookup)
   hasOlderEvents?: boolean;
   pendingMessages?: React.ReactNode;
   pendingSessionId?: string;
@@ -154,8 +154,8 @@ const ESTIMATED_ROW_HEIGHT = 120;
  */
 const ROW_GAP_PX = 8;
 
-const getLastEventId = (events: ICE-FLOWERSEvent[]) => events.at(-1)?.id;
-const getLastEvent = (events: ICE-FLOWERSEvent[]) => events.at(-1);
+const getLastEventId = (events: IceFlowersEvent[]) => events.at(-1)?.id;
+const getLastEvent = (events: IceFlowersEvent[]) => events.at(-1);
 
 /**
  * Supplies one row's disclosure state without rebuilding the context value on

@@ -8,7 +8,7 @@ import {
   getStoredConversationMetadata,
   mergeStoredConversationMetadata,
 } from "#/api/conversation-metadata-store";
-import { ICE-FLOWERSEvent } from "#/types/agent-server/core";
+import { IceFlowersEvent } from "#/types/agent-server/core";
 import {
   isClassifyAndSwitchLLMObservationEvent,
   isSwitchLLMObservationEvent,
@@ -98,7 +98,7 @@ export function stampActiveLlmProfile(
  */
 export function seedModelSwitchesFromHistory(
   conversationId: string,
-  uiEvents: ICE-FLOWERSEvent[],
+  uiEvents: IceFlowersEvent[],
 ) {
   const switches: SeededSwitch[] = [];
   let lastRenderableId: string | null = null;

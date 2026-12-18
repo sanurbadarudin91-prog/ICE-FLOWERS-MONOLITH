@@ -1,4 +1,4 @@
-import { ActionEvent, ICE-FLOWERSEvent } from "#/types/agent-server/core";
+import { ActionEvent, IceFlowersEvent } from "#/types/agent-server/core";
 import { ThinkingBlock } from "#/types/agent-server/core/base/event";
 import {
   isActionEvent,
@@ -7,7 +7,7 @@ import {
 } from "#/types/agent-server/type-guards";
 
 /** Index the retained history once for grouping, summaries, and event cards. */
-export const buildActionById = (events: ICE-FLOWERSEvent[]) => {
+export const buildActionById = (events: IceFlowersEvent[]) => {
   const actions = new Map<string, ActionEvent>();
   for (const event of events) {
     if (isActionEvent(event)) actions.set(event.id, event);
@@ -107,8 +107,8 @@ export const splitInlineThink = (
  * against the same history; otherwise the action is located by a linear scan.
  */
 export const getThoughtSourceAction = (
-  event: ICE-FLOWERSEvent,
-  allEvents: ICE-FLOWERSEvent[],
+  event: IceFlowersEvent,
+  allEvents: IceFlowersEvent[],
   actionById?: ReadonlyMap<string, ActionEvent>,
 ): ActionEvent | null => {
   if (isActionEvent(event)) {

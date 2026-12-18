@@ -6,7 +6,7 @@ import type {
   ActionEvent,
   MessageEvent,
   ObservationEvent,
-  ICE-FLOWERSEvent,
+  IceFlowersEvent,
 } from "#/types/agent-server/core";
 import { SecurityRisk } from "#/types/agent-server/core";
 import type { FileEditorAction } from "#/types/agent-server/core/base/action";
@@ -113,7 +113,7 @@ const createCanvasObservation: ObservationEvent<FileEditorObservation> = {
   },
 };
 
-export const CANVAS_DEMO_EVENTS: ICE-FLOWERSEvent[] = [
+export const CANVAS_DEMO_EVENTS: IceFlowersEvent[] = [
   createMessage(
     "canvas-demo-user",
     "user",

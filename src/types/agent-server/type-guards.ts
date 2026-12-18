@@ -7,7 +7,7 @@ import { LAUNCH_CHILD_CONVERSATION_TOOL_NAME } from "#/constants/child-conversat
 import { REQUEST_SECRET_TOOL_NAME } from "#/constants/secret-request";
 
 import {
-  ICE-FLOWERSEvent,
+  IceFlowersEvent,
   ObservationEvent,
   BaseEvent,
   ExecuteBashAction,
@@ -85,7 +85,7 @@ export function isBaseEvent(value: unknown): value is BaseEvent {
  * Type guard function to check if an event is an observation event
  */
 export const isObservationEvent = (
-  event: ICE-FLOWERSEvent,
+  event: IceFlowersEvent,
 ): event is ObservationEvent =>
   event.source === "environment" &&
   "action_id" in event &&
@@ -99,7 +99,7 @@ export const isObservationEvent = (
  * (an action rejected in confirmation mode or blocked by a PreToolUse hook)
  */
 export const isUserRejectObservation = (
-  event: ICE-FLOWERSEvent,
+  event: IceFlowersEvent,
 ): event is UserRejectObservation =>
   event.source === "environment" &&
   "action_id" in event &&
@@ -109,7 +109,7 @@ export const isUserRejectObservation = (
  * Type guard function to check if an event is an agent error event
  */
 export const isAgentErrorEvent = (
-  event: ICE-FLOWERSEvent,
+  event: IceFlowersEvent,
 ): event is AgentErrorEvent =>
   event.source === "agent" &&
   "tool_name" in event &&
@@ -122,7 +122,7 @@ export const isAgentErrorEvent = (
 /**
  * Type guard function to check if an event is a message event (user or assistant)
  */
-export const isMessageEvent = (event: ICE-FLOWERSEvent): event is MessageEvent =>
+export const isMessageEvent = (event: IceFlowersEvent): event is MessageEvent =>
   "llm_message" in event &&
   typeof event.llm_message === "object" &&
   event.llm_message !== null &&
@@ -133,14 +133,14 @@ export const isMessageEvent = (event: ICE-FLOWERSEvent): event is MessageEvent =
  * Type guard function to check if an event is a user message event
  */
 export const isUserMessageEvent = (
-  event: ICE-FLOWERSEvent,
+  event: IceFlowersEvent,
 ): event is MessageEvent =>
   isMessageEvent(event) && event.llm_message.role === "user";
 
 /**
  * Type guard function to check if an event is an action event
  */
-export const isActionEvent = (event: ICE-FLOWERSEvent): event is ActionEvent =>
+export const isActionEvent = (event: IceFlowersEvent): event is ActionEvent =>
   event.source === "agent" &&
   "action" in event &&
   event.action !== null &&
@@ -155,7 +155,7 @@ export const isActionEvent = (event: ICE-FLOWERSEvent): event is ActionEvent =>
  * Type guard function to check if an action event is an ExecuteBashAction
  */
 export const isExecuteBashActionEvent = (
-  event: ICE-FLOWERSEvent,
+  event: IceFlowersEvent,
 ): event is ActionEvent<ExecuteBashAction | TerminalAction> =>
   isActionEvent(event) &&
   (event.action.kind === "ExecuteBashAction" ||
@@ -165,7 +165,7 @@ export const isExecuteBashActionEvent = (
  * Type guard function to check if an observation event contains terminal output
  */
 export const isExecuteBashObservationEvent = (
-  event: ICE-FLOWERSEvent,
+  event: IceFlowersEvent,
 ): event is ObservationEvent<ExecuteBashObservation | TerminalObservation> =>
   isObservationEvent(event) &&
   (event.observation.kind === "ExecuteBashObservation" ||
@@ -175,7 +175,7 @@ export const isExecuteBashObservationEvent = (
  * Type guard function to check if an observation event is a PlanningFileEditorObservation
  */
 export const isPlanningFileEditorObservationEvent = (
-  event: ICE-FLOWERSEvent,
+  event: IceFlowersEvent,
 ): event is ObservationEvent<PlanningFileEditorObservation> =>
   isObservationEvent(event) &&
   event.observation.kind === "PlanningFileEditorObservation";
@@ -184,7 +184,7 @@ export const isPlanningFileEditorObservationEvent = (
  * Type guard function to check if an observation event is a BrowserObservation
  */
 export const isBrowserObservationEvent = (
-  event: ICE-FLOWERSEvent,
+  event: IceFlowersEvent,
 ): event is ObservationEvent<BrowserObservation> =>
   isObservationEvent(event) && event.observation.kind === "BrowserObservation";
 
@@ -192,7 +192,7 @@ export const isBrowserObservationEvent = (
  * Type guard function to check if an observation event is a SwitchLLMObservation
  */
 export const isSwitchLLMObservationEvent = (
-  event: ICE-FLOWERSEvent,
+  event: IceFlowersEvent,
 ): event is ObservationEvent<SwitchLLMObservation> =>
   isObservationEvent(event) &&
   event.observation.kind === "SwitchLLMObservation";
@@ -202,7 +202,7 @@ export const isSwitchLLMObservationEvent = (
  * Mirrors isSwitchLLMObservationEvent — same UI semantics, different tool.
  */
 export const isClassifyAndSwitchLLMObservationEvent = (
-  event: ICE-FLOWERSEvent,
+  event: IceFlowersEvent,
 ): event is ObservationEvent<ClassifyAndSwitchLLMObservation> =>
   isObservationEvent(event) &&
   event.observation.kind === "ClassifyAndSwitchLLMObservation";
@@ -211,7 +211,7 @@ export const isClassifyAndSwitchLLMObservationEvent = (
  * Type guard function to check if an action event is a BrowserNavigateAction
  */
 export const isBrowserNavigateActionEvent = (
-  event: ICE-FLOWERSEvent,
+  event: IceFlowersEvent,
 ): event is ActionEvent<BrowserNavigateAction> =>
   isActionEvent(event) && event.action.kind === "BrowserNavigateAction";
 
@@ -222,14 +222,14 @@ export const isBrowserNavigateActionEvent = (
  * SDK-generated action kind without leaking that generated name here.
  */
 export const isCanvasUIActionEvent = (
-  event: ICE-FLOWERSEvent,
+  event: IceFlowersEvent,
 ): event is ActionEvent<CanvasUIAction> =>
   isActionEvent(event) &&
   (event.tool_name === LEGACY_CANVAS_UI_TOOL_NAME ||
     event.tool_name === CANVAS_UI_CLIENT_TOOL_NAME);
 
 export const isAutomationFormUpdateActionEvent = (
-  event: ICE-FLOWERSEvent,
+  event: IceFlowersEvent,
 ): event is ActionEvent<AutomationFormUpdateAction> =>
   isActionEvent(event) && event.tool_name === AUTOMATION_FORM_UPDATE_TOOL_NAME;
 
@@ -240,14 +240,14 @@ export const isAutomationFormUpdateActionEvent = (
  * SDK-generated action kind stays contained in the constants module.
  */
 export const isLaunchChildConversationActionEvent = (
-  event: ICE-FLOWERSEvent,
+  event: IceFlowersEvent,
 ): event is ActionEvent<LaunchChildConversationAction> =>
   isActionEvent(event) &&
   event.tool_name === LAUNCH_CHILD_CONVERSATION_TOOL_NAME;
 
 /** Type guard for request-secret tool ActionEvents. */
 export const isRequestSecretActionEvent = (
-  event: ICE-FLOWERSEvent,
+  event: IceFlowersEvent,
 ): event is ActionEvent<RequestSecretAction> =>
   isActionEvent(event) && event.tool_name === REQUEST_SECRET_TOOL_NAME;
 
@@ -255,7 +255,7 @@ export const isRequestSecretActionEvent = (
  * Type guard function to check if an event is a system prompt event
  */
 export const isSystemPromptEvent = (
-  event: ICE-FLOWERSEvent,
+  event: IceFlowersEvent,
 ): event is SystemPromptEvent =>
   event.source === "agent" &&
   "system_prompt" in event &&
@@ -267,7 +267,7 @@ export const isSystemPromptEvent = (
  * Type guard function to check if an event is a conversation state update event
  */
 export const isConversationStateUpdateEvent = (
-  event: ICE-FLOWERSEvent,
+  event: IceFlowersEvent,
 ): event is ConversationStateUpdateEvent =>
   "kind" in event && event.kind === "ConversationStateUpdateEvent";
 
@@ -292,7 +292,7 @@ export const isGoalConversationStateUpdateEvent = (
  * Type guard function to check if an event is a conversation error event
  */
 export const isConversationErrorEvent = (
-  event: ICE-FLOWERSEvent,
+  event: IceFlowersEvent,
 ): event is ConversationErrorEvent =>
   "kind" in event && event.kind === "ConversationErrorEvent";
 
@@ -300,7 +300,7 @@ export const isConversationErrorEvent = (
  * Type guard function to check if an event is a server error event
  */
 export const isServerErrorEvent = (
-  event: ICE-FLOWERSEvent,
+  event: IceFlowersEvent,
 ): event is ServerErrorEvent =>
   "kind" in event && event.kind === "ServerErrorEvent";
 
@@ -308,14 +308,14 @@ export const isServerErrorEvent = (
  * Type guard function to check if an event is a displayable error event
  * (ConversationErrorEvent or ServerErrorEvent) - both should show as error banners
  */
-export const isDisplayableErrorEvent = (event: ICE-FLOWERSEvent): boolean =>
+export const isDisplayableErrorEvent = (event: IceFlowersEvent): boolean =>
   isConversationErrorEvent(event) || isServerErrorEvent(event);
 
 /**
  * Type guard function to check if an event is a hook execution event
  */
 export const isHookExecutionEvent = (
-  event: ICE-FLOWERSEvent,
+  event: IceFlowersEvent,
 ): event is HookExecutionEvent =>
   "kind" in event && event.kind === "HookExecutionEvent";
 
@@ -323,12 +323,12 @@ export const isHookExecutionEvent = (
  * Type guard function to check if an event is an ACP tool call event
  */
 export const isACPToolCallEvent = (
-  event: ICE-FLOWERSEvent,
+  event: IceFlowersEvent,
 ): event is ACPToolCallEvent =>
   "kind" in event && event.kind === "ACPToolCallEvent";
 
 export const isStreamingDeltaEvent = (
-  event: ICE-FLOWERSEvent,
+  event: IceFlowersEvent,
 ): event is StreamingDeltaEvent =>
   "kind" in event && event.kind === "StreamingDeltaEvent";
 
@@ -336,7 +336,7 @@ export const isStreamingDeltaEvent = (
  * Type guard for condensation completion events (history was compacted).
  */
 export const isCondensationEvent = (
-  event: ICE-FLOWERSEvent,
+  event: IceFlowersEvent,
 ): event is CondensationEvent =>
   "kind" in event && event.kind === "Condensation";
 
@@ -345,9 +345,9 @@ export const isCondensationEvent = (
 // =============================================================================
 
 /**
- * Type guard to check if an event is an agent-server ICE-FLOWERSEvent.
+ * Type guard to check if an event is an agent-server IceFlowersEvent.
  * Uses isBaseEvent to validate the complete event structure.
  */
-export function isAgentServerEvent(event: unknown): event is ICE-FLOWERSEvent {
+export function isAgentServerEvent(event: unknown): event is IceFlowersEvent {
   return isBaseEvent(event);
 }

@@ -1,4 +1,4 @@
-import { ActionEvent, ICE-FLOWERSEvent } from "#/types/agent-server/core";
+import { ActionEvent, IceFlowersEvent } from "#/types/agent-server/core";
 import {
   isActionEvent,
   isACPToolCallEvent,
@@ -43,7 +43,7 @@ export const EVENT_GROUP_MIN_SIZE = 2;
  * file artifacts, TaskTracker) are treated as group breakers.
  */
 export const isGroupableEvent = (
-  event: ICE-FLOWERSEvent,
+  event: IceFlowersEvent,
   correspondingAction?: ActionEvent,
 ): boolean => {
   if (isActionEvent(event)) {
@@ -91,11 +91,11 @@ export const isGroupableEvent = (
 };
 
 export type RenderedItem =
-  | { kind: "single"; event: ICE-FLOWERSEvent; index: number }
+  | { kind: "single"; event: IceFlowersEvent; index: number }
   | { kind: "thought"; action: ActionEvent; index: number }
   | {
       kind: "group";
-      events: ICE-FLOWERSEvent[];
+      events: IceFlowersEvent[];
       startIndex: number;
       session?: SessionActivity;
       reasoning?: { id: string; text: string; index: number }[];
@@ -220,9 +220,9 @@ export const isToolRowItem = (item: RenderedItem): boolean => {
  * grouping does not scan the whole history for every observation.
  */
 export const groupEvents = (
-  events: ICE-FLOWERSEvent[],
+  events: IceFlowersEvent[],
   minSize: number = EVENT_GROUP_MIN_SIZE,
-  allEvents: ICE-FLOWERSEvent[] = events,
+  allEvents: IceFlowersEvent[] = events,
   trailingMinSize: number = minSize,
   sessions: readonly SessionActivity[] = [],
   actionById: ReadonlyMap<string, ActionEvent> = buildActionById(allEvents),

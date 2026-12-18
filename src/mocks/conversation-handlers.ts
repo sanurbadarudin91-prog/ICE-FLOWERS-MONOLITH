@@ -5,7 +5,7 @@ import type { AppConversation } from "#/api/conversation-service/agent-server-co
 import type { SharedConversation } from "@ice-flowers/typescript-client";
 import {
   ExecutionStatus,
-  type ICE-FLOWERSEvent,
+  type IceFlowersEvent,
 } from "#/types/agent-server/core";
 import {
   TABLE_DEMO_CONVERSATION_ID,
@@ -144,7 +144,7 @@ const MODEL_ROUTER_ROUTES = new Map<
   Array<{ name: string; profile_name?: string }>
 >();
 
-const paginationEventsByConversation = new Map<string, ICE-FLOWERSEvent[]>([
+const paginationEventsByConversation = new Map<string, IceFlowersEvent[]>([
   [
     PAGINATION_LOCAL_CONVERSATION_ID,
     createPaginationEvents("Local pagination message"),
@@ -158,7 +158,7 @@ const paginationEventsByConversation = new Map<string, ICE-FLOWERSEvent[]>([
 function createPaginationEvent(
   index: number,
   messagePrefix: string,
-): ICE-FLOWERSEvent {
+): IceFlowersEvent {
   return {
     id: `${messagePrefix.toLowerCase().replaceAll(" ", "-")}-${index}`,
     // Split an equal-timestamp pair across the 50-event initial page.
@@ -175,14 +175,14 @@ function createPaginationEvent(
   };
 }
 
-function createPaginationEvents(messagePrefix: string): ICE-FLOWERSEvent[] {
+function createPaginationEvents(messagePrefix: string): IceFlowersEvent[] {
   return Array.from({ length: PAGINATION_EVENT_COUNT }, (_, index) =>
     createPaginationEvent(index + 1, messagePrefix),
   );
 }
 
 function searchPaginationEvents(
-  events: ICE-FLOWERSEvent[],
+  events: IceFlowersEvent[],
   searchParams: URLSearchParams,
 ) {
   const limit = Number(searchParams.get("limit") ?? "100");
@@ -400,7 +400,7 @@ export const CONVERSATION_HANDLERS = [
       if (staticEvents) {
         return HttpResponse.json(
           searchPaginationEvents(
-            staticEvents as ICE-FLOWERSEvent[],
+            staticEvents as IceFlowersEvent[],
             searchParams,
           ),
         );

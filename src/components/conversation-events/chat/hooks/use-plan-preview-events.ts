@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { ICE-FLOWERSEvent } from "#/types/agent-server/core";
+import { IceFlowersEvent } from "#/types/agent-server/core";
 import {
   isUserMessageEvent,
   isPlanningFileEditorObservationEvent,
@@ -13,9 +13,9 @@ import {
  * @param events - The full list of events
  * @returns Array of phases, where each phase is an array of events
  */
-function groupEventsByPhase(events: ICE-FLOWERSEvent[]): ICE-FLOWERSEvent[][] {
-  const phases: ICE-FLOWERSEvent[][] = [];
-  let currentPhase: ICE-FLOWERSEvent[] = [];
+function groupEventsByPhase(events: IceFlowersEvent[]): IceFlowersEvent[][] {
+  const phases: IceFlowersEvent[][] = [];
+  let currentPhase: IceFlowersEvent[] = [];
 
   for (const event of events) {
     if (isUserMessageEvent(event)) {
@@ -48,7 +48,7 @@ const isPlanFilePath = (path: string | null): boolean =>
  * @returns The event ID of the last Plan.md observation, or null
  */
 function findLastPlanningObservationInPhase(
-  phase: ICE-FLOWERSEvent[],
+  phase: IceFlowersEvent[],
 ): string | null {
   for (let i = phase.length - 1; i >= 0; i -= 1) {
     const event = phase[i];
@@ -78,7 +78,7 @@ function findLastPlanningObservationInPhase(
  * @param allEvents - Full list of v1 events (for phase detection)
  * @returns Set of event IDs that should render PlanPreview
  */
-export function usePlanPreviewEvents(allEvents: ICE-FLOWERSEvent[]): Set<string> {
+export function usePlanPreviewEvents(allEvents: IceFlowersEvent[]): Set<string> {
   return useMemo(() => {
     const planPreviewEventIds = new Set<string>();
 

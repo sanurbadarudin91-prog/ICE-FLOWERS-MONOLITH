@@ -10,7 +10,7 @@ import { getObservationResult } from "../event-content-helpers/get-observation-r
 import { formatEventTimestamp } from "#/utils/format-event-timestamp";
 import { useTranslation } from "react-i18next";
 import { LoaderCircle } from "lucide-react";
-import { ActionEvent, ICE-FLOWERSEvent } from "#/types/agent-server/core";
+import { ActionEvent, IceFlowersEvent } from "#/types/agent-server/core";
 import {
   isActionEvent,
   isACPToolCallEvent,
@@ -31,7 +31,7 @@ import { buildActionById } from "../event-thought-helpers";
 
 interface EventGroupProps {
   /** The events represented by this group. Used to compute the summary. */
-  events: ICE-FLOWERSEvent[];
+  events: IceFlowersEvent[];
   session?: SessionActivity;
   hasReasoning?: boolean;
   /**
@@ -39,7 +39,7 @@ interface EventGroupProps {
    * the summary counts it as the right kind of step. Falls back to `events`
    * when omitted.
    */
-  allEvents?: ICE-FLOWERSEvent[];
+  allEvents?: IceFlowersEvent[];
   /** Reuse the message list's history index across every visible group. */
   actionById?: ReadonlyMap<string, ActionEvent>;
   /**

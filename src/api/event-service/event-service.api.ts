@@ -1,6 +1,6 @@
 import { ConversationClient } from "@ice-flowers/typescript-client/clients";
 import { RemoteEventsList } from "@ice-flowers/typescript-client/events/remote-events-list";
-import { ICE-FLOWERSEvent } from "#/types/agent-server/core";
+import { IceFlowersEvent } from "#/types/agent-server/core";
 import { getActiveBackend } from "../backend-registry/active-store";
 import { callCloudProxy } from "../cloud/proxy";
 import {
@@ -77,7 +77,7 @@ class EventService {
     conversationUrl?: string | null,
     sessionApiKey?: string | null,
     options: EventSearchOptions = {},
-  ): Promise<EventSearchPage<ICE-FLOWERSEvent>> {
+  ): Promise<EventSearchPage<IceFlowersEvent>> {
     const active = getActiveBackend().backend;
     const limit = options.limit ?? 100;
 
@@ -108,7 +108,7 @@ class EventService {
       if (options.excludeFullState) params.set("exclude_full_state", "true");
 
       const doCloudSearch = (searchParams: URLSearchParams) =>
-        callCloudProxy<EventSearchPage<ICE-FLOWERSEvent>>({
+        callCloudProxy<EventSearchPage<IceFlowersEvent>>({
           backend: active,
           method: "GET",
           path: `/api/v1/conversation/${conversationId}/events/search?${searchParams.toString()}`,
@@ -149,7 +149,7 @@ class EventService {
     });
 
     return {
-      items: (page?.items ?? []) as ICE-FLOWERSEvent[],
+      items: (page?.items ?? []) as IceFlowersEvent[],
       next_page_id: page?.next_page_id ?? null,
     };
   }

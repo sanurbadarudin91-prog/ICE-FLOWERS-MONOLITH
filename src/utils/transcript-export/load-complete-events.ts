@@ -1,4 +1,4 @@
-import type { ICE-FLOWERSEvent } from "#/types/agent-server/core";
+import type { IceFlowersEvent } from "#/types/agent-server/core";
 
 export const TRANSCRIPT_HISTORY_PAGE_SIZE = 100;
 
@@ -11,7 +11,7 @@ interface TranscriptEventSearchOptions {
 }
 
 interface TranscriptEventPage {
-  items: ICE-FLOWERSEvent[];
+  items: IceFlowersEvent[];
   next_page_id?: string | null;
 }
 
@@ -20,8 +20,8 @@ type SearchTranscriptEvents = (
 ) => Promise<TranscriptEventPage>;
 
 const compareEventTimestamps = (
-  first: ICE-FLOWERSEvent,
-  second: ICE-FLOWERSEvent,
+  first: IceFlowersEvent,
+  second: IceFlowersEvent,
 ): number => (first.timestamp ?? "").localeCompare(second.timestamp ?? "");
 
 /**
@@ -31,15 +31,15 @@ const compareEventTimestamps = (
  * de-duplication keeps the result stable if pages overlap.
  */
 export const loadCompleteTranscriptEvents = async (
-  loadedEvents: ICE-FLOWERSEvent[],
+  loadedEvents: IceFlowersEvent[],
   searchEvents: SearchTranscriptEvents,
   expectedEventCount?: number,
-): Promise<ICE-FLOWERSEvent[]> => {
-  const persistedDescending: ICE-FLOWERSEvent[] = [];
+): Promise<IceFlowersEvent[]> => {
+  const persistedDescending: IceFlowersEvent[] = [];
   const fetchedEventIds = new Set<string>();
   // Id-less events can't be de-duplicated by id, so keep a separate ordered
   // list and a count so they survive the merge and count toward completeness.
-  const idLessEvents: ICE-FLOWERSEvent[] = [];
+  const idLessEvents: IceFlowersEvent[] = [];
   let idLessPersisted = 0;
   const seenPageIds = new Set<string>();
   let oldestTimestamp: string | undefined;
@@ -123,7 +123,7 @@ export const loadCompleteTranscriptEvents = async (
     usingTimestampFallback = true;
   }
 
-  const eventsById = new Map<string, ICE-FLOWERSEvent>();
+  const eventsById = new Map<string, IceFlowersEvent>();
   persistedDescending
     .slice()
     .reverse()

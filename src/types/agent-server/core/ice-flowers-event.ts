@@ -28,7 +28,7 @@ import {
  * Union type representing all possible ICE-FLOWERS events.
  * This includes all main event types that can occur in the system.
  */
-export type ICE-FLOWERSEvent =
+export type IceFlowersEvent =
   // Core action and observation events
   | ActionEvent
   | MessageEvent

@@ -5,7 +5,7 @@ import React from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import useMetricsStore from "#/stores/metrics-store";
 import { useEventStore } from "#/stores/use-event-store";
-import type { ICE-FLOWERSEvent } from "#/types/agent-server/core";
+import type { IceFlowersEvent } from "#/types/agent-server/core";
 
 import AgentServerConversationService from "#/api/conversation-service/agent-server-conversation-service.api";
 import { createAgentServerQueryClient } from "#/query-client-config";
@@ -28,14 +28,14 @@ vi.mock("#/utils/custom-toast-handlers", () => ({
 import { useCompactContextAction } from "#/hooks/use-compact-context-action";
 import { I18nKey } from "#/i18n/declaration";
 
-function condensationEvent(id: string): ICE-FLOWERSEvent {
+function condensationEvent(id: string): IceFlowersEvent {
   return {
     id,
     timestamp: new Date().toISOString(),
     source: "environment",
     kind: "Condensation",
     forgotten_event_ids: ["a"],
-  } as ICE-FLOWERSEvent;
+  } as IceFlowersEvent;
 }
 
 const usage = (perTurn: number) => ({

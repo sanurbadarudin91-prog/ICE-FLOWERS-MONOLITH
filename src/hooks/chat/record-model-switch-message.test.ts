@@ -4,26 +4,26 @@ import {
   getStoredConversationMetadata,
   setStoredConversationMetadata,
 } from "#/api/conversation-metadata-store";
-import { ICE-FLOWERSEvent } from "#/types/agent-server/core";
+import { IceFlowersEvent } from "#/types/agent-server/core";
 import {
   recordModelSwitchMessage,
   seedModelSwitchesFromHistory,
 } from "./record-model-switch-message";
 
-const userMessage = (id: string): ICE-FLOWERSEvent =>
+const userMessage = (id: string): IceFlowersEvent =>
   ({
     id,
     timestamp: "2024-01-01T00:00:00Z",
     source: "user",
     llm_message: { role: "user", content: [{ type: "text", text: "hi" }] },
-  }) as unknown as ICE-FLOWERSEvent;
+  }) as unknown as IceFlowersEvent;
 
 const switchObservation = (
   id: string,
   profileName: string,
   isError = false,
   timestamp = "2024-01-01T00:00:00Z",
-): ICE-FLOWERSEvent =>
+): IceFlowersEvent =>
   ({
     id,
     timestamp,
@@ -37,7 +37,7 @@ const switchObservation = (
       reason: null,
       active_model: null,
     },
-  }) as unknown as ICE-FLOWERSEvent;
+  }) as unknown as IceFlowersEvent;
 
 // Router-driven switch. Per the SDK wire contract, `model` is the activated
 // saved profile name and `active_model` is the underlying model string — the
@@ -48,7 +48,7 @@ const classifySwitchObservation = (
   activeModel = "ice-flowers/kimi-k2.6",
   isError = false,
   timestamp = "2024-01-01T00:00:00Z",
-): ICE-FLOWERSEvent =>
+): IceFlowersEvent =>
   ({
     id,
     timestamp,
@@ -62,11 +62,11 @@ const classifySwitchObservation = (
       model: profileName,
       active_model: activeModel,
     },
-  }) as unknown as ICE-FLOWERSEvent;
+  }) as unknown as IceFlowersEvent;
 
 // An agent action event. `ThinkAction` is renderable (shown as a thinking
 // block); `PlanningFileEditorAction` is hidden by `shouldRenderEvent`.
-const agentAction = (id: string, kind: string): ICE-FLOWERSEvent =>
+const agentAction = (id: string, kind: string): IceFlowersEvent =>
   ({
     id,
     timestamp: "2024-01-01T00:00:00Z",
@@ -74,7 +74,7 @@ const agentAction = (id: string, kind: string): ICE-FLOWERSEvent =>
     action: { kind, thought: "t" },
     tool_name: "tool",
     tool_call_id: `call-${id}`,
-  }) as unknown as ICE-FLOWERSEvent;
+  }) as unknown as IceFlowersEvent;
 
 const entriesFor = (conversationId: string) =>
   useModelStore.getState().entriesByConversation[conversationId] ?? [];

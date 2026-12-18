@@ -10,7 +10,7 @@ import { Messages } from "#/components/conversation-events/chat/messages";
 import { shouldRenderEvent } from "#/components/conversation-events/chat/event-content-helpers/should-render-event";
 import { LoadingSpinner } from "#/components/shared/loading-spinner";
 import { handleEventForUI } from "#/utils/handle-event-for-ui";
-import { ICE-FLOWERSEvent } from "#/types/agent-server/core";
+import { IceFlowersEvent } from "#/types/agent-server/core";
 import ICE-FLOWERSLogo from "#/assets/branding/ice-flowers-logo.svg?react";
 import { useInfiniteScroll } from "#/hooks/use-infinite-scroll";
 
@@ -59,7 +59,7 @@ export default function SharedConversation() {
   const renderableEvents = React.useMemo(
     () =>
       conversationEvents
-        .reduce<ICE-FLOWERSEvent[]>(
+        .reduce<IceFlowersEvent[]>(
           (uiEvents, event) => handleEventForUI(event, uiEvents),
           [],
         )

@@ -5,7 +5,7 @@ import type { ResolvedActiveBackend } from "#/api/backend-registry/types";
 import type { AppConversation } from "#/api/conversation-service/agent-server-conversation-service.types";
 import { isRuntimeUnavailableSandboxStatus } from "#/utils/conversation-archive-status";
 import { getUnreadableEventFileReason } from "#/utils/unreadable-event-file-error";
-import type { ICE-FLOWERSEvent } from "#/types/agent-server/core";
+import type { IceFlowersEvent } from "#/types/agent-server/core";
 
 export const HISTORY_NAVIGATION_FRESHNESS_MS = 1000;
 
@@ -29,7 +29,7 @@ export function getConversationHistoryScope(
 
 export interface ConversationHistoryPage {
   /** Events in chronological (oldest → newest) order. */
-  events: ICE-FLOWERSEvent[];
+  events: IceFlowersEvent[];
   /** True when the server has more events older than this page. */
   hasMore: boolean;
   /** Optional `next_page_id` from the server for keyset pagination. */

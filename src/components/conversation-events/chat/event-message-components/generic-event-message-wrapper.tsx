@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import {
-  ICE-FLOWERSEvent,
+  IceFlowersEvent,
   ActionEvent,
   ObservationEvent,
 } from "#/types/agent-server/core";
@@ -32,7 +32,7 @@ import { CollapsibleThinking, StepThinking } from "./collapsible-thinking";
 import { MarkdownRenderer } from "../../../features/markdown/markdown-renderer";
 
 interface GenericEventMessageWrapperProps {
-  event: ICE-FLOWERSEvent | SkillReadyEvent;
+  event: IceFlowersEvent | SkillReadyEvent;
   isLastMessage: boolean;
   correspondingAction?: ActionEvent;
   /** The model's reasoning for this step, shown inside the step's details. */
@@ -47,7 +47,7 @@ interface GenericEventMessageWrapperProps {
  * more branch here.
  */
 function getSkillKnowledge(
-  event: ICE-FLOWERSEvent | SkillReadyEvent,
+  event: IceFlowersEvent | SkillReadyEvent,
 ): { items: SkillReadyItem[]; titleKey: I18nKey } | null {
   if (isSkillReadyEvent(event)) {
     return event._skillReadyItems.length > 0

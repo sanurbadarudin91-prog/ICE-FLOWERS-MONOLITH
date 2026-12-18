@@ -1,11 +1,11 @@
 import type { SharedConversation } from "@ice-flowers/typescript-client";
-import type { ICE-FLOWERSEvent } from "#/types/agent-server/core";
+import type { IceFlowersEvent } from "#/types/agent-server/core";
 import { getActiveBackend } from "../backend-registry/active-store";
 import type { Backend } from "../backend-registry/types";
 import { callCloudProxy } from "./proxy";
 
 export interface SharedEventPage {
-  items: ICE-FLOWERSEvent[];
+  items: IceFlowersEvent[];
   next_page_id: string | null;
 }
 

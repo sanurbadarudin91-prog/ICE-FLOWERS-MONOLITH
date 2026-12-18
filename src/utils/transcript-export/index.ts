@@ -2,7 +2,7 @@ import { isAskUserAnswerEvent } from "@ice-flowers/typescript-client";
 import { deliveredAnswerIds } from "#/utils/decision-closures";
 import type {
   ActionEvent,
-  ICE-FLOWERSEvent,
+  IceFlowersEvent,
   ObservationEvent,
 } from "#/types/agent-server/core";
 import type { TaskAction } from "#/types/agent-server/core/base/action";
@@ -249,7 +249,7 @@ const getSafeObservationDetails = (
     : "";
 };
 
-const getHookDetails = (event: ICE-FLOWERSEvent): string => {
+const getHookDetails = (event: IceFlowersEvent): string => {
   if (!isHookExecutionEvent(event)) return "";
   return [event.reason, event.error, event.stdout, event.stderr]
     .filter((value): value is string => Boolean(value?.trim()))
@@ -268,10 +268,10 @@ const canRenderActionNarration = (event: ActionEvent): boolean =>
   );
 
 const buildTranscriptEntries = (
-  events: ICE-FLOWERSEvent[],
+  events: IceFlowersEvent[],
   includeToolDetails: boolean,
 ): TranscriptEntry[] => {
-  const uiEvents = events.reduce<ICE-FLOWERSEvent[]>((current, event) => {
+  const uiEvents = events.reduce<IceFlowersEvent[]>((current, event) => {
     try {
       return handleEventForUI(event, current);
     } catch {
@@ -599,7 +599,7 @@ const markdownTimestamp = (
     : "";
 
 export const eventsToMarkdown = (
-  events: ICE-FLOWERSEvent[],
+  events: IceFlowersEvent[],
   options: TranscriptExportOptions,
 ): string => {
   const lines = [`# ${sanitizeMarkdownText(safeTitle(options.title))}`, ""];
@@ -677,7 +677,7 @@ const htmlTimestamp = (
 };
 
 export const eventsToHtml = (
-  events: ICE-FLOWERSEvent[],
+  events: IceFlowersEvent[],
   options: TranscriptExportOptions,
 ): string => {
   const title = safeTitle(options.title);

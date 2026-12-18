@@ -1,4 +1,4 @@
-import { ActionEvent, ICE-FLOWERSEvent } from "#/types/agent-server/core";
+import { ActionEvent, IceFlowersEvent } from "#/types/agent-server/core";
 import {
   isActionEvent,
   isACPToolCallEvent,
@@ -43,7 +43,7 @@ const kindFromName = (kind: string, command?: unknown): StepKind => {
 };
 
 const getStepKind = (
-  event: ICE-FLOWERSEvent,
+  event: IceFlowersEvent,
   actionById: ReadonlyMap<string, ActionEvent>,
 ): StepKind => {
   if (isHookExecutionEvent(event)) return "hook";
@@ -72,8 +72,8 @@ const getStepKind = (
  * in order of first appearance, as i18n key/count pairs.
  */
 export const getEventGroupSummaryParts = (
-  events: ICE-FLOWERSEvent[],
-  lookupSource: ICE-FLOWERSEvent[] = events,
+  events: IceFlowersEvent[],
+  lookupSource: IceFlowersEvent[] = events,
   actionById: ReadonlyMap<string, ActionEvent> = buildActionById(lookupSource),
 ): { key: string; count: number }[] => {
   const counts = new Map<StepKind, number>();
@@ -92,7 +92,7 @@ export const getEventGroupSummaryParts = (
   }));
 };
 
-export const getSingleToolEvent = (events: ICE-FLOWERSEvent[]) => {
+export const getSingleToolEvent = (events: IceFlowersEvent[]) => {
   const steps = events.filter(
     (event) =>
       !(

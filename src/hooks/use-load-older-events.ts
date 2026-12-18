@@ -10,9 +10,9 @@ import {
 } from "#/hooks/query/use-conversation-history";
 import { isTaskConversationId } from "#/utils/conversation-local-storage";
 import { seedModelSwitchesFromHistory } from "#/hooks/chat/record-model-switch-message";
-import type { ICE-FLOWERSEvent } from "#/types/agent-server/core";
+import type { IceFlowersEvent } from "#/types/agent-server/core";
 
-const getEventTimestamp = (event: ICE-FLOWERSEvent): string | undefined =>
+const getEventTimestamp = (event: IceFlowersEvent): string | undefined =>
   "timestamp" in event ? event.timestamp : undefined;
 
 interface UseLoadOlderEventsResult {

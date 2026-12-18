@@ -1,4 +1,4 @@
-import type { MessageEvent, ICE-FLOWERSEvent } from "#/types/agent-server/core";
+import type { MessageEvent, IceFlowersEvent } from "#/types/agent-server/core";
 
 export const TABLE_DEMO_CONVERSATION_ID = "table-demo";
 
@@ -42,7 +42,7 @@ function createTableDemoMessageEvent(
   };
 }
 
-export const TABLE_DEMO_EVENTS: ICE-FLOWERSEvent[] = [
+export const TABLE_DEMO_EVENTS: IceFlowersEvent[] = [
   createTableDemoMessageEvent(
     "table-demo-user-1",
     "user",

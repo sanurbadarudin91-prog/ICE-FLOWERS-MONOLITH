@@ -18,7 +18,7 @@ import { isMarkdownFilePath } from "#/utils/is-markdown-file-path";
 import type {
   ActionEvent,
   ObservationEvent,
-  ICE-FLOWERSEvent,
+  IceFlowersEvent,
 } from "#/types/agent-server/core";
 import {
   isActionEvent,
@@ -56,7 +56,7 @@ interface MarkdownFilePreviewProps {
  * observation's originating action when the observation omits `path`.
  */
 function getFileEditorEventPath(
-  event: ICE-FLOWERSEvent,
+  event: IceFlowersEvent,
   correspondingAction?: ActionEvent,
 ): string | null {
   if (isActionEvent(event) && FILE_EDITOR_ACTION_KINDS.has(event.action.kind)) {
@@ -98,7 +98,7 @@ function getFileEditorEventPath(
  * observation's originating action when the observation omits `command`.
  */
 function getFileEditorEventCommand(
-  event: ICE-FLOWERSEvent,
+  event: IceFlowersEvent,
   correspondingAction?: ActionEvent,
 ): string | null {
   if (isActionEvent(event) && FILE_EDITOR_ACTION_KINDS.has(event.action.kind)) {
@@ -143,7 +143,7 @@ function getFileEditorEventCommand(
  * on the normal groupable path.
  */
 export function isMarkdownFileEditorEvent(
-  event: ICE-FLOWERSEvent,
+  event: IceFlowersEvent,
   correspondingAction?: ActionEvent,
 ): boolean {
   const path = getFileEditorEventPath(event, correspondingAction);

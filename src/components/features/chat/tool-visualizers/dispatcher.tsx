@@ -1,5 +1,5 @@
 import React from "react";
-import { ICE-FLOWERSEvent, ActionEvent } from "#/types/agent-server/core";
+import { IceFlowersEvent, ActionEvent } from "#/types/agent-server/core";
 import {
   isActionEvent,
   isObservationEvent,
@@ -17,7 +17,7 @@ import { actionVisualizers, observationVisualizers } from "./index";
  * file view range.
  */
 export function resolveVisualizerBody(
-  event: ICE-FLOWERSEvent,
+  event: IceFlowersEvent,
   correspondingAction?: ActionEvent,
 ): React.ReactNode | null {
   if (isActionEvent(event)) {

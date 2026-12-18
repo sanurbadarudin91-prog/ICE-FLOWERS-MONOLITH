@@ -1,7 +1,7 @@
 import { CHILD_CONVERSATION_RESULT_PREFIX } from "#/constants/child-conversation";
 import { SECRET_REQUEST_RESULT_PREFIX } from "#/constants/secret-request";
 import { ASK_USER_ANSWER_PREFIX } from "#/utils/decision-closures";
-import { MessageEvent, ICE-FLOWERSEvent } from "#/types/agent-server/core";
+import { MessageEvent, IceFlowersEvent } from "#/types/agent-server/core";
 import {
   isActionEvent,
   isObservationEvent,
@@ -96,7 +96,7 @@ const isToolResult = (event: MessageEvent): boolean => {
  * the call itself shows, so the user sees what they are asked to confirm;
  * a failed reaction shows like any failed tool.
  */
-export const isReactionResult = (event: ICE-FLOWERSEvent): boolean =>
+export const isReactionResult = (event: IceFlowersEvent): boolean =>
   isObservationEvent(event) &&
   (event.observation.kind as string) === "ReactionObservation" &&
   !(event.observation as { is_error?: boolean }).is_error;
@@ -106,12 +106,12 @@ export const isReactionResult = (event: ICE-FLOWERSEvent): boolean =>
  * (useMessageEdit), so, like a reaction, groupEvents drops the tool card but
  * keeps the agent's narration; a failed edit shows like any failed tool.
  */
-export const isMessageEditResult = (event: ICE-FLOWERSEvent): boolean =>
+export const isMessageEditResult = (event: IceFlowersEvent): boolean =>
   isObservationEvent(event) &&
   (event.observation.kind as string) === "EditMessageObservation" &&
   !(event.observation as { is_error?: boolean }).is_error;
 
-export const shouldRenderEvent = (event: ICE-FLOWERSEvent) => {
+export const shouldRenderEvent = (event: IceFlowersEvent) => {
   if (isConversationStateUpdateEvent(event)) {
     // A finished `/goal` loop renders inline so it settles into the
     // conversation; the live (active) banner is shown separately by
@@ -226,7 +226,7 @@ export const shouldRenderEvent = (event: ICE-FLOWERSEvent) => {
   return false;
 };
 
-export const hasUserEvent = (events: ICE-FLOWERSEvent[]) =>
+export const hasUserEvent = (events: IceFlowersEvent[]) =>
   events.some((event) => event.source === "user");
 
 /**
@@ -234,7 +234,7 @@ export const hasUserEvent = (events: ICE-FLOWERSEvent[]) =>
  * message). A reaction or message edit result renders no item of its own,
  * so it cannot.
  */
-export const canAnchorAfterEvent = (event: ICE-FLOWERSEvent): boolean =>
+export const canAnchorAfterEvent = (event: IceFlowersEvent): boolean =>
   shouldRenderEvent(event) &&
   !isReactionResult(event) &&
   !isMessageEditResult(event);

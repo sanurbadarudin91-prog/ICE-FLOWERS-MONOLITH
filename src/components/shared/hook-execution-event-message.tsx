@@ -1,13 +1,13 @@
 import { useTranslation } from "react-i18next";
 import { isHookExecutionEvent } from "#/types/agent-server/type-guards";
-import { ICE-FLOWERSEvent } from "#/types/agent-server/core";
+import { IceFlowersEvent } from "#/types/agent-server/core";
 import { GenericEventMessage } from "#/components/features/chat/generic-event-message";
 import { useStandaloneEventRowClass } from "#/components/features/chat/is-in-event-group-context";
 import { cn } from "#/utils/utils";
 import { I18nKey } from "#/i18n/declaration";
 
 interface HookExecutionEventMessageProps {
-  event: ICE-FLOWERSEvent;
+  event: IceFlowersEvent;
 }
 
 function formatHookCommand(command: string): string {
